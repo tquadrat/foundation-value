@@ -12,4 +12,4 @@ This library defines numbers with units as *values*.
     </dependency>
     ```
 ---  
-Last updated: 2026-11-21T17:01:50.898765226+01:00[Europe/Berlin]
+Last updated: 2026-11-22T12:11:16.147059816+01:00[Europe/Berlin]
