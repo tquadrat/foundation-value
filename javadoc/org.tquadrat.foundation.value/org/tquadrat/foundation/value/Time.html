@@ -33,7 +33,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.16 API</p></div>      <p>Build: 2026-11-24T01:11:21.892711883Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.16 API</p></div>      <p>Build: 2026-12-11T19:44:34.103995423Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -143,7 +143,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: Time.java 1258 2026-06-04 18:33:06Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: Time.java 1334 2026-12-11 16:19:13Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
 </span><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-55">Time</a></span>
@@ -156,10 +156,10 @@ and
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link"><code>ChronoUnit</code></a>
 wherever possible.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: Time.java 1258 2026-06-04 18:33:06Z tquadrat $</dd>
+<dd>$Id: Time.java 1334 2026-12-11 16:19:13Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.1.0</dd>
 
@@ -303,12 +303,14 @@ based on the settings for the <code>Time</code> instance.</div>
 <div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#m_TemporalUnit" class="member-name-link">m_TemporalUnit</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The time unit as used by the <code>java.time</code> package.</div>
+<div class="block">The time unit as used by the <code>java.time</code>
+package.</div>
 </div>
 <div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a></code></div>
 <div class="col-second even-row-color"><code><a href="#m_TimeUnit" class="member-name-link">m_TimeUnit</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The time unit as used by the <code>java.util.concurrent</code> package.</div>
+<div class="block">The time unit as used by the <code>java.util.concurrent</code>
+package.</div>
 </div>
 <div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#m_UnitSymbol" class="member-name-link">m_UnitSymbol</a></code></div>
@@ -336,7 +338,7 @@ based on the settings for the <code>Time</code> instance.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;timeUnit,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a>&nbsp;temporalUnit)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>Time</code> instance.</div>
+<div class="block">Creates a new instance of <code>Time</code>.</div>
 </div>
 </div>
 </section>
@@ -367,24 +369,28 @@ based on the settings for the <code>Time</code> instance.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#forUnit(java.lang.String)" class="member-name-link">forUnit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns the <code>Time</code> instance for the given unit.</div>
+<div class="block">Returns the <code>Time</code> instance for the given
+unit.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#forUnit(java.time.temporal.ChronoUnit)" class="member-name-link">forUnit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;unit)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns the <code>Time</code> instance for the given instance of
+<div class="block">Returns the <code>Time</code> instance for the given instance
+of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link"><code>ChronoUnit</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#forUnit(java.time.temporal.TemporalUnit)" class="member-name-link">forUnit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a>&nbsp;unit)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns the <code>Time</code> instance for the given instance of
+<div class="block">Returns the <code>Time</code> instance for the given instance
+of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link"><code>TemporalUnit</code></a>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#forUnit(java.util.concurrent.TimeUnit)" class="member-name-link">forUnit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;unit)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns the <code>Time</code> instance for the given instance of
+<div class="block">Returns the <code>Time</code> instance for the given instance
+of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link"><code>TimeUnit</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a></code></div>
@@ -448,7 +454,7 @@ the order they are declared.</div>
 <h3>NANOSECOND</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-66">NANOSECOND</a></span></div>
-<div class="block">A nanosecond.</div>
+<div class="block"><p>A nanosecond.</p></div>
 </div>
 </section>
 </li>
@@ -457,7 +463,7 @@ the order they are declared.</div>
 <h3>MICROSECOND</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-71">MICROSECOND</a></span></div>
-<div class="block">A microsecond.</div>
+<div class="block"><p>A microsecond.</p></div>
 </div>
 </section>
 </li>
@@ -466,7 +472,7 @@ the order they are declared.</div>
 <h3>MILLISECOND</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-76">MILLISECOND</a></span></div>
-<div class="block">A millisecond.</div>
+<div class="block"><p>A millisecond.</p></div>
 </div>
 </section>
 </li>
@@ -475,7 +481,7 @@ the order they are declared.</div>
 <h3>SECOND</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-81">SECOND</a></span></div>
-<div class="block">A second.</div>
+<div class="block"><p>A second.</p></div>
 </div>
 </section>
 </li>
@@ -484,7 +490,7 @@ the order they are declared.</div>
 <h3>MINUTE</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-86">MINUTE</a></span></div>
-<div class="block">A minute.</div>
+<div class="block"><p>A minute.</p></div>
 </div>
 </section>
 </li>
@@ -493,7 +499,7 @@ the order they are declared.</div>
 <h3>HOUR</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-91">HOUR</a></span></div>
-<div class="block">An hour.</div>
+<div class="block"><p>An hour.</p></div>
 </div>
 </section>
 </li>
@@ -502,7 +508,7 @@ the order they are declared.</div>
 <h3>HALF_DAY</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-96">HALF_DAY</a></span></div>
-<div class="block">Half a day.</div>
+<div class="block"><p>Half a day.</p></div>
 </div>
 </section>
 </li>
@@ -511,7 +517,7 @@ the order they are declared.</div>
 <h3>DAY</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-108">DAY</a></span></div>
-<div class="block">A day.</div>
+<div class="block"><p>A day.</p></div>
 </div>
 </section>
 </li>
@@ -520,7 +526,7 @@ the order they are declared.</div>
 <h3>WEEK</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-113">WEEK</a></span></div>
-<div class="block">A week (7 days).</div>
+<div class="block"><p>A week (7 days).</p></div>
 </div>
 </section>
 </li>
@@ -529,7 +535,7 @@ the order they are declared.</div>
 <h3>FORTNIGHT</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-118">FORTNIGHT</a></span></div>
-<div class="block">A fortnight (2 weeks or 14 days).</div>
+<div class="block"><p>A fortnight (2 weeks or 14 days).</p></div>
 </div>
 </section>
 </li>
@@ -569,7 +575,7 @@ the order they are declared.</div>
 <h3>YEAR</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-183">YEAR</a></span></div>
-<div class="block">A tropical year, according to SI.</div>
+<div class="block"><p>A tropical year, according to SI.</p></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -649,7 +655,7 @@ the order they are declared.</div>
 <h3>m_Factor</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-328">m_Factor</a></span></div>
-<div class="block">The factor.</div>
+<div class="block"><p>The factor.</p></div>
 </div>
 </section>
 </li>
@@ -658,7 +664,7 @@ the order they are declared.</div>
 <h3>m_UnitSymbol</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-333">m_UnitSymbol</a></span></div>
-<div class="block">The unit symbol.</div>
+<div class="block"><p>The unit symbol.</p></div>
 </div>
 </section>
 </li>
@@ -666,8 +672,9 @@ the order they are declared.</div>
 <section class="detail" id="m_TemporalUnit">
 <h3>m_TemporalUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-338">m_TemporalUnit</a></span></div>
-<div class="block">The time unit as used by the <code>java.time</code> package.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-339">m_TemporalUnit</a></span></div>
+<div class="block"><p>The time unit as used by the <code>java.time</code>
+package.</p></div>
 </div>
 </section>
 </li>
@@ -675,8 +682,9 @@ the order they are declared.</div>
 <section class="detail" id="m_TimeUnit">
 <h3>m_TimeUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-344">m_TimeUnit</a></span></div>
-<div class="block">The time unit as used by the <code>java.util.concurrent</code> package.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-346">m_TimeUnit</a></span></div>
+<div class="block"><p>The time unit as used by the <code>java.util.concurrent</code>
+package.</p></div>
 </div>
 </section>
 </li>
@@ -692,11 +700,11 @@ the order they are declared.</div>
 <section class="detail" id="&lt;init&gt;(java.math.BigDecimal,java.lang.String,java.util.concurrent.TimeUnit,java.time.temporal.TemporalUnit)">
 <h3>Time</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-359">Time</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-361">Time</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;timeUnit,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a>&nbsp;temporalUnit)</span></div>
-<div class="block">Creates a new <code>Time</code> instance.</div>
+<div class="block"><p>Creates a new instance of <code>Time</code>.</p>&gt;</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>factor</code> - The factor.</dd>
@@ -756,9 +764,9 @@ not permitted.)</div>
 <section class="detail" id="asTemporalUnit()">
 <h3>asTemporalUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-376">asTemporalUnit</a></span>()</div>
-<div class="block">Returns this instance of <code>Time</code> as an instance of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link"><code>TemporalUnit</code></a>.</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-378">asTemporalUnit</a></span>()</div>
+<div class="block"><p>Returns this instance of <code>Time</code> as an instance of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link"><code>TemporalUnit</code></a>.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>this</code> as <code>TemporalUnit</code>.</dd>
@@ -770,7 +778,7 @@ not permitted.)</div>
 <section class="detail" id="baseUnit()">
 <h3>baseUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-382">baseUnit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-384">baseUnit</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#baseUnit()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">baseUnit</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>
@@ -782,7 +790,7 @@ not permitted.)</div>
 <section class="detail" id="factor()">
 <h3>factor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-389">factor</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-391">factor</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionWithLinearConversion.html#factor()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">factor</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionWithLinearConversion.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionWithLinearConversion</a></code></dd>
@@ -794,10 +802,11 @@ not permitted.)</div>
 <section class="detail" id="forUnit(java.time.temporal.ChronoUnit)">
 <h3>forUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-400">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;unit)</span>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-403">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;unit)</span>
                           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
-<div class="block">Returns the <code>Time</code> instance for the given instance of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link"><code>ChronoUnit</code></a>.</div>
+<div class="block"><p>Returns the <code>Time</code> instance for the given instance
+of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link"><code>ChronoUnit</code></a>.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>unit</code> - The unit.</dd>
@@ -813,10 +822,11 @@ not permitted.)</div>
 <section class="detail" id="forUnit(java.time.temporal.TemporalUnit)">
 <h3>forUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-421">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a>&nbsp;unit)</span>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-425">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a>&nbsp;unit)</span>
                           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
-<div class="block">Returns the <code>Time</code> instance for the given instance of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link"><code>TemporalUnit</code></a>.</div>
+<div class="block"><p>Returns the <code>Time</code> instance for the given instance
+of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link"><code>TemporalUnit</code></a>.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>unit</code> - The unit.</dd>
@@ -832,10 +842,11 @@ not permitted.)</div>
 <section class="detail" id="forUnit(java.util.concurrent.TimeUnit)">
 <h3>forUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-442">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;unit)</span>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-447">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;unit)</span>
                           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
-<div class="block">Returns the <code>Time</code> instance for the given instance of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link"><code>TimeUnit</code></a>.</div>
+<div class="block"><p>Returns the <code>Time</code> instance for the given instance
+of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link"><code>TimeUnit</code></a>.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>unit</code> - The unit.</dd>
@@ -851,9 +862,10 @@ not permitted.)</div>
 <section class="detail" id="forUnit(java.lang.String)">
 <h3>forUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-462">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</span>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-468">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</span>
                           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
-<div class="block">Returns the <code>Time</code> instance for the given unit.</div>
+<div class="block"><p>Returns the <code>Time</code> instance for the given
+unit.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>unitSymbol</code> - The unit symbol.</dd>
@@ -869,12 +881,12 @@ not permitted.)</div>
 <section class="detail" id="getTemporalUnit()">
 <h3>getTemporalUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-485">getTemporalUnit</a></span>()</div>
-<div class="block">Returns the correspondent
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link">TemporalUnit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-491">getTemporalUnit</a></span>()</div>
+<div class="block"><p>Returns the correspondent
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/TemporalUnit.html" title="class or interface in java.time.temporal" class="external-link"><code>TemporalUnit</code></a>
 for this instance, as used by the <code>java.time</code>
 package. Because  we define here more units as in that package, the
-return value may be <code>null</code>.</div>
+return value may be <code>null</code>.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The corresponding temporal unit instance, or <code>null</code> if
@@ -887,12 +899,12 @@ return value may be <code>null</code>.</div>
 <section class="detail" id="getTimeUnit()">
 <h3>getTimeUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-498">getTimeUnit</a></span>()</div>
-<div class="block">Returns the correspondent
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-504">getTimeUnit</a></span>()</div>
+<div class="block"><p>Returns the correspondent
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link"><code>TimeUnit</code></a>
 for this instance, as used by the <code>java.util.concurrent</code>
 package. Because  we define here more units as in that package, the
-return value may be <code>null</code>.</div>
+return value may be <code>null</code>.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The corresponding time unit instance, or <code>null</code> if
@@ -905,7 +917,7 @@ return value may be <code>null</code>.</div>
 <section class="detail" id="unitSymbol()">
 <h3>unitSymbol</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-504">unitSymbol</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html#line-510">unitSymbol</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#unitSymbol()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">unitSymbol</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>

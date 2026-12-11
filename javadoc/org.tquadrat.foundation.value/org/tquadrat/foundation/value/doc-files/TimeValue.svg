@@ -7,7 +7,7 @@
      version='1.1'
      baseProfile='full'
      width='1243.000'
-     height='1319.000'>
+     height='1495.000'>
     <defs>
         <style><![CDATA[
             line
@@ -118,8 +118,8 @@
         </marker>
         <clipPath id='ID000001'>
             <rect class='focusClass'
-                  height='150.000'
-                  width='514.000'
+                  height='326.000'
+                  width='1072.000'
                   x='0.000'
                   y='0.000'/>
         </clipPath>
@@ -129,19 +129,19 @@
                    clip-path='url(#ID000001)'>
                     <rect x='0.000'
                           y='0.000'
-                          width='514.000'
-                          height='150.000'
+                          width='1072.000'
+                          height='326.000'
                           class='focusClass'/>
                     <line x1='0.000'
                           y1='17.000'
-                          x2='514.000'
+                          x2='1072.000'
                           y2='17.000'
                           class='separator'/>
-                    <text x='230.000'
+                    <text x='509.000'
                           y='13.000'>TimeValue</text>
                     <line x1='0.000'
                           y1='34.000'
-                          x2='514.000'
+                          x2='1072.000'
                           y2='34.000'
                           class='separator'/>
                     <text y='30.000'
@@ -149,25 +149,56 @@
                     <text x='5.000'
                           y='47.000'>+ TimeValue(dimension:org.tquadrat.foundation.value.Time,value:java.math.BigDecimal)</text>
                     <text x='5.000'
-                          y='58.000'>+ TimeValue(dimension:org.tquadrat.foundation.value.Time,value:java.lang.String)</text>
+                          y='58.000'>+ TimeValue(dimension:java.util.concurrent.TimeUnit,value:java.math.BigDecimal)</text>
                     <text x='5.000'
-                          y='69.000'>+ TimeValue(dimension:org.tquadrat.foundation.value.Time,value:N)</text>
+                          y='69.000'>+ TimeValue(dimension:java.time.temporal.ChronoUnit,value:java.math.BigDecimal)</text>
                     <text x='5.000'
-                          y='80.000'>+ TimeValue(dimension:org.tquadrat.foundation.value.Time,value:java.time.Duration)</text>
+                          y='80.000'>+ TimeValue(dimension:org.tquadrat.foundation.value.Time,value:java.lang.String)</text>
                     <text x='5.000'
-                          y='91.000'>+ TimeValue(dimension:org.tquadrat.foundation.value.Time,value:java.time.Period)</text>
+                          y='91.000'>+ TimeValue(dimension:java.util.concurrent.TimeUnit,value:java.lang.String)</text>
                     <text x='5.000'
-                          y='102.000'>+ asDuration():java.time.Duration</text>
+                          y='102.000'>+ TimeValue(dimension:java.time.temporal.ChronoUnit,value:java.lang.String)</text>
                     <text x='5.000'
-                          y='113.000'>+ clone():org.tquadrat.foundation.value.TimeValue</text>
+                          y='113.000'>+ TimeValue(dimension:org.tquadrat.foundation.value.Time,value:N)</text>
                     <text x='5.000'
-                          y='124.000'
+                          y='124.000'>+ TimeValue(dimension:java.util.concurrent.TimeUnit,value:N)</text>
+                    <text x='5.000'
+                          y='135.000'>+ TimeValue(dimension:java.time.temporal.ChronoUnit,value:N)</text>
+                    <text x='5.000'
+                          y='146.000'>+ TimeValue(value:java.time.Duration)</text>
+                    <text x='5.000'
+                          y='157.000'>+ TimeValue(dimension:org.tquadrat.foundation.value.Time,value:java.time.Duration)</text>
+                    <text x='5.000'
+                          y='168.000'>+ TimeValue(dimension:java.util.concurrent.TimeUnit,value:java.time.Duration)</text>
+                    <text x='5.000'
+                          y='179.000'>+ TimeValue(dimension:java.time.temporal.ChronoUnit,value:java.time.Duration)</text>
+                    <text x='5.000'
+                          y='190.000'>+ TimeValue(value:java.time.Period)</text>
+                    <text x='5.000'
+                          y='201.000'>+ TimeValue(dimension:org.tquadrat.foundation.value.Time,value:java.time.Period)</text>
+                    <text x='5.000'
+                          y='212.000'>+ TimeValue(dimension:java.util.concurrent.TimeUnit,value:java.time.Period)</text>
+                    <text x='5.000'
+                          y='223.000'>+ TimeValue(dimension:java.time.temporal.ChronoUnit,value:java.time.Period)</text>
+                    <text x='5.000'
+                          y='234.000'>+ asDuration():java.time.Duration</text>
+                    <text x='5.000'
+                          y='245.000'>+ clone():org.tquadrat.foundation.value.TimeValue</text>
+                    <text x='5.000'
+                          y='256.000'>+ convert(unit:java.time.temporal.ChronoUnit):java.math.BigDecimal</text>
+                    <text x='5.000'
+                          y='267.000'>+ convert(unit:java.util.concurrent.TimeUnit):java.math.BigDecimal</text>
+                    <text x='5.000'
+                          y='278.000'
                           class='static'>- convertDurationToNanos(duration:java.time.Duration):java.math.BigDecimal</text>
                     <text x='5.000'
-                          y='135.000'>+ formatTo(formatter:java.util.Formatter,flags:int,width:int,precision:int):void</text>
+                          y='289.000'>+ formatTo(formatter:java.util.Formatter,flags:int,width:int,precision:int):void</text>
                     <text x='5.000'
-                          y='146.000'
-                          class='static'>- translatePeriodToDuration(period:java.time.Period):java.time.Duration</text>
+                          y='300.000'>+ sum(unit:java.util.concurrent.TimeUnit,summand:org.tquadrat.foundation.lang.value.DimensionedValue&lt;org.tquadrat.foundation.value.Time&gt;):org.tquadrat.foundation.value.TimeValue</text>
+                    <text x='5.000'
+                          y='311.000'>+ sum(unit:java.time.temporal.ChronoUnit,summand:org.tquadrat.foundation.lang.value.DimensionedValue&lt;org.tquadrat.foundation.value.Time&gt;):org.tquadrat.foundation.value.TimeValue</text>
+                    <text x='5.000'
+                          y='322.000'>+ sum(summand:java.time.Duration):org.tquadrat.foundation.value.TimeValue</text>
                 </g>
             </g>
         </symbol>
@@ -225,7 +256,7 @@
                     <text x='5.000'
                           y='165.000'>+ hashCode():int</text>
                     <text x='5.000'
-                          y='176.000'>+ setUnit(arg0:D):void</text>
+                          y='176.000'>+ setUnit(arg0:D):I</text>
                     <text x='5.000'
                           y='187.000'>+ toString():java.lang.String</text>
                 </g>
@@ -381,7 +412,7 @@
                           y='253.000'>&#x2A22; newInstance(arg0:D,arg1:java.math.BigDecimal):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
                           y='264.000'
-                          class='abstract'>+ setUnit(arg0:D):void</text>
+                          class='abstract'>+ setUnit(arg0:D):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
                           y='275.000'>&#x2A22; sum(arg0:D,arg1:org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
@@ -631,7 +662,7 @@
     <use x='289.000'
          y='753.000'
          xlink:href='#org.tquadrat.foundation.lang.value.ValueBase'/>
-    <use x='364.500'
+    <use x='85.500'
          y='1044.000'
          xlink:href='#org.tquadrat.foundation.value.TimeValue'/>
 </svg>

@@ -4,9 +4,11 @@ org.tquadrat.foundation.value.EnergyValueStringConverter
 org.tquadrat.foundation.value.ForceValueStringConverter
 org.tquadrat.foundation.value.LengthValueStringConverter
 org.tquadrat.foundation.value.MassValueStringConverter
+org.tquadrat.foundation.value.NameStringConverter
 org.tquadrat.foundation.value.PowerValueStringConverter
 org.tquadrat.foundation.value.PressureValueStringConverter
 org.tquadrat.foundation.value.SpeedValueStringConverter
+org.tquadrat.foundation.value.TaxIDGermanStringConverter
 org.tquadrat.foundation.value.TemperatureValueStringConverter
 org.tquadrat.foundation.value.TimeValueStringConverter
 org.tquadrat.foundation.value.VolumeValueStringConverter

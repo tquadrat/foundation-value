@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2023 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,21 +17,30 @@
 
 package org.tquadrat.foundation.value;
 
+import static java.lang.Double.max;
+import static java.lang.String.format;
+import static java.math.MathContext.DECIMAL128;
+import static java.util.Arrays.stream;
+import static java.util.Comparator.naturalOrder;
+import static java.util.stream.Collectors.joining;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.i18n.I18nUtil.retrieveText;
-import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+import static org.tquadrat.foundation.lang.CommonConstants.CR;
 import static org.tquadrat.foundation.lang.DebugOutput.ifDebug;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
+import static org.tquadrat.foundation.value.Speed.KNOT;
 import static org.tquadrat.foundation.value.Speed.METER_PER_SECOND;
 import static org.tquadrat.foundation.value.internal.Tools.BASE_BUNDLE_NAME;
 import static org.tquadrat.foundation.value.internal.Tools.retrieveName;
 
+import java.math.BigDecimal;
 import java.util.EnumSet;
 import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.function.Supplier;
+import java.util.stream.IntStream;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -41,15 +50,15 @@ import org.tquadrat.foundation.lang.Lazy;
 import org.tquadrat.foundation.util.RangeMap;
 
 /**
- *  The wind force according to the Beaufort table.
+ *  <p>{@summary The wind force according to the Beaufort table.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: WindForce.java 1073 2023-10-01 11:08:51Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: WindForce.java 1336 2026-12-11 19:59:29Z tquadrat $
  *  @since 0.0.4
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: WindForce.java 1073 2023-10-01 11:08:51Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: WindForce.java 1336 2026-12-11 19:59:29Z tquadrat $" )
 @API( status = STABLE, since = "0.0.4" )
 public enum WindForce
 {
@@ -57,7 +66,7 @@ public enum WindForce
     ====** Enum Declaration **=================================================
         \*------------------*/
     /**
-     *  Wind force 0 Bft.
+     *  <p>{@summary Wind force 0 Bft.}</p>
      */
     @Text
     (
@@ -68,10 +77,11 @@ public enum WindForce
             @Translation( language = "en", text = "Calm" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT0( 0, "0.2" ),
 
     /**
-     *  Wind force 1 Bft.
+     *  <p>{@summary Wind force 1 Bft.}</p>
      */
     @Text
     (
@@ -82,10 +92,11 @@ public enum WindForce
             @Translation( language = "en", text = "Light Air" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT1( 1, "1.5" ),
 
     /**
-     *  Wind force 2 Bft.
+     *  <p>{@summary Wind force 2 Bft.}</p>
      */
     @Text
     (
@@ -96,10 +107,11 @@ public enum WindForce
             @Translation( language = "en", text = "Light Breeze" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT2( 2, "3.3" ),
 
     /**
-     *  Wind force 3 Bft.
+     *  <p>{@summary Wind force 3 Bft.}</p>
      */
     @Text
     (
@@ -110,10 +122,11 @@ public enum WindForce
             @Translation( language = "en", text = "Gentle Breeze" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT3( 3, "5.4" ),
 
     /**
-     *  Wind force 4 Bft.
+     *  <p>{@summary Wind force 4 Bft.}</p>
      */
     @Text
     (
@@ -124,10 +137,11 @@ public enum WindForce
             @Translation( language = "en", text = "Moderate Breeze" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT4( 4, "8.9" ),
 
     /**
-     *  Wind force 5.
+     *  <p>{@summary Wind force 5.}</p>
      */
     @Text
     (
@@ -138,10 +152,11 @@ public enum WindForce
             @Translation( language = "en", text = "Fresh Breeze" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT5( 5, "11.0" ),
 
     /**
-     *  Wind force 6.
+     *  <p>{@summary Wind force 6.}</p>
      */
     @Text
     (
@@ -152,10 +167,11 @@ public enum WindForce
             @Translation( language = "en", text = "Strong Breeze" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT6( 6, "14.0" ),
 
     /**
-     *  Wind force 7.
+     *  <p>{@summary Wind force 7.}</p>
      */
     @Text
     (
@@ -166,10 +182,11 @@ public enum WindForce
             @Translation( language = "en", text = "Moderate Gale" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT7( 7, "17.0" ),
 
     /**
-     *  Wind force 8.
+     *  <p>{@summary Wind force 8.}</p>
      */
     @Text
     (
@@ -180,10 +197,11 @@ public enum WindForce
             @Translation( language = "en", text = "Gale" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT8( 8, "21.0" ),
 
     /**
-     *  Wind force 9.
+     *  <p>{@summary Wind force 9.}</p>
      */
     @Text
     (
@@ -194,10 +212,11 @@ public enum WindForce
             @Translation( language = "en", text = "Strong Gale" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT9( 9, "24.0" ),
 
     /**
-     *  Wind force 10 Bft.
+     *  <p>{@summary Wind force 10 Bft.}</p>
      */
     @Text
     (
@@ -209,10 +228,11 @@ public enum WindForce
             @Translation( language = "en", text = "Storm" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT10( 10, "28.0" ),
 
     /**
-     *  Wind force 11 Bft.
+     *  <p>{@summary Wind force 11 Bft.}</p>
      */
     @Text
     (
@@ -224,10 +244,11 @@ public enum WindForce
             @Translation( language = "en", text = "Violent Storm" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT11( 11, "33.0" ),
 
     /**
-     *  Wind force 12 Bft.
+     *  <p>{@summary Wind force 12 Bft.}</p>
      */
     @Text
     (
@@ -238,11 +259,12 @@ public enum WindForce
             @Translation( language = "en", text = "Hurricane" )
         }
     )
+    @SuppressWarnings( "FieldNamingConvention" )
     BFT12( 12, "36.9" ),
 
     /**
-     *  Wind force 13 Bft.; although it is not official, we added it to the
-     *  list.
+     *  <p>{@summary Wind force 13 Bft.}; although it is not official, we added
+     *  it to the list.</p>
      */
     @Text
     (
@@ -253,19 +275,28 @@ public enum WindForce
             @Translation( language = "en", text = "Heavy Hurricane" )
         }
     )
-    BFT13( 13, EMPTY_STRING );
+    @SuppressWarnings( "FieldNamingConvention" )
+    BFT13( 13, "113.2" );
+
+        /*-----------*\
+    ====** Constants **========================================================
+        \*-----------*/
+    /**
+     *  <p>{@summary The speed factor.}</p>
+     */
+    private static final BigDecimal m_SpeedFactor = new BigDecimal( "0.836" );
 
         /*------------*\
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The maximum wind speed in m/s.
+     *  <p>{@summary The maximum wind speed in m/s.}</p>
      */
     @SuppressWarnings( "UseOfConcreteClass" )
     private final SpeedValue m_MaxSpeed;
 
     /**
-     *  The numerical value for the wind force.
+     *  <p>{@summary The numerical value for the wind force.}</p>
      */
     private final int m_Number;
 
@@ -273,7 +304,7 @@ public enum WindForce
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The translation table.
+     *  <p>{@summary The translation table.}</p>
      */
     private static final Lazy<RangeMap<WindForce>> m_TranslationTable;
 
@@ -301,7 +332,7 @@ public enum WindForce
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code WindForce} object.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  number  The numerical wind force.
      *  @param  maxSpeed    The maximum wind speed for this wind force in m/s.
@@ -309,16 +340,14 @@ public enum WindForce
     private WindForce( final int number, final String maxSpeed )
     {
         m_Number = number;
-        m_MaxSpeed = maxSpeed.isEmpty()
-            ? new SpeedValue( METER_PER_SECOND, Double.POSITIVE_INFINITY )
-            : new SpeedValue( METER_PER_SECOND, maxSpeed );
+        m_MaxSpeed = new SpeedValue( METER_PER_SECOND, maxSpeed );
     }   //  WindForce()
 
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Returns the wind force for the given wind speed.
+     *  <p>{@summary Returns the wind force for the given wind speed.}</p>
      *
      *  @param  speed   The wind speed in m/s.
      *  @return The wind force.
@@ -329,7 +358,7 @@ public enum WindForce
     }   //  determineWindForce()
 
     /**
-     *  Returns the wind force for the given wind speed.
+     *  <p>{@summary Returns the wind force for the given wind speed.}</p>
      *
      *  @param  unit    The unit for the speed value.
      *  @param  speed   The wind speed.
@@ -341,7 +370,7 @@ public enum WindForce
     }   //  determineWindForce()
 
     /**
-     *  Returns the wind force for the given wind speed.
+     *  <p>{@summary Returns the wind force for the given wind speed.}</p>
      *
      *  @param  speed   The wind speed.
      *  @return The wind force.
@@ -353,28 +382,75 @@ public enum WindForce
     }   //  determineWindForce()
 
     /**
-     *  Return an empty
+     *  <p>{@summary Returns an empty
      *  {@link Set}
-     *  of {@code WindForce} instances.
+     *  of {@code WindForce} instances.}</p>
      *
      *  @return An empty set.
      */
     public static Set<WindForce> emptySet() { return EnumSet.noneOf( WindForce.class ); }
 
     /**
-     *  Returns maximum wind speed for this wind force.
+     *  <p>{@summary Returns maximum wind speed for this wind force.}</p>
      *
      *  @return The maximum speed.
      */
     public final SpeedValue getMaxSpeed() { return m_MaxSpeed; }
 
     /**
-     *  Returns the wind force number.
+     *  <p>{@summary Returns medium wind speed for this wind force.}</p>
+     *
+     *  @return The medium speed of wind for this wind force.
+     */
+    public final SpeedValue getMediumSpeed()
+    {
+        final var number = BigDecimal.valueOf( max( (double) m_Number, 0.25 ) );
+        final var value = m_SpeedFactor.multiply( number.multiply( number.sqrt( DECIMAL128 ), DECIMAL128 ) );
+        final var retValue = new SpeedValue( METER_PER_SECOND, value );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  getMediumSpeed()
+
+    /**
+     *  <p>{@summary Returns the wind force number.}</p>
      *
      *  @return The number.
      */
     public final int getNumber() { return m_Number; }
 
+    /**
+     *  <p>{@summary Prints a Beaufort table.}</p>
+     *
+     *  @return The table.
+     */
+    public static final String printTable()
+    {
+        //---* Get the names and the maximum wind speeds *---------------------
+        final var names = new String [13];
+        final var speeds = new SpeedValue [13];
+        for( final var v : values() )
+        {
+            if( v == BFT13 ) continue;
+            final var index = v.getNumber();
+            names [index] = v.toString();
+            speeds [index] = v.getMaxSpeed().setUnit( KNOT );
+        }
+        @SuppressWarnings( "CallToNumericToString" )
+        final var maxNameLen = stream( names ).map( String::length )
+            .max( naturalOrder() )
+            .orElse( Integer.valueOf( 32 ) )
+            .toString();
+
+        final var format = " % 3d: %-".concat( maxNameLen ).concat( "s %5.0s" );
+
+        final var retValue = IntStream.range( 0, names.length )
+            .mapToObj( index -> format( format, index, names [index], speeds [index] ) )
+            .collect( joining( CR ) );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  printTable()
     /**
      *  {@inheritDoc}
      */
@@ -388,8 +464,8 @@ public enum WindForce
     }   //  toString()
 
     /**
-     *  Returns the String representation for this wind force for the given
-     *  language.
+     *  <p>{@summary Returns the String representation for this wind force for
+     *  the given language.}</p>
      *
      *  @param  locale  The locale.
      *  @return The String representation.

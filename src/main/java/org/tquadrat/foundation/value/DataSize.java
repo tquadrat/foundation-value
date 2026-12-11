@@ -17,28 +17,28 @@
 
 package org.tquadrat.foundation.value;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
-
-import java.math.BigDecimal;
-
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
+import java.math.BigDecimal;
+
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
+
 /**
- *  The various instances of data sizes (for files or free disk space or
- *  capacities of memory sticks …).
+ *  <p>{@summary The various instances of data sizes (for files or free disk
+ *  space or capacities of memory sticks …).}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DataSize.java 1195 2026-04-15 21:33:40Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: DataSize.java 1331 2026-12-09 00:44:03Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: DataSize.java 1195 2026-04-15 21:33:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DataSize.java 1331 2026-12-09 00:44:03Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public enum DataSize implements DimensionWithLinearConversion
 {
@@ -46,47 +46,47 @@ public enum DataSize implements DimensionWithLinearConversion
     ====** Enum Declaration **=================================================
         \*------------------*/
     /**
-     *  A single byte.
+     *  <p>{@summary A single byte.}</p>
      */
     BYTE( BigDecimal.ONE, "Byte" ),
 
     /**
-     *  A Kilobyte (with 1000 bytes).
+     *  <p>{@summary A Kilobyte (with 1000 bytes).}</p>
      */
     KILOBYTE( new BigDecimal( "1000.0" ), "kB" ),
 
     /**
-     *  A Kilobyte with 1024 bytes.
+     *  <p>{@summary A Kilobyte with 1024 bytes.}</p>
      */
     KIBIBYTE( new BigDecimal( "1024.0" ), "KiB" ),
 
     /**
-     *  A megabyte (the decimal form).
+     *  <p>{@summary A megabyte (the decimal form).}</p>
      */
     MEGABYTE( new BigDecimal( "1000000.0" ), "MB" ),
 
     /**
-     *  A megabyte in the binary form.
+     *  <p>{@summary A megabyte in the binary form.}</p>
      */
     MEBIBYTE( new BigDecimal( "1048576.0" ), "MiB" ),
 
     /**
-     *  A gigabyte (the decimal form).
+     *  <p>{@summary A gigabyte (the decimal form).}</p>
      */
     GIGABYTE( new BigDecimal( "1000000000.0" ), "GB" ),
 
     /**
-     *  A gigabyte in the binary form.
+     *  <p>{@summary A gigabyte in the binary form.}</p>
      */
     GIBIBYTE( new BigDecimal( "1073741824.0" ), "GiB" ),
 
     /**
-     *  A terabyte (the decimal form).
+     *  <p>{@summary A terabyte (the decimal form).}</p>
      */
     TERABYTE( new BigDecimal( "1000000000000.0" ), "TB" ),
 
     /**
-     *  A terabyte in the binary form.
+     *  <p>{@summary A terabyte in the binary form.}</p>
      */
     TEBIBYTE( new BigDecimal( "1099511627776.0" ), "TiB" );
 
@@ -94,17 +94,17 @@ public enum DataSize implements DimensionWithLinearConversion
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The factor.
+     *  <p>{@summary The factor.}</p>
      */
     private final BigDecimal m_Factor;
 
     /**
-     *  The default precision.
+     *  <p>{@summary The default precision.}</p>
      */
     private final int m_Precision;
 
     /**
-     *  The unit string.
+     *  <p>{@summary The unit string.}</p>
      */
     private final String m_UnitSymbol;
 
@@ -112,7 +112,7 @@ public enum DataSize implements DimensionWithLinearConversion
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code DataSize} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  factor  The factor.
      *  @param  unitSymbol    The unit string.
@@ -126,8 +126,8 @@ public enum DataSize implements DimensionWithLinearConversion
     }   //  DataSize()
 
     /**
-     *  Creates a new {@code DataSize} instance, with a default precision of
-     *  zero mantissa digits.
+     *  <p>{@summary Creates a new {@class} instance, with a default precision
+     *  of zero mantissa digits.}</p>
      *
      *  @param  factor  The factor.
      *  @param  unitSymbol    The unit string.
@@ -154,7 +154,7 @@ public enum DataSize implements DimensionWithLinearConversion
     public final BigDecimal factor() { return m_Factor; }
 
     /**
-     *  Returns the {@code DataSize} instance for the given unit.
+     *  <p>{@summary Returns the {@class} instance for the given unit.}</p>
      *
      *  @param  unit    The unit.
      *  @return The respective instance.

@@ -17,37 +17,37 @@
 
 package org.tquadrat.foundation.value;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.lang.value.ValueBase;
+import static org.apiguardian.api.API.Status.STABLE;
+import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
+import static org.tquadrat.foundation.value.Area.SQUARE_METER;
 
 import java.io.Serial;
 import java.math.BigDecimal;
 import java.util.function.BiPredicate;
 
-import static org.apiguardian.api.API.Status.STABLE;
-import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
-import static org.tquadrat.foundation.value.Area.SQUARE_METER;
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.lang.value.ValueBase;
 
 /**
- *  A value class for areas.
+ *  <p>{@summary A value class for areas.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: AreaValue.java 1195 2026-04-15 21:33:40Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: AreaValue.java 1331 2026-12-09 00:44:03Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: AreaValue.java 1195 2026-04-15 21:33:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: AreaValue.java 1331 2026-12-09 00:44:03Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
-public final class AreaValue extends ValueBase<Area, AreaValue>
+public final class AreaValue extends ValueBase<Area,AreaValue>
 {
         /*-----------*\
     ====** Constants **========================================================
         \*-----------*/
     /**
      *  <p>{@summary The validator for areas.}</p>
-     *  An area may not be less than 0.
+     *  <p>An area may not be less than 0.</p>
      */
     private static final BiPredicate<Area, BigDecimal> AREA_VALIDATOR = ( _, value) -> !(value.signum() < 0);
 
@@ -55,7 +55,7 @@ public final class AreaValue extends ValueBase<Area, AreaValue>
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class: {@value}.}</p>
      *
      *  @hidden
      */
@@ -66,7 +66,7 @@ public final class AreaValue extends ValueBase<Area, AreaValue>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code AreaValue} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  dimension   The dimension.
      *  @param  value   The value.
@@ -78,7 +78,7 @@ public final class AreaValue extends ValueBase<Area, AreaValue>
     }   //  AreaValue()
 
     /**
-     *  Creates a new {@code AreaValue} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  dimension   The dimension.
      *  @param  value   The value; it must be possible to parse the given
@@ -94,7 +94,7 @@ public final class AreaValue extends ValueBase<Area, AreaValue>
     }   //  AreaValue()
 
     /**
-     *  Creates a new {@code AreaValue} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  <N> The type of {@code value}.
      *  @param  dimension   The dimension.
@@ -107,7 +107,7 @@ public final class AreaValue extends ValueBase<Area, AreaValue>
     }   //  AreaValue()
 
     /**
-     *  <p>{@summary Creates a new {@code AreaValue} instance.} An area can be
+     *  <p>{@summary Creates a new {@class} instance.} An area can be
      *  determined by multiplication of length and width.</p>
      *
      *  @param  dimension   The dimension.

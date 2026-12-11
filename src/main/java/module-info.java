@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -22,20 +22,21 @@ import org.tquadrat.foundation.value.EnergyValueStringConverter;
 import org.tquadrat.foundation.value.ForceValueStringConverter;
 import org.tquadrat.foundation.value.LengthValueStringConverter;
 import org.tquadrat.foundation.value.MassValueStringConverter;
+import org.tquadrat.foundation.value.NameStringConverter;
 import org.tquadrat.foundation.value.PowerValueStringConverter;
 import org.tquadrat.foundation.value.PressureValueStringConverter;
 import org.tquadrat.foundation.value.SpeedValueStringConverter;
+import org.tquadrat.foundation.value.TaxIDGermanStringConverter;
 import org.tquadrat.foundation.value.TemperatureValueStringConverter;
 import org.tquadrat.foundation.value.TimeValueStringConverter;
 import org.tquadrat.foundation.value.VolumeValueStringConverter;
 
 /**
- *  The module for the definition of value classes for the Foundation Library.
+ *  <p>{@summary The module for the definition of value classes for the
+ *  Foundation Library.}</p>
  *
  *  @provides   org.tquadrat.foundation.lang.StringConverter    Implementations
  *      of String converters.
- *
- *  @version $Id: module-info.java 1195 2026-04-15 21:33:40Z tquadrat $
  *
  *  @todo task.list
  */
@@ -44,6 +45,7 @@ module org.tquadrat.foundation.value
     requires java.base;
     requires transitive org.tquadrat.foundation.util;
     requires org.tquadrat.foundation.i18n;
+    requires org.tquadrat.foundation.inifile;
 
     //---* Common Use *--------------------------------------------------------
     exports org.tquadrat.foundation.value;
@@ -55,9 +57,11 @@ module org.tquadrat.foundation.value
         ForceValueStringConverter,
         LengthValueStringConverter,
         MassValueStringConverter,
+        NameStringConverter,
         PowerValueStringConverter,
         PressureValueStringConverter,
         SpeedValueStringConverter,
+        TaxIDGermanStringConverter,
         TemperatureValueStringConverter,
         TimeValueStringConverter,
         VolumeValueStringConverter;

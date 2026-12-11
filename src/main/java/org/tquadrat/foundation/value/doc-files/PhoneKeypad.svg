@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+ * ============================================================================
+ * Copyright © 2002-2026 by Thomas Thrien.
+ * All Rights Reserved.
+ * ============================================================================
+ * Licensed to the public under the agreements of the GNU Lesser General Public
+ * License, version 3.0 (the "License"). You may obtain a copy of the License at
+ *
+ *      http://www.gnu.org/licenses/lgpl.html
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations
+ * under the License.
+-->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420" width="320" height="420">
+  <rect x="5" y="5" width="310" height="410" rx="20" fill="#f4f5f7" stroke="#d1d5db" stroke-width="2" />
+
+  <g transform="translate(20, 20)">
+    <rect width="84" height="84" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+    <text x="42" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">1</text>
+  </g>
+  <g transform="translate(118, 20)">
+    <rect width="84" height="84" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+    <text x="42" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">2</text>
+    <text x="42" y="68" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#6b7280" text-anchor="middle" letter-spacing="1">ABC</text>
+  </g>
+  <g transform="translate(216, 20)">
+    <rect width="84" height="84" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+    <text x="42" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">3</text>
+    <text x="42" y="68" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#6b7280" text-anchor="middle" letter-spacing="1">DEF</text>
+  </g>
+
+  <g transform="translate(20, 118)">
+    <rect width="84" height="84" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+    <text x="42" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">4</text>
+    <text x="42" y="68" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#6b7280" text-anchor="middle" letter-spacing="1">GHI</text>
+  </g>
+  <g transform="translate(118, 118)">
+    <rect width="84" height="84" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+    <text x="42" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">5</text>
+    <text x="42" y="68" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#6b7280" text-anchor="middle" letter-spacing="1">JKL</text>
+    <circle cx="42" cy="76" r="2" fill="#9ca3af" />
+  </g>
+  <g transform="translate(216, 118)">
+    <rect width="84" height="84" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+    <text x="42" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">6</text>
+    <text x="42" y="68" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#6b7280" text-anchor="middle" letter-spacing="1">MNO</text>
+  </g>
+
+  <g transform="translate(20, 216)">
+    <rect width="84" height="84" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+    <text x="42" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">7</text>
+    <text x="42" y="68" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#6b7280" text-anchor="middle" letter-spacing="1">PQRS</text>
+  </g>
+  <g transform="translate(118, 216)">
+    <rect width="84" height="84" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+    <text x="42" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">8</text>
+    <text x="42" y="68" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#6b7280" text-anchor="middle" letter-spacing="1">TUV</text>
+  </g>
+  <g transform="translate(216, 216)">
+    <rect width="84" height="84" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+    <text x="42" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">9</text>
+    <text x="42" y="68" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#6b7280" text-anchor="middle" letter-spacing="1">WXYZ</text>
+  </g>
+
+  <g transform="translate(20, 314)">
+    <rect width="84" height="84" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+    <text x="42" y="52" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">*</text>
+  </g>
+  <g transform="translate(118, 314)">
+    <rect width="84" height="84" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+    <text x="42" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">0</text>
+    <text x="42" y="68" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#6b7280" text-anchor="middle" letter-spacing="1">+</text>
+  </g>
+  <g transform="translate(216, 314)">
+    <rect width="84" height="84" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" />
+    <text x="42" y="50" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle">#</text>
+  </g>
+</svg>

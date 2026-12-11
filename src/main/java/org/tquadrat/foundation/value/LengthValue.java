@@ -17,25 +17,25 @@
 
 package org.tquadrat.foundation.value;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.lang.value.ValueBase;
+import static org.apiguardian.api.API.Status.STABLE;
 
 import java.io.Serial;
 import java.math.BigDecimal;
 
-import static org.apiguardian.api.API.Status.STABLE;
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.lang.value.ValueBase;
 
 /**
- *  A value class for lengths.
+ *  <p>{@summary A value class for lengths.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: LengthValue.java 1195 2026-04-15 21:33:40Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: LengthValue.java 1334 2026-12-11 16:19:13Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: LengthValue.java 1195 2026-04-15 21:33:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: LengthValue.java 1334 2026-12-11 16:19:13Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public final class LengthValue extends ValueBase<Length,LengthValue>
 {
@@ -43,7 +43,8 @@ public final class LengthValue extends ValueBase<Length,LengthValue>
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
      *
      *  @hidden
      */
@@ -54,7 +55,7 @@ public final class LengthValue extends ValueBase<Length,LengthValue>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code LengthValue} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  dimension   The dimension.
      *  @param  value   The value.
@@ -67,7 +68,7 @@ public final class LengthValue extends ValueBase<Length,LengthValue>
     }   //  LengthValue()
 
     /**
-     *  Creates a new {@code LengthValue} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  dimension   The dimension.
      *  @param  value   The value; it must be possible to parse the given
@@ -84,7 +85,7 @@ public final class LengthValue extends ValueBase<Length,LengthValue>
     }   //  LengthValue()
 
     /**
-     *  Creates a new {@code LengthValue} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  <N> The type of {@code value}.
      *  @param  dimension   The dimension.

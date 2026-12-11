@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2023 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,103 +17,104 @@
 
 package org.tquadrat.foundation.value.internal;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.annotation.UtilityClass;
-import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledError;
-import org.tquadrat.foundation.i18n.BaseBundleName;
-
-import java.math.BigDecimal;
-import java.util.MissingResourceException;
-import java.util.ResourceBundle;
-
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.i18n.I18nUtil.loadResourceBundle;
 import static org.tquadrat.foundation.i18n.I18nUtil.retrieveText;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.value.DimensionedValue.MATH_CONTEXT;
 
+import java.math.BigDecimal;
+import java.util.MissingResourceException;
+import java.util.ResourceBundle;
+
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.annotation.UtilityClass;
+import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledError;
+import org.tquadrat.foundation.i18n.BaseBundleName;
+
 /**
- *  Internal utilities for the value module.
+ *  <p>{@summary Internal utilities for the value module.}</p>
  *
- *  @version $Id: Tools.java 1196 2026-04-18 14:31:50Z tquadrat $
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Tools.java 1320 2026-12-05 14:24:28Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @UMLGraph.link
  *  @since 0.1.0
  */
 @SuppressWarnings( "NewClassNamingConvention" )
 @UtilityClass
-@ClassVersion( sourceVersion = "$Id: Tools.java 1196 2026-04-18 14:31:50Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Tools.java 1320 2026-12-05 14:24:28Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public final class Tools
 {
-        /*---------------*\
-    ====** Inner Classes **====================================================
-        \*---------------*/
-
         /*-----------*\
     ====** Constants **========================================================
         \*-----------*/
     /**
-     *  The base class for the resource bundle.
+     *  <p>{@summary The base class for the resource bundle.}</p>
      */
     @BaseBundleName
     public static final String BASE_BUNDLE_NAME = "org.tquadrat.foundation.value.Texts";
 
     /**
-     *  {@summary 1/3}
+     *  <p>{@summary 1/3}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     public static final BigDecimal V1t3 = BigDecimal.ONE.divide( new BigDecimal( 3 ), MATH_CONTEXT );
 
     /**
-     *  {@summary 5/9}
+     *  <p>{@summary 5/9}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     public static final BigDecimal V5t9 = new BigDecimal( 5 ).divide( new BigDecimal( 9 ), MATH_CONTEXT );
 
     /**
-     *  {@summary 0.525}
+     *  <p>{@summary 0.525}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     public static final BigDecimal V0t525 = new BigDecimal( "0.525" );
 
     /**
-     *  {@summary 0.8}
+     *  <p>{@summary 0.8}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     public static final BigDecimal V0p8 = new BigDecimal( "0.8" );
 
     /**
-     *  {@summary 1.5}
+     *  <p>{@summary 1.5}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     public static final BigDecimal V1p5 = new BigDecimal( "1.5" );
 
     /**
-     *  {@summary 7.5}
+     *  <p>{@summary 7.5}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     public static final BigDecimal V7p5 = new BigDecimal( "7.5" );
 
     /**
-     *  {@summary 32}
+     *  <p>{@summary 32}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     public static final BigDecimal V32 = new BigDecimal( 32 );
 
     /**
-     *  {@summary 100}
+     *  <p>{@summary 100}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     public static final BigDecimal V100 = new BigDecimal( 100 );
 
     /**
-     *  {@summary 273.15}
+     *  <p>{@summary 273.15}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     public static final BigDecimal V273 = new BigDecimal( "273.15" );
-
-        /*------------*\
-    ====** Attributes **=======================================================
-        \*------------*/
 
         /*------------------------*\
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The resource bundle for this module.
+     *  <p>{@summary The resource bundle for this module.}</p>
      */
     private static final ResourceBundle m_ResourceBundle;
 
@@ -135,7 +136,7 @@ public final class Tools
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     * No instance allowed for this class.
+     *  <p>{@summary {@noInstance}}</p>
      */
     private Tools() { throw new PrivateConstructorForStaticClassCalledError( Tools.class ); }
 
@@ -143,7 +144,7 @@ public final class Tools
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Returns the translation for the given enum name.
+     *  <p>{@summary Returns the translation for the given enum name.}</p>
      *
      *  @param  <E> The type of the enum.
      *  @param  value   The enum value.

@@ -17,28 +17,28 @@
 
 package org.tquadrat.foundation.value;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
-
-import java.math.BigDecimal;
-
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
+import java.math.BigDecimal;
+
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
+
 /**
- *  The various instances of length &hellip;
+ *  <p>{@summary The various instances of length &hellip;}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Length.java 1195 2026-04-15 21:33:40Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Length.java 1334 2026-12-11 16:19:13Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Length.java 1195 2026-04-15 21:33:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Length.java 1334 2026-12-11 16:19:13Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public enum Length implements DimensionWithLinearConversion
 {
@@ -46,103 +46,103 @@ public enum Length implements DimensionWithLinearConversion
     ====** Enum Declaration **=================================================
         \*------------------*/
     /**
-     *  An &#x00C5;ngström.
+     *  <p>{@summary An &#x00C5;ngström.}</p>
      */
     @SuppressWarnings( {"NonAsciiCharacters", "UnnecessaryUnicodeEscape"} )
     ÅNGSTRÖM( new BigDecimal( "0.0000000001" ), "\u212B" ),
 
     /**
-     *  A nanometer.
+     *  <p>{@summary A nanometer.}</p>
      */
     NANOMETER( new BigDecimal( "0.000000001" ), "nm" ),
 
     /**
-     *  A mikrometer.
+     *  <p>{@summary A mikrometer.}</p>
      */
     MICROMETER( new BigDecimal( "0.000001" ), "µm" ),
 
     /**
-     *  A typographical dot.
+     *  <p>{@summary A typographical dot.}</p>
      */
     PICA( new BigDecimal( "0.0003527777777778" ), "pica", 1 ),
 
     /**
-     *  A millimeter.
+     *  <p>{@summary A millimeter.}</p>
      */
     MILLIMETER( new BigDecimal( "0.001" ), "mm" ),
 
     /**
-     *  A centimeter.
+     *  <p>{@summary A centimeter.}</p>
      */
     CENTIMETER( new BigDecimal( "0.01" ), "cm",1 ),
 
     /**
-     *  An inch.
+     *  <p>{@summary An inch.}</p>
      */
     INCH( new BigDecimal( "0.0254" ), "in." ),
 
     /**
-     *  A decimeter.
+     *  <p>{@summary A decimeter.}</p>
      */
     DECIMETER( new BigDecimal( "0.1" ), "dm" ),
 
     /**
-     *  A foot (12
-     *  {@linkplain #INCH inch}).
+     *  <p>{@summary A foot (12
+     *  {@linkplain #INCH inch}).}</p>
      */
     FOOT( new BigDecimal( "0.3048" ), "ft." ),
 
     /**
-     *  A yard (3
-     *  {@linkplain #FOOT feet}).
+     *  <p>{@summary A yard (3
+     *  {@linkplain #FOOT feet}).}</p>
      */
     YARD( new BigDecimal( "0.9144" ), "yd." ),
 
     /**
-     *  A meter.
+     *  <p>{@summary A meter.}</p>
      */
     METER( BigDecimal.ONE, "m", 1 ),
 
     /**
-     *  A fathom.
+     *  <p>{@summary A fathom.}</p>
      */
     FATHOM( new BigDecimal( "1.852" ), "fth." ),
 
     /**
-     *  A cable length (1/10 of a
+     *  <p>{@summary A cable length (1/10 of a
      *  {@linkplain #NAUTICAL_MILE sea mile}
      *  or 100
-     *  {@linkplain #FATHOM fathom}).
+     *  {@linkplain #FATHOM fathom}).}</p>
      */
     CABLE( new BigDecimal( "185.2" ), "cbl." ),
 
     /**
-     *  A kilometer.
+     *  <p>{@summary A kilometer.}</p>
      */
     KILOMETER( new BigDecimal( "1000.0" ), "km", 1 ),
 
     /**
-     *  A mile (1760 yard).
+     *  <p>{@summary A mile (1760 yard).}</p>
      */
     MILE( new BigDecimal( "1609.3440" ), "mi." ),
 
     /**
-     *  A nautical or sea mile.
+     *  <p>{@summary A nautical or sea mile.}</p>
      */
     NAUTICAL_MILE( new BigDecimal( "1852.0" ), "NM" ),
 
     /**
-     *  An astronomical unit.
+     *  <p>{@summary An astronomical unit.}</p>
      */
     ASTRONOMICAL_UNIT( new BigDecimal( "149597870700.0" ), "AU", 1 ),
 
     /**
-     *  A light year.
+     *  <p>{@summary A light year.}</p>
      */
     LIGHTYEAR( new BigDecimal( "9460730472580800.0" ), "ly" ),
 
     /**
-     *  A parsec, according to the definition of the IAU.
+     *  <p>{@summary A parsec, according to the definition of the IAU.}</p>
      */
     PARSEC( new BigDecimal( "3.0857E16" ), "pc", 2 );
 
@@ -150,17 +150,17 @@ public enum Length implements DimensionWithLinearConversion
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The factor.
+     *  <p>{@summary The factor.}</p>
      */
     private final BigDecimal m_Factor;
 
     /**
-     *  The default precision.
+     *  <p>{@summary The default precision.}</p>
      */
     private final int m_Precision;
 
     /**
-     *  The unit string.
+     *  <p>{@summary The unit string.}</p>
      */
     private final String m_UnitSymbol;
 
@@ -168,8 +168,8 @@ public enum Length implements DimensionWithLinearConversion
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code Length} instance, with a default precision of zero
-     *  mantissa digits.
+     *  <p>{@summary Creates a new {@class} instance, with a default precision
+     *  of zero mantissa digits.}</p>
      *
      *  @param  factor  The factor.
      *  @param  unitSymbol    The unit symbol String.
@@ -180,7 +180,7 @@ public enum Length implements DimensionWithLinearConversion
     }   //  Length()
 
     /**
-     *  Creates a new {@code Length} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  factor  The factor.
      *  @param  unitSymbol    The unit symbol String.
@@ -210,7 +210,8 @@ public enum Length implements DimensionWithLinearConversion
     public final BigDecimal factor() { return m_Factor; }
 
     /**
-     *  Returns the {@code Length} instance for the given unit symbol.
+     *  <p>{@summary Returns the {@code Length} instance for the given unit
+     *  symbol.}</p>
      *
      *  @param  unitSymbol  The unit symbol.
      *  @return The respective instance.

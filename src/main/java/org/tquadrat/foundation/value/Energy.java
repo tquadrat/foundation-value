@@ -17,28 +17,27 @@
 
 package org.tquadrat.foundation.value;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
-
-import java.math.BigDecimal;
-
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
+import java.math.BigDecimal;
+
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
+
 /**
- *  The various instances of energy &hellip;
+ *  <p>{@summary The various instances of energy &hellip;}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Energy.java 1195 2026-04-15 21:33:40Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Energy.java 1334 2026-12-11 16:19:13Z tquadrat $
  *  @since 0.3.0
  *
  *  @UMLGraph.link
  */
-@SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Energy.java 1195 2026-04-15 21:33:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Energy.java 1334 2026-12-11 16:19:13Z tquadrat $" )
 @API( status = STABLE, since = "0.3.0" )
 public enum Energy implements DimensionWithLinearConversion
 {
@@ -46,52 +45,52 @@ public enum Energy implements DimensionWithLinearConversion
     ====** Enum Declaration **=================================================
         \*------------------*/
     /**
-     *  An electron volt.
+     *  <p>{@summary An electron volt.}</p>
      */
     ELECTRONVOLT( new BigDecimal( "1.602176634E-19"), "eV" ),
 
     /**
-     *  An erg.
+     *  <p>{@summary An erg.}</p>
      */
     ERG( new BigDecimal( "1E-7"), "erg" ),
 
     /**
-     *  A Joule.
+     *  <p>{@summary A Joule.}</p>
      */
     JOULE( BigDecimal.ONE, "J", 1 ),
 
     /**
-     *  A calorie.
+     *  <p>{@summary A calorie.}</p>
      */
     CALORIE( new BigDecimal( "4.1868" ), "cal" ),
 
     /**
-     *  A kilo Joule.
+     *  <p>{@summary A kilo Joule.}</p>
      */
     KILOJOULE( new BigDecimal( "1000" ), "kJ", 1 ),
 
     /**
-     *  A British Thermal Unit (BTU).
+     *  <p>{@summary A British Thermal Unit (BTU).}</p>
      */
     BTU( new BigDecimal( "1055.05585262" ), "BTU" ),
 
     /**
-     *  A kilo calorie.
+     *  <p>{@summary A kilo calorie.}</p>
      */
     KILOCALORIE( new BigDecimal( "4186.8" ), "kcal" ),
 
     /**
-     *  A kilopond meter.
+     *  <p>{@summary A kilopond meter.}</p>
      */
     KILOPONDMETER( new BigDecimal( "9.80665" ), "kpm" ),
 
     /**
-     *  A Mega Joule.
+     *  <p>{@summary A Mega Joule.}</p>
      */
     MEGAJOULE( new BigDecimal( "1E+6" ), "MJ" ),
 
     /**
-     *  A kilo Watt per hour.
+     *  <p>{@summary A kilo Watt per hour.}</p>
      */
     KILOWATT_HOUR( new BigDecimal( "3.6E+6" ), "kWh" ),
 
@@ -102,12 +101,12 @@ public enum Energy implements DimensionWithLinearConversion
     KILOGRAM_TNT( new BigDecimal( "4.184E+6" ), "kg(TNT)" ),
 
     /**
-     *  A Giga Joule.
+     *  <p>{@summary A Giga Joule.}</p>
      */
     GIGAJOULE( new BigDecimal( "1E+9" ), "GJ" ),
 
     /**
-     *  A Mega Joule.
+     *  <p>{@summary A Tera Joule.}</p>
      */
     TERAJOULE( new BigDecimal( "1E+12" ), "TJ" ),
 
@@ -126,7 +125,7 @@ public enum Energy implements DimensionWithLinearConversion
     MEGATON_TNT( new BigDecimal( "4.184E+15" ), "MT(TNT)" ),
 
     /**
-     *  A quad.
+     *  <p>{@summary A quad.}</p>
      */
     QUAD( new BigDecimal( "1055.05585262E+15" ), "quad" ),
 
@@ -157,17 +156,17 @@ public enum Energy implements DimensionWithLinearConversion
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The factor.
+     *  <p>{@summary The factor.}</p>
      */
     private final BigDecimal m_Factor;
 
     /**
-     *  The default precision.
+     *  <p>{@summary The default precision.}</p>
      */
     private final int m_Precision;
 
     /**
-     *  The unit string.
+     *  <p>{@summary The unit string.}</p>
      */
     private final String m_UnitSymbol;
 
@@ -175,8 +174,8 @@ public enum Energy implements DimensionWithLinearConversion
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code Length} instance, with a default precision of zero
-     *  mantissa digits.
+     *  <p>{@summary Creates a new {@class} instance, with a default precision
+     *  of zero mantissa digits.}</p>
      *
      *  @param  factor  The factor.
      *  @param  unitSymbol    The unit symbol String.
@@ -187,7 +186,7 @@ public enum Energy implements DimensionWithLinearConversion
     }   //  Energy()
 
     /**
-     *  Creates a new {@code Length} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  factor  The factor.
      *  @param  unitSymbol    The unit symbol String.
@@ -217,7 +216,8 @@ public enum Energy implements DimensionWithLinearConversion
     public final BigDecimal factor() { return m_Factor; }
 
     /**
-     *  Returns the {@code Energy} instance for the given unit symbol.
+     *  <p>{@summary Returns the {@code Energy} instance for the given unit
+     *  symbol.}</p>
      *
      *  @param  unitSymbol  The unit symbol.
      *  @return The respective instance.

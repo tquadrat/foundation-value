@@ -17,12 +17,6 @@
 
 package org.tquadrat.foundation.value;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
-
-import java.math.BigDecimal;
-
 import static java.lang.String.format;
 import static java.math.MathContext.DECIMAL128;
 import static java.util.Arrays.stream;
@@ -36,6 +30,12 @@ import static org.tquadrat.foundation.value.Time.HOUR;
 import static org.tquadrat.foundation.value.Time.SECOND;
 import static org.tquadrat.foundation.value.Time.WEEK;
 
+import java.math.BigDecimal;
+
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
+
 /**
  *  <p>{@summary The various instances of speed &hellip;}</p>
  *  <p>Because speed is distance per time, the values for
@@ -45,14 +45,14 @@ import static org.tquadrat.foundation.value.Time.WEEK;
  *  and
  *  {@link Time#factor()}.</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Speed.java 1195 2026-04-15 21:33:40Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Speed.java 1332 2026-12-10 15:36:21Z tquadrat $
  *  @since 0.0.4
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Speed.java 1195 2026-04-15 21:33:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Speed.java 1332 2026-12-10 15:36:21Z tquadrat $" )
 @API( status = STABLE, since = "0.0.4" )
 public enum Speed implements DimensionWithLinearConversion
 {
@@ -63,34 +63,34 @@ public enum Speed implements DimensionWithLinearConversion
      *  <p>{@summary &#x00C5;ngström per Week.} This is by far not a useful
      *  unit for speed, but it is the implementation of a famous instance of
      *  Murphy's Laws:</p>
-     *  <cite>&quot;Units are always provided in the most impractical form, e.g.
-     *  a speed as &#x00C5;ngström per Week.&quot;</cite>
+     *  <cite>&quot;Units are always provided in the most impractical form,
+     *  e.g. a speed as &#x00C5;ngström per Week.&quot;</cite>
      */
     @SuppressWarnings( "NonAsciiCharacters" )
     ÅNGSTRÖM_PER_WEEK( Length.ÅNGSTRÖM.factor().divide( WEEK.factor(), DECIMAL128 ), "Å/w" ),
 
     /**
-     *  Feet per second.
+     *  <p>{@summary Feet per second.}</p>
      */
     FEET_PER_SECOND( FOOT.factor().divide( SECOND.factor(), DECIMAL128 ), "fps" ),
 
     /**
-     *  Knot (nautical mile per hour).
+     *  <p>{@summary Knot (nautical mile per hour).}</p>
      */
     KNOT( NAUTICAL_MILE.factor().divide( HOUR.factor(), DECIMAL128 ), "kn" ),
 
     /**
-     *  Kilometer per hour.
+     *  <p>{@summary Kilometer per hour.}</p>
      */
     KILOMETER_PER_HOUR( KILOMETER.factor().divide( HOUR.factor(), DECIMAL128 ), "km/h" ),
 
     /**
-     *  Meter per second.
+     *  <p>{@summary Meter per second.}</p>
      */
     METER_PER_SECOND( BigDecimal.ONE, "m/s" ),
 
     /**
-     *  Mile per hour.
+     *  <p>{@summary Miles per hour.}</p>
      */
     MILE_PER_HOUR( MILE.factor().divide( HOUR.factor(), DECIMAL128 ), "mph" );
 
@@ -98,12 +98,12 @@ public enum Speed implements DimensionWithLinearConversion
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The factor.
+     *  <p>{@summary The factor.}</p>
      */
     private final BigDecimal m_Factor;
 
     /**
-     *  The unit symbol.
+     *  <p>{@summary The unit symbol.}</p>
      */
     private final String m_UnitSymbol;
 
@@ -111,7 +111,7 @@ public enum Speed implements DimensionWithLinearConversion
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code Speed} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  factor  The factor.
      *  @param  unitSymbol  The unit symbol.
@@ -139,7 +139,8 @@ public enum Speed implements DimensionWithLinearConversion
     public final BigDecimal factor() { return m_Factor; }
 
     /**
-     *  Returns the {@code Speed} instance for the given unit.
+     *  <p>{@summary Returns the {@code Speed} instance for the given
+     *  unit.}</p>
      *
      *  @param  unitSymbol  The unit symbol.
      *  @return The respective instance.

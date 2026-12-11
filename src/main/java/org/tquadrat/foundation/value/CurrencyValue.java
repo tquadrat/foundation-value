@@ -49,14 +49,14 @@ import org.tquadrat.foundation.lang.Objects;
  *  is not implementing the interface
  *  {@link org.tquadrat.foundation.lang.value.DimensionedValue}.</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: CurrencyValue.java 1297 2026-11-07 17:15:43Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: CurrencyValue.java 1331 2026-12-09 00:44:03Z tquadrat $
  *  @since 0.0.4
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "SerializableDeserializableClassInSecureContext" )
-@ClassVersion( sourceVersion = "$Id: CurrencyValue.java 1297 2026-11-07 17:15:43Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: CurrencyValue.java 1331 2026-12-09 00:44:03Z tquadrat $" )
 @API( status = STABLE, since = "0.0.4" )
 public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>, Formattable, Serializable
 {
@@ -64,14 +64,14 @@ public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The unit for the value.
+     *  <p>{@summary The unit for the value.}</p>
      *
      *  @serial
      */
     private final Currency m_Unit;
 
     /**
-     *  The numerical value for this instance.
+     *  <p>{@summary The numerical value for this instance.}</p>
      *
      *  @serial
      */
@@ -81,7 +81,8 @@ public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
      */
     @Serial
     private static final long serialVersionUID = -2075489505691464486L;
@@ -177,7 +178,7 @@ public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>
     }   //  compareTo()
 
     /**
-     *  Creates a new copy of this value.
+     *  <p>{@summary Creates a new copy of this value.}</p>
      *
      *  @return The copy.
      *
@@ -192,8 +193,8 @@ public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>
     }   //  copy()
 
     /**
-     *  Creates a new instance of {@code CurrencyValue} for a different
-     *  {@link Currency}.
+     *  <p>{@summary Creates a new instance of {@class} for a different
+     *  {@link Currency}.}</p>
      *
      *  @param  unit    The {@code Currency} for the new value.
      *  @param  conversionFactor    The value for this instance multiplied with
@@ -265,7 +266,7 @@ public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>
     }   //  formatTo()
 
     /**
-     *  Returns the unit for the value.
+     *  <p>{@summary Returns the unit for the value.}</p>
      *
      *  @return The unit.
      */
@@ -481,7 +482,7 @@ public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>
     @Override
     public final String toString() { return toString( ROOT, -1, m_Unit.getDefaultFractionDigits(), false ); }
 }
-//  class ValueBase
+//  class CurrencyValue
 
 /*
  *  End of File

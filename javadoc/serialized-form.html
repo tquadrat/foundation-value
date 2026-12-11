@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="./resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.16 API</p></div>      <p>Build: 2026-11-24T01:11:21.892711883Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="./resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.16 API</p></div>      <p>Build: 2026-12-11T19:44:34.103995423Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -90,12 +90,12 @@ loadScripts(document, 'script');</script>
 <li class="block-list">
 <h5>m_Unit</h5>
 <pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Currency.html" title="class or interface in java.util" class="external-link">Currency</a> m_Unit</pre>
-<div class="block">The unit for the value.</div>
+<div class="block"><p>The unit for the value.</p></div>
 </li>
 <li class="block-list">
 <h5>m_Value</h5>
 <pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a> m_Value</pre>
-<div class="block">The numerical value for this instance.</div>
+<div class="block"><p>The numerical value for this instance.</p></div>
 </li>
 </ul>
 </section>
@@ -164,6 +164,65 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="serialized-class-details" id="org.tquadrat.foundation.value.IBAN">
+<h3>Class&nbsp;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/IBAN.html" title="class in org.tquadrat.foundation.value">org.tquadrat.foundation.value.IBAN</a></h3>
+<div class="type-signature">class IBAN extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
+<dl class="name-value">
+<dt>serialVersionUID:</dt>
+<dd>1L</dd>
+</dl>
+<ul class="block-list">
+<li>
+<section class="detail">
+<h4>Serialized Fields</h4>
+<ul class="block-list">
+<li class="block-list">
+<h5>m_Country</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a> m_Country</pre>
+<div class="block"><p>The country for the account number.</p></div>
+</li>
+<li class="block-list">
+<h5>m_Value</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a> m_Value</pre>
+<div class="block"><p>The value.</p></div>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<li>
+<section class="serialized-class-details" id="org.tquadrat.foundation.value.IBAN.InvalidIBANFormatException">
+<h3>Exception Class&nbsp;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/IBAN.InvalidIBANFormatException.html" title="class in org.tquadrat.foundation.value">org.tquadrat.foundation.value.IBAN.InvalidIBANFormatException</a></h3>
+<div class="type-signature">class InvalidIBANFormatException extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
+<dl class="name-value">
+<dt>serialVersionUID:</dt>
+<dd>1L</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="serialized-class-details" id="org.tquadrat.foundation.value.IBAN.UnsupportedCountryException">
+<h3>Exception Class&nbsp;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/IBAN.UnsupportedCountryException.html" title="class in org.tquadrat.foundation.value">org.tquadrat.foundation.value.IBAN.UnsupportedCountryException</a></h3>
+<div class="type-signature">class UnsupportedCountryException extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
+<dl class="name-value">
+<dt>serialVersionUID:</dt>
+<dd>1L</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="serialized-class-details" id="org.tquadrat.foundation.value.IBANStringConverter">
+<h3>Class&nbsp;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/IBANStringConverter.html" title="class in org.tquadrat.foundation.value">org.tquadrat.foundation.value.IBANStringConverter</a></h3>
+<div class="type-signature">class IBANStringConverter extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
+<dl class="name-value">
+<dt>serialVersionUID:</dt>
+<dd>1L</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="serialized-class-details" id="org.tquadrat.foundation.value.LengthValue">
 <h3>Class&nbsp;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/LengthValue.html" title="class in org.tquadrat.foundation.value">org.tquadrat.foundation.value.LengthValue</a></h3>
 <div class="type-signature">class LengthValue extends <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">ValueBase</a>&lt;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/Length.html" title="enum class in org.tquadrat.foundation.value">Length</a>, <a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/LengthValue.html" title="class in org.tquadrat.foundation.value">LengthValue</a>&gt; implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
@@ -201,6 +260,91 @@ loadScripts(document, 'script');</script>
 <dt>serialVersionUID:</dt>
 <dd>1L</dd>
 </dl>
+</section>
+</li>
+<li>
+<section class="serialized-class-details" id="org.tquadrat.foundation.value.Name">
+<h3>Class&nbsp;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/Name.html" title="class in org.tquadrat.foundation.value">org.tquadrat.foundation.value.Name</a></h3>
+<div class="type-signature">class Name extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
+<dl class="name-value">
+<dt>serialVersionUID:</dt>
+<dd>1L</dd>
+</dl>
+<ul class="block-list">
+<li>
+<section class="detail">
+<h4>Serialized Fields</h4>
+<ul class="block-list">
+<li class="block-list">
+<h5>m_Value</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a> m_Value</pre>
+<div class="block"><p>The value.</p></div>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<li>
+<section class="serialized-class-details" id="org.tquadrat.foundation.value.NameStringConverter">
+<h3>Class&nbsp;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/NameStringConverter.html" title="class in org.tquadrat.foundation.value">org.tquadrat.foundation.value.NameStringConverter</a></h3>
+<div class="type-signature">class NameStringConverter extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
+<dl class="name-value">
+<dt>serialVersionUID:</dt>
+<dd>1L</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="serialized-class-details" id="org.tquadrat.foundation.value.PhoneNumber">
+<h3>Class&nbsp;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/PhoneNumber.html" title="class in org.tquadrat.foundation.value">org.tquadrat.foundation.value.PhoneNumber</a></h3>
+<div class="type-signature">class PhoneNumber extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
+<ul class="block-list">
+<li>
+<section class="detail">
+<h4>Serialized Fields</h4>
+<ul class="block-list">
+<li class="block-list">
+<h5>m_CountryCode</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a> m_CountryCode</pre>
+<div class="block"><p>The international prefix (the country code).</p></div>
+</li>
+<li class="block-list">
+<h5>m_DialThroughPossible</h5>
+<pre>boolean m_DialThroughPossible</pre>
+<div class="block"><p>The flag that indicates whether a dial-through is
+possible.</p></div>
+</li>
+<li class="block-list">
+<h5>m_ExtensionCode</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a> m_ExtensionCode</pre>
+<div class="block"><p>The extension code.</p></div>
+</li>
+<li class="block-list">
+<h5>m_PhoneContext</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a> m_PhoneContext</pre>
+<div class="block"><p>The context.</p></div>
+</li>
+<li class="block-list">
+<h5>m_SubscriberCode</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a> m_SubscriberCode</pre>
+<div class="block"><p>The subscriber code.</p></div>
+</li>
+<li class="block-list">
+<h5>m_TrunkCode</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a> m_TrunkCode</pre>
+<div class="block"><p>The trunk code (the regional prefix).</p></div>
+</li>
+<li class="block-list">
+<h5>m_VanityCode</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a> m_VanityCode</pre>
+<div class="block"><p>The vanity code.</p></div>
+</li>
+</ul>
+</section>
+</li>
+</ul>
 </section>
 </li>
 <li>
@@ -256,6 +400,40 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="serialized-class-details" id="org.tquadrat.foundation.value.TaxIDGerman">
+<h3>Class&nbsp;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/TaxIDGerman.html" title="class in org.tquadrat.foundation.value">org.tquadrat.foundation.value.TaxIDGerman</a></h3>
+<div class="type-signature">class TaxIDGerman extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
+<dl class="name-value">
+<dt>serialVersionUID:</dt>
+<dd>1729884766468723788L</dd>
+</dl>
+<ul class="block-list">
+<li>
+<section class="detail">
+<h4>Serialized Fields</h4>
+<ul class="block-list">
+<li class="block-list">
+<h5>m_Value</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a> m_Value</pre>
+<div class="block"><p>The value for the &quot;Steuer-ID&quot;.</p></div>
+</li>
+</ul>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<li>
+<section class="serialized-class-details" id="org.tquadrat.foundation.value.TaxIDGermanStringConverter">
+<h3>Class&nbsp;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/TaxIDGermanStringConverter.html" title="class in org.tquadrat.foundation.value">org.tquadrat.foundation.value.TaxIDGermanStringConverter</a></h3>
+<div class="type-signature">class TaxIDGermanStringConverter extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
+<dl class="name-value">
+<dt>serialVersionUID:</dt>
+<dd>1L</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="serialized-class-details" id="org.tquadrat.foundation.value.TemperatureValue">
 <h3>Class&nbsp;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/TemperatureValue.html" title="class in org.tquadrat.foundation.value">org.tquadrat.foundation.value.TemperatureValue</a></h3>
 <div class="type-signature">class TemperatureValue extends <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">ValueBase</a>&lt;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.html" title="enum class in org.tquadrat.foundation.value">Temperature</a>, <a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/TemperatureValue.html" title="class in org.tquadrat.foundation.value">TemperatureValue</a>&gt; implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
@@ -289,6 +467,10 @@ loadScripts(document, 'script');</script>
 <section class="serialized-class-details" id="org.tquadrat.foundation.value.TimeValueStringConverter">
 <h3>Class&nbsp;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValueStringConverter.html" title="class in org.tquadrat.foundation.value">org.tquadrat.foundation.value.TimeValueStringConverter</a></h3>
 <div class="type-signature">class TimeValueStringConverter extends <a href="https://tquadrat.github.io/foundation-util/javadoc/org.tquadrat.foundation.util/org/tquadrat/foundation/util/stringconverter/DimensionedValueStringConverter.html" title="class or interface in org.tquadrat.foundation.util.stringconverter" class="external-link">DimensionedValueStringConverter</a>&lt;<a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>, <a href="org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html" title="class in org.tquadrat.foundation.value">TimeValue</a>&gt; implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
+<dl class="name-value">
+<dt>serialVersionUID:</dt>
+<dd>1L</dd>
+</dl>
 </section>
 </li>
 <li>

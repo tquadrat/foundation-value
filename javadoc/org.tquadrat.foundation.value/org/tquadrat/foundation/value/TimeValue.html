@@ -11,9 +11,10 @@
 <meta name="keywords" content="serialVersionUID">
 <meta name="keywords" content="asDuration()">
 <meta name="keywords" content="clone()">
+<meta name="keywords" content="convert()">
 <meta name="keywords" content="convertDurationToNanos()">
 <meta name="keywords" content="formatTo()">
-<meta name="keywords" content="translatePeriodToDuration()">
+<meta name="keywords" content="sum()">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/jquery-ui.min.css">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/stylesheet.css">
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
@@ -26,7 +27,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.16 API</p></div>      <p>Build: 2026-11-24T01:11:21.892711883Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.16 API</p></div>      <p>Build: 2026-12-11T19:44:34.103995423Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -68,19 +69,35 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Time,java.math.BigDecimal)" tabindex="0">TimeValue(Time, BigDecimal)</a></li>
+<li><a href="#%3Cinit%3E(java.util.concurrent.TimeUnit,java.math.BigDecimal)" tabindex="0">TimeValue(TimeUnit, BigDecimal)</a></li>
+<li><a href="#%3Cinit%3E(java.time.temporal.ChronoUnit,java.math.BigDecimal)" tabindex="0">TimeValue(ChronoUnit, BigDecimal)</a></li>
 <li><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Time,java.lang.String)" tabindex="0">TimeValue(Time, String)</a></li>
+<li><a href="#%3Cinit%3E(java.util.concurrent.TimeUnit,java.lang.String)" tabindex="0">TimeValue(TimeUnit, String)</a></li>
+<li><a href="#%3Cinit%3E(java.time.temporal.ChronoUnit,java.lang.String)" tabindex="0">TimeValue(ChronoUnit, String)</a></li>
 <li><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Time,N)" tabindex="0">TimeValue(Time, N)</a></li>
+<li><a href="#%3Cinit%3E(java.util.concurrent.TimeUnit,N)" tabindex="0">TimeValue(TimeUnit, N)</a></li>
+<li><a href="#%3Cinit%3E(java.time.temporal.ChronoUnit,N)" tabindex="0">TimeValue(ChronoUnit, N)</a></li>
+<li><a href="#%3Cinit%3E(java.time.Duration)" tabindex="0">TimeValue(Duration)</a></li>
 <li><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Time,java.time.Duration)" tabindex="0">TimeValue(Time, Duration)</a></li>
+<li><a href="#%3Cinit%3E(java.util.concurrent.TimeUnit,java.time.Duration)" tabindex="0">TimeValue(TimeUnit, Duration)</a></li>
+<li><a href="#%3Cinit%3E(java.time.temporal.ChronoUnit,java.time.Duration)" tabindex="0">TimeValue(ChronoUnit, Duration)</a></li>
+<li><a href="#%3Cinit%3E(java.time.Period)" tabindex="0">TimeValue(Period)</a></li>
 <li><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Time,java.time.Period)" tabindex="0">TimeValue(Time, Period)</a></li>
+<li><a href="#%3Cinit%3E(java.util.concurrent.TimeUnit,java.time.Period)" tabindex="0">TimeValue(TimeUnit, Period)</a></li>
+<li><a href="#%3Cinit%3E(java.time.temporal.ChronoUnit,java.time.Period)" tabindex="0">TimeValue(ChronoUnit, Period)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#asDuration()" tabindex="0">asDuration()</a></li>
 <li><a href="#clone()" tabindex="0">clone()</a></li>
+<li><a href="#convert(java.time.temporal.ChronoUnit)" tabindex="0">convert(ChronoUnit)</a></li>
+<li><a href="#convert(java.util.concurrent.TimeUnit)" tabindex="0">convert(TimeUnit)</a></li>
 <li><a href="#convertDurationToNanos(java.time.Duration)" tabindex="0">convertDurationToNanos(Duration)</a></li>
 <li><a href="#formatTo(java.util.Formatter,int,int,int)" tabindex="0">formatTo(Formatter, int, int, int)</a></li>
-<li><a href="#translatePeriodToDuration(java.time.Period)" tabindex="0">translatePeriodToDuration(Period)</a></li>
+<li><a href="#sum(java.util.concurrent.TimeUnit,org.tquadrat.foundation.lang.value.DimensionedValue)" tabindex="0">sum(TimeUnit, DimensionedValue)</a></li>
+<li><a href="#sum(java.time.temporal.ChronoUnit,org.tquadrat.foundation.lang.value.DimensionedValue)" tabindex="0">sum(ChronoUnit, DimensionedValue)</a></li>
+<li><a href="#sum(java.time.Duration)" tabindex="0">sum(Duration)</a></li>
 </ol>
 </li>
 </ol>
@@ -102,18 +119,19 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: TimeValue.java 1195 2026-04-15 21:33:40Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: TimeValue.java 1334 2026-12-11 16:19:13Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
-</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-56">TimeValue</a></span>
+</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-60">TimeValue</a></span>
 <span class="extends-implements">extends <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">ValueBase</a>&lt;<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>, <a href="TimeValue.html" title="class in org.tquadrat.foundation.value">TimeValue</a>&gt;</span></div>
-<div class="block">A value class for <i>times</i>, what means <i>periods of time</i> in this
-case, opposite to the time displayed on the wall-clock.</div>
+<div class="block"><p>A value class for <i>times</i>, what means <i>periods of
+time</i> in this case, opposite to the time displayed on the
+wall-clock.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: TimeValue.java 1195 2026-04-15 21:33:40Z tquadrat $</dd>
+<dd>$Id: TimeValue.java 1334 2026-12-11 16:19:13Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.1.0</dd>
 <dt>See Also:</dt>
@@ -167,34 +185,104 @@ case, opposite to the time displayed on the wall-clock.</div>
 <div class="table-header col-second">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.time.Duration)" class="member-name-link">TimeValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.time.Period)" class="member-name-link">TimeValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link">Period</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
+</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.time.temporal.ChronoUnit,java.lang.String)" class="member-name-link">TimeValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.time.temporal.ChronoUnit,java.math.BigDecimal)" class="member-name-link">TimeValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
+</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.time.temporal.ChronoUnit,java.time.Duration)" class="member-name-link">TimeValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.time.temporal.ChronoUnit,java.time.Period)" class="member-name-link">TimeValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link">Period</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
+</div>
+<div class="col-first even-row-color"><code>&nbsp;&lt;N extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;<br></code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.time.temporal.ChronoUnit,N)" class="member-name-link">TimeValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;dimension,
+ N&nbsp;value)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.util.concurrent.TimeUnit,java.lang.String)" class="member-name-link">TimeValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
+</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.concurrent.TimeUnit,java.math.BigDecimal)" class="member-name-link">TimeValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.util.concurrent.TimeUnit,java.time.Duration)" class="member-name-link">TimeValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
+</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.concurrent.TimeUnit,java.time.Period)" class="member-name-link">TimeValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link">Period</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code>&nbsp;&lt;N extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;<br></code></div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.util.concurrent.TimeUnit,N)" class="member-name-link">TimeValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;dimension,
+ N&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
+</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Time,java.lang.String)" class="member-name-link">TimeValue</a><wbr>(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>TimeValue</code> instance.</div>
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
 </div>
 <div class="col-first odd-row-color"><code>&nbsp;</code></div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Time,java.math.BigDecimal)" class="member-name-link">TimeValue</a><wbr>(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Creates a new <code>TimeValue</code> instance.</div>
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
 </div>
 <div class="col-first even-row-color"><code>&nbsp;</code></div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Time,java.time.Duration)" class="member-name-link">TimeValue</a><wbr>(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>TimeValue</code> instance.</div>
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
 </div>
 <div class="col-first odd-row-color"><code>&nbsp;</code></div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Time,java.time.Period)" class="member-name-link">TimeValue</a><wbr>(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link">Period</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Creates a new <code>TimeValue</code> instance.</div>
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
 </div>
 <div class="col-first even-row-color"><code>&nbsp;&lt;N extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;<br></code></div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Time,N)" class="member-name-link">TimeValue</a><wbr>(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
  N&nbsp;value)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>TimeValue</code> instance.</div>
+<div class="block">Creates a new instance of <code>TimeValue</code>.</div>
 </div>
 </div>
 </section>
@@ -213,12 +301,25 @@ case, opposite to the time displayed on the wall-clock.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#asDuration()" class="member-name-link">asDuration</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns this instance of <code>TimeValue</code> as an instance of
+<div class="block">Returns this instance of <code>TimeValue</code> as an instance
+of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link"><code>Duration</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="TimeValue.html" title="class in org.tquadrat.foundation.value">TimeValue</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clone()" class="member-name-link">clone</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#convert(java.time.temporal.ChronoUnit)" class="member-name-link">convert</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;unit)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Converts this value to the given unit and returns the
+numerical value.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#convert(java.util.concurrent.TimeUnit)" class="member-name-link">convert</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;unit)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Converts this value to the given unit and returns the
+numerical value.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#convertDurationToNanos(java.time.Duration)" class="member-name-link">convertDurationToNanos</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;duration)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -232,14 +333,26 @@ to nanoseconds.</div>
  int&nbsp;width,
  int&nbsp;precision)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"></div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#translatePeriodToDuration(java.time.Period)" class="member-name-link">translatePeriodToDuration</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link">Period</a>&nbsp;period)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Translates a
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link"><code>Period</code></a>
-instance to a
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link"><code>Duration</code></a>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="TimeValue.html" title="class in org.tquadrat.foundation.value">TimeValue</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sum(java.time.Duration)" class="member-name-link">sum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;summand)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Creates a new instance with the sum of this and the given
+value, and returns that. The unit for the new instance is that of this
 instance.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="TimeValue.html" title="class in org.tquadrat.foundation.value">TimeValue</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sum(java.time.temporal.ChronoUnit,org.tquadrat.foundation.lang.value.DimensionedValue)" class="member-name-link">sum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;unit,
+ <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionedValue</a>&lt;<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&gt;&nbsp;summand)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Creates a new instance with the sum of this and the given
+value, and returns that.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="TimeValue.html" title="class in org.tquadrat.foundation.value">TimeValue</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sum(java.util.concurrent.TimeUnit,org.tquadrat.foundation.lang.value.DimensionedValue)" class="member-name-link">sum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;unit,
+ <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionedValue</a>&lt;<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&gt;&nbsp;summand)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Creates a new instance with the sum of this and the given
+value, and returns that.</div>
 </div>
 </div>
 </div>
@@ -268,9 +381,9 @@ instance.</div>
 <section class="detail" id="&lt;init&gt;(org.tquadrat.foundation.value.Time,java.math.BigDecimal)">
 <h3>TimeValue</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-80">TimeValue</a></span><wbr><span class="parameters">(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-86">TimeValue</a></span><wbr><span class="parameters">(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</span></div>
-<div class="block">Creates a new <code>TimeValue</code> instance.</div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>dimension</code> - The dimension.</dd>
@@ -280,13 +393,51 @@ instance.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="&lt;init&gt;(java.util.concurrent.TimeUnit,java.math.BigDecimal)">
+<h3>TimeValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-100">TimeValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dimension</code> - The dimension.</dd>
+<dd><code>value</code> - The value.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.time.temporal.ChronoUnit,java.math.BigDecimal)">
+<h3>TimeValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-115">TimeValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dimension</code> - The dimension.</dd>
+<dd><code>value</code> - The value.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="&lt;init&gt;(org.tquadrat.foundation.value.Time,java.lang.String)">
 <h3>TimeValue</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-96">TimeValue</a></span><wbr><span class="parameters">(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-132">TimeValue</a></span><wbr><span class="parameters">(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span>
           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NumberFormatException.html" title="class or interface in java.lang" class="external-link">NumberFormatException</a></span></div>
-<div class="block">Creates a new <code>TimeValue</code> instance.</div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>dimension</code> - The dimension.</dd>
@@ -301,12 +452,62 @@ instance.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="&lt;init&gt;(java.util.concurrent.TimeUnit,java.lang.String)">
+<h3>TimeValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-150">TimeValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span>
+          throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NumberFormatException.html" title="class or interface in java.lang" class="external-link">NumberFormatException</a></span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dimension</code> - The dimension.</dd>
+<dd><code>value</code> - The value; it must be possible to parse the given
+    String into a
+    <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link"><code>BigDecimal</code></a>.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NumberFormatException.html" title="class or interface in java.lang" class="external-link">NumberFormatException</a></code> - The provided value cannot be converted
+    into a <code>BigDecimal</code>.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.time.temporal.ChronoUnit,java.lang.String)">
+<h3>TimeValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-169">TimeValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span>
+          throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NumberFormatException.html" title="class or interface in java.lang" class="external-link">NumberFormatException</a></span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dimension</code> - The dimension.</dd>
+<dd><code>value</code> - The value; it must be possible to parse the given
+    String into a
+    <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link"><code>BigDecimal</code></a>.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NumberFormatException.html" title="class or interface in java.lang" class="external-link">NumberFormatException</a></code> - The provided value cannot be converted
+    into a <code>BigDecimal</code>.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="&lt;init&gt;(org.tquadrat.foundation.value.Time,N)">
 <h3 id="&lt;init&gt;(org.tquadrat.foundation.value.Time,java.lang.Number)">TimeValue</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;N extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-109">TimeValue</a></span><wbr><span class="parameters">(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;N extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-183">TimeValue</a></span><wbr><span class="parameters">(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
  N&nbsp;value)</span></div>
-<div class="block">Creates a new <code>TimeValue</code> instance.</div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="&lt;init&gt;(org.tquadrat.foundation.value.Time,N)-type-param-N"><code>N</code> - The type of <code>value</code>.</span></dd>
@@ -318,12 +519,71 @@ instance.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="&lt;init&gt;(java.util.concurrent.TimeUnit,N)">
+<h3 id="&lt;init&gt;(java.util.concurrent.TimeUnit,java.lang.Number)">TimeValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;N extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-198">TimeValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;dimension,
+ N&nbsp;value)</span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="&lt;init&gt;(java.util.concurrent.TimeUnit,N)-type-param-N"><code>N</code> - The type of <code>value</code>.</span></dd>
+<dt>Parameters:</dt>
+<dd><code>dimension</code> - The dimension.</dd>
+<dd><code>value</code> - The value.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.time.temporal.ChronoUnit,N)">
+<h3 id="&lt;init&gt;(java.time.temporal.ChronoUnit,java.lang.Number)">TimeValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;N extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-214">TimeValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;dimension,
+ N&nbsp;value)</span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="&lt;init&gt;(java.time.temporal.ChronoUnit,N)-type-param-N"><code>N</code> - The type of <code>value</code>.</span></dd>
+<dt>Parameters:</dt>
+<dd><code>dimension</code> - The dimension.</dd>
+<dd><code>value</code> - The value.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.time.Duration)">
+<h3>TimeValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-228">TimeValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;value)</span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The value.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="&lt;init&gt;(org.tquadrat.foundation.value.Time,java.time.Duration)">
 <h3>TimeValue</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-121">TimeValue</a></span><wbr><span class="parameters">(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-241">TimeValue</a></span><wbr><span class="parameters">(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;value)</span></div>
-<div class="block">Creates a new <code>TimeValue</code> instance.</div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>dimension</code> - The dimension.</dd>
@@ -333,16 +593,109 @@ instance.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="&lt;init&gt;(org.tquadrat.foundation.value.Time,java.time.Period)">
+<section class="detail" id="&lt;init&gt;(java.util.concurrent.TimeUnit,java.time.Duration)">
 <h3>TimeValue</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-134">TimeValue</a></span><wbr><span class="parameters">(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link">Period</a>&nbsp;value)</span></div>
-<div class="block">Creates a new <code>TimeValue</code> instance.</div>
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-256">TimeValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;value)</span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>dimension</code> - The dimension.</dd>
 <dd><code>value</code> - The value.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.time.temporal.ChronoUnit,java.time.Duration)">
+<h3>TimeValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-270">TimeValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;value)</span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dimension</code> - The dimension.</dd>
+<dd><code>value</code> - The value.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.time.Period)">
+<h3>TimeValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-283">TimeValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link">Period</a>&nbsp;value)</span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The value.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(org.tquadrat.foundation.value.Time,java.time.Period)">
+<h3>TimeValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-295">TimeValue</a></span><wbr><span class="parameters">(<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link">Period</a>&nbsp;value)</span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dimension</code> - The dimension.</dd>
+<dd><code>value</code> - The value.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.util.concurrent.TimeUnit,java.time.Period)">
+<h3>TimeValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-308">TimeValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link">Period</a>&nbsp;value)</span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dimension</code> - The dimension.</dd>
+<dd><code>value</code> - The value.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.time.temporal.ChronoUnit,java.time.Period)">
+<h3>TimeValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-322">TimeValue</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link">Period</a>&nbsp;value)</span></div>
+<div class="block"><p>Creates a new instance of <code>TimeValue</code>.</p>&gt;</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dimension</code> - The dimension.</dd>
+<dd><code>value</code> - The value.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
 </dl>
 </div>
 </section>
@@ -359,9 +712,10 @@ instance.</div>
 <section class="detail" id="asDuration()">
 <h3>asDuration</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-148">asDuration</a></span>()</div>
-<div class="block">Returns this instance of <code>TimeValue</code> as an instance of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link"><code>Duration</code></a>.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-338">asDuration</a></span>()</div>
+<div class="block"><p>Returns this instance of <code>TimeValue</code> as an instance
+of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link"><code>Duration</code></a>.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The duration that corresponds to this time value.</dd>
@@ -373,7 +727,7 @@ instance.</div>
 <section class="detail" id="clone()">
 <h3>clone</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="TimeValue.html" title="class in org.tquadrat.foundation.value">TimeValue</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-165">clone</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="TimeValue.html" title="class in org.tquadrat.foundation.value">TimeValue</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-355">clone</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#clone()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">clone</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionedValue</a>&lt;<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&gt;</code></dd>
@@ -384,13 +738,67 @@ instance.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="convert(java.time.temporal.ChronoUnit)">
+<h3>convert</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-376">convert</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;unit)</span></div>
+<div class="block"><p>Converts this value to the given unit and returns the
+numerical value.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>unit</code> - The unit.</dd>
+<dt>Returns:</dt>
+<dd>The numerical value of this instance, based on the provided
+    unit.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#baseValue()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link"><code>ValueBase.baseValue()</code></a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="convert(java.util.concurrent.TimeUnit)">
+<h3>convert</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-397">convert</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;unit)</span></div>
+<div class="block"><p>Converts this value to the given unit and returns the
+numerical value.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>unit</code> - The unit.</dd>
+<dt>Returns:</dt>
+<dd>The numerical value of this instance, based on the provided
+    unit.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#baseValue()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link"><code>ValueBase.baseValue()</code></a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="convertDurationToNanos(java.time.Duration)">
 <h3>convertDurationToNanos</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-182">convertDurationToNanos</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;duration)</span></div>
-<div class="block">Converts the given instance of
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-414">convertDurationToNanos</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;duration)</span></div>
+<div class="block"><p>Converts the given instance of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link"><code>Duration</code></a>
-to nanoseconds.</div>
+to nanoseconds.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>duration</code> - The duration.</dd>
@@ -404,7 +812,7 @@ to nanoseconds.</div>
 <section class="detail" id="formatTo(java.util.Formatter,int,int,int)">
 <h3>formatTo</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-195">formatTo</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formatter.html" title="class or interface in java.util" class="external-link">Formatter</a>&nbsp;formatter,
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-427">formatTo</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formatter.html" title="class or interface in java.util" class="external-link">Formatter</a>&nbsp;formatter,
  int&nbsp;flags,
  int&nbsp;width,
  int&nbsp;precision)</span></div>
@@ -412,20 +820,66 @@ to nanoseconds.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="translatePeriodToDuration(java.time.Period)">
-<h3>translatePeriodToDuration</h3>
+<section class="detail" id="sum(java.util.concurrent.TimeUnit,org.tquadrat.foundation.lang.value.DimensionedValue)">
+<h3>sum</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-246">translatePeriodToDuration</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link">Period</a>&nbsp;period)</span></div>
-<div class="block">Translates a
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Period.html" title="class or interface in java.time" class="external-link"><code>Period</code></a>
-instance to a
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link"><code>Duration</code></a>
-instance.</div>
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="TimeValue.html" title="class in org.tquadrat.foundation.value">TimeValue</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-478">sum</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;unit,
+ <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionedValue</a>&lt;<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&gt;&nbsp;summand)</span></div>
+<div class="block"><p>Creates a new instance with the sum of this and the given
+value, and returns that.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>period</code> - The period to translate.</dd>
+<dd><code>unit</code> - The unit for the new instance.</dd>
+<dd><code>summand</code> - The value to add.</dd>
 <dt>Returns:</dt>
-<dd>The resulting duration.</dd>
+<dd>The instance with the sum.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sum(java.time.temporal.ChronoUnit,org.tquadrat.foundation.lang.value.DimensionedValue)">
+<h3>sum</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="TimeValue.html" title="class in org.tquadrat.foundation.value">TimeValue</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-497">sum</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;unit,
+ <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionedValue</a>&lt;<a href="Time.html" title="enum class in org.tquadrat.foundation.value">Time</a>&gt;&nbsp;summand)</span></div>
+<div class="block"><p>Creates a new instance with the sum of this and the given
+value, and returns that.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>unit</code> - The unit for the new instance.</dd>
+<dd><code>summand</code> - The value to add.</dd>
+<dt>Returns:</dt>
+<dd>The instance with the sum.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sum(java.time.Duration)">
+<h3>sum</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="TimeValue.html" title="class in org.tquadrat.foundation.value">TimeValue</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#line-516">sum</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;summand)</span></div>
+<div class="block"><p>Creates a new instance with the sum of this and the given
+value, and returns that. The unit for the new instance is that of this
+instance.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>summand</code> - The value to add.</dd>
+<dt>Returns:</dt>
+<dd>The instance with the sum.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
 </dl>
 </div>
 </section>

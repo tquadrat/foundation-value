@@ -18,28 +18,29 @@
 
 package org.tquadrat.foundation.value;
 
+import static org.apiguardian.api.API.Status.STABLE;
+
+import java.io.Serial;
+import java.math.BigDecimal;
+
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.util.stringconverter.DimensionedValueStringConverter;
 
-import java.math.BigDecimal;
-
-import static org.apiguardian.api.API.Status.STABLE;
-
 /**
- *  The implementation of
+ *  <p>{@summary The implementation of
  *  {@link org.tquadrat.foundation.lang.StringConverter}
  *  for
  *  {@link TimeValue}
- *  instances.
+ *  instances.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TimeValueStringConverter.java 1195 2026-04-15 21:33:40Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TimeValueStringConverter.java 1334 2026-12-11 16:19:13Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: TimeValueStringConverter.java 1195 2026-04-15 21:33:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TimeValueStringConverter.java 1334 2026-12-11 16:19:13Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public class TimeValueStringConverter extends DimensionedValueStringConverter<Time,TimeValue>
 {
@@ -47,7 +48,16 @@ public class TimeValueStringConverter extends DimensionedValueStringConverter<Ti
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  An instance of this class.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
+     *
+     *  @hidden
+     */
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    /**
+     *  <p>{@summary An instance of this class.}</p>
      */
     public static final TimeValueStringConverter INSTANCE = new TimeValueStringConverter();
 
@@ -55,7 +65,7 @@ public class TimeValueStringConverter extends DimensionedValueStringConverter<Ti
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new instance of {@code TimeValueStringConverter}.
+     *  <p>{@summary {@constructor}}</p>>
      */
     public TimeValueStringConverter() { super( TimeValue.class ); }
 
@@ -72,11 +82,11 @@ public class TimeValueStringConverter extends DimensionedValueStringConverter<Ti
     }   //  createValue()
 
     /**
-     *  This method is used by the
+     *  <p>{@summary This method is used by the
      *  {@link java.util.ServiceLoader}
      *  to obtain the instance for this
      *  {@link org.tquadrat.foundation.lang.StringConverter}
-     *  implementation.
+     *  implementation.}</p>
      *
      *  @return The instance for this {@code StringConverter} implementation.
      */

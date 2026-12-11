@@ -1,0 +1,431 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:cc="http://creativecommons.org/ns#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:svg="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     version='1.1'
+     baseProfile='full'
+     width='1374.000'
+     height='1067.000'>
+    <defs>
+        <style><![CDATA[
+            line
+            {
+              stroke: black;
+            }
+            line.separator
+            {
+              stroke:       black;
+              stroke-width: 1;
+            }
+            marker
+            {
+              fill: white;
+            }
+            path
+            {
+              fill:   white;
+              stroke: black;
+            }
+            path.implementation
+            {
+              fill:             none;
+              stroke-dasharray: 5,5;
+              stroke-width:     3;
+            }
+            path.inheritance
+            {
+              fill:         none;
+              stroke-width: 3;
+            }
+            rect
+            {
+              fill:         none;
+              stroke:       black;
+              stroke-width: 2;
+            }
+            rect.externalClass
+            {
+              fill:         #D0D0D0;
+              fill-opacity: 0.8;
+            }
+            rect.focusClass
+            {
+              fill:         #FFFFF9;
+              fill-opacity: 0.8;
+            }
+            rect.otherClass
+            {
+              fill:         #F0E68C;
+              fill-opacity: 0.8;
+            }
+            rect.template
+            {
+              fill:             #FFFFFF;
+              fill-opacity:     1.0;
+              stroke-dasharray: 3,3;
+            }
+            text
+            {
+              font-family: monospace;
+              font-size:   10px;
+              font-weight: bold;
+            }
+            text.abstract
+            {
+              font-style: italic;
+            }
+            text.final
+            {
+              text-decoration: underline;
+            }
+            text.static
+            {
+              font-weight: normal;
+            }
+            text.stereotype
+            {
+              font-size:   8px;
+              font-weight: normal;
+            }
+            ]]></style>
+        <marker id='inheritance'
+                viewBox='0,0,40,40'
+                markerUnits='strokeWidth'
+                refX='40'
+                refY='20'
+                markerWidth='6'
+                markerHeight='6'
+                orient='auto'>
+            <path d='M40,20 l-40,-20 v40 Z'
+                  fill='#ffffff'
+                  stroke='#000000'
+                  stroke-width='3'/>
+        </marker>
+        <marker id='implementation'
+                viewBox='0,0,40,40'
+                markerUnits='strokeWidth'
+                refX='40'
+                refY='20'
+                markerWidth='6'
+                markerHeight='6'
+                orient='auto'>
+            <path d='M40,20 l-40,-20 v40 Z'
+                  fill='#ffffff'
+                  stroke='#000000'
+                  stroke-width='3'/>
+        </marker>
+        <clipPath id='ID000001'>
+            <rect class='focusClass'
+                  height='645.000'
+                  width='1324.000'
+                  x='0.000'
+                  y='0.000'/>
+        </clipPath>
+        <symbol id='org.tquadrat.foundation.value.PhoneNumber'>
+            <g>
+                <g class='focusClass'
+                   clip-path='url(#ID000001)'>
+                    <rect x='0.000'
+                          y='0.000'
+                          width='1324.000'
+                          height='645.000'
+                          class='focusClass'/>
+                    <line x1='0.000'
+                          y1='17.000'
+                          x2='1324.000'
+                          y2='17.000'
+                          class='separator'/>
+                    <text x='629.000'
+                          y='13.000'>PhoneNumber</text>
+                    <line x1='0.000'
+                          y1='309.000'
+                          x2='1324.000'
+                          y2='309.000'
+                          class='separator'/>
+                    <text y='30.000'
+                          class='static final'>+ PATTERN_Code:java.lang.String</text>
+                    <text y='41.000'
+                          class='static final'>+ PATTERN_CountryCode:java.lang.String</text>
+                    <text y='52.000'
+                          class='static final'>+ PATTERN_ExtensionCode:java.lang.String</text>
+                    <text y='63.000'
+                          class='static final'>+ PATTERN_SubscriberCode:java.lang.String</text>
+                    <text y='74.000'
+                          class='static final'>+ PATTERN_TrunkCode:java.lang.String</text>
+                    <text y='85.000'
+                          class='static final'>+ PATTERN_URI_PHONE_NUMBER:java.lang.String</text>
+                    <text y='96.000'
+                          class='static final'>+ PATTERN_VanityCode:java.lang.String</text>
+                    <text y='107.000'
+                          class='static final'>+ PREFIX_EXT_URI:java.lang.String</text>
+                    <text y='118.000'
+                          class='static final'>+ PREFIX_EXT_E123:java.lang.String</text>
+                    <text y='129.000'
+                          class='static final'>+ PREFIX_CONTEXT:java.lang.String</text>
+                    <text y='140.000'
+                          class='final'>- m_CountryCode:java.lang.String</text>
+                    <text y='151.000'
+                          class='final'>- m_DialThroughPossible:boolean</text>
+                    <text y='162.000'
+                          class='final'>- m_ExtensionCode:java.lang.String</text>
+                    <text y='173.000'
+                          class='final'>- m_PhoneContext:java.lang.String</text>
+                    <text y='184.000'
+                          class='final'>- m_SubscriberCode:java.lang.String</text>
+                    <text y='195.000'
+                          class='final'>- m_TrunkCode:java.lang.String</text>
+                    <text y='206.000'
+                          class='final'>- m_VanityCode:java.lang.String</text>
+                    <text y='217.000'
+                          class='static final'>- m_CodePattern:java.util.regex.Pattern</text>
+                    <text y='228.000'
+                          class='static final'>- m_CountryCodePattern:java.util.regex.Pattern</text>
+                    <text y='239.000'
+                          class='static final'>- m_E123Pattern:java.util.regex.Pattern</text>
+                    <text y='250.000'
+                          class='static final'>- m_ExtensionCodePattern:java.util.regex.Pattern</text>
+                    <text y='261.000'
+                          class='static final'>+ PATTERN_E123:java.lang.String</text>
+                    <text y='272.000'
+                          class='static final'>- m_SubscriberCodePattern:java.util.regex.Pattern</text>
+                    <text y='283.000'
+                          class='static final'>- m_TrunkCodePattern:java.util.regex.Pattern</text>
+                    <text y='294.000'
+                          class='static final'>- m_URIPhoneNumberPattern:java.util.regex.Pattern</text>
+                    <text y='305.000'
+                          class='static final'>- m_VanityCodePattern:java.util.regex.Pattern</text>
+                    <text x='5.000'
+                          y='322.000'>- PhoneNumber(countryCode:java.lang.String,trunkCode:java.lang.String,subscriberCode:java.lang.String,extensionCode:java.lang.String,dialThroughPossible:boolean,vanityCode:java.lang.String,phoneContext:java.lang.String)</text>
+                    <text x='5.000'
+                          y='333.000'>+ dial(dialer:org.tquadrat.foundation.value.PhoneNumber.Dialer):void</text>
+                    <text x='5.000'
+                          y='344.000'>+ equals(o:java.lang.Object):boolean</text>
+                    <text x='5.000'
+                          y='355.000'>+ formatted():java.lang.String</text>
+                    <text x='5.000'
+                          y='366.000'>+ formatted(showVanityCode:boolean):java.lang.String</text>
+                    <text x='5.000'
+                          y='377.000'>+ formatTo(formatter:java.util.Formatter,flags:int,width:int,precision:int):void</text>
+                    <text x='5.000'
+                          y='388.000'>+ getCountryCode():java.util.Optional&lt;java.lang.String&gt;</text>
+                    <text x='5.000'
+                          y='399.000'
+                          class='static'>+ getE123Pattern():java.lang.String</text>
+                    <text x='5.000'
+                          y='410.000'>+ getExtensionCode():java.util.Optional&lt;java.lang.String&gt;</text>
+                    <text x='5.000'
+                          y='421.000'>+ getSubscriberCode():java.lang.String</text>
+                    <text x='5.000'
+                          y='432.000'>+ getPhoneContext():java.util.Optional&lt;java.lang.String&gt;</text>
+                    <text x='5.000'
+                          y='443.000'>+ getTrunkCode():java.util.Optional&lt;java.lang.String&gt;</text>
+                    <text x='5.000'
+                          y='454.000'
+                          class='static'>+ getValidationPredicate():java.util.function.Predicate&lt;java.lang.String&gt;</text>
+                    <text x='5.000'
+                          y='465.000'>+ getVanityCode():java.util.Optional&lt;java.lang.String&gt;</text>
+                    <text x='5.000'
+                          y='476.000'>+ hashCode():int</text>
+                    <text x='5.000'
+                          y='487.000'>+ isDialThroughPossible():boolean</text>
+                    <text x='5.000'
+                          y='498.000'
+                          class='static'>+ isValid(phoneNumber:java.lang.String):boolean</text>
+                    <text x='5.000'
+                          y='509.000'
+                          class='static'>- isValidCountryCode(countryCode:java.lang.String):boolean</text>
+                    <text x='5.000'
+                          y='520.000'
+                          class='static'>- isValidExtensionCode(extensionCode:java.lang.String):boolean</text>
+                    <text x='5.000'
+                          y='531.000'
+                          class='static'>- isValidSubscriberCode(subscriberCode:java.lang.String):boolean</text>
+                    <text x='5.000'
+                          y='542.000'
+                          class='static'>- isValidTrunkCode(trunkCode:java.lang.String):boolean</text>
+                    <text x='5.000'
+                          y='553.000'
+                          class='static'>- isValidVanityCode(vanityCode:java.lang.String):boolean</text>
+                    <text x='5.000'
+                          y='564.000'
+                          class='static'>+ of(countryCode:java.lang.String,trunkCode:java.lang.String,subscriberCode:java.lang.String,extensionCode:java.lang.String):org.tquadrat.foundation.value.PhoneNumber</text>
+                    <text x='5.000'
+                          y='575.000'
+                          class='static'>+ parse(phoneNumber:java.lang.String):org.tquadrat.foundation.value.PhoneNumber</text>
+                    <text x='5.000'
+                          y='586.000'
+                          class='static'>+ parse(phoneNumber:java.net.URI):org.tquadrat.foundation.value.PhoneNumber</text>
+                    <text x='5.000'
+                          y='597.000'
+                          class='static'>- parseE123(phoneNumber:java.lang.String):org.tquadrat.foundation.value.PhoneNumber</text>
+                    <text x='5.000'
+                          y='608.000'
+                          class='static'>- parseInternal(phoneNumber:java.lang.String):org.tquadrat.foundation.value.PhoneNumber</text>
+                    <text x='5.000'
+                          y='619.000'>+ toString():java.lang.String</text>
+                    <text x='5.000'
+                          y='630.000'>+ toURI():java.net.URI</text>
+                    <text x='5.000'
+                          y='641.000'
+                          class='static'>+ translateVanityCode(vanityCode:java.lang.String):java.lang.String</text>
+                </g>
+            </g>
+        </symbol>
+        <clipPath id='ID000002'>
+            <rect class='externalClass'
+                  height='172.000'
+                  width='244.000'
+                  x='0.000'
+                  y='0.000'/>
+        </clipPath>
+        <symbol id='java.lang.Object'>
+            <g>
+                <g clip-path='url(#ID000002)'>
+                    <rect x='0.000'
+                          y='0.000'
+                          width='244.000'
+                          height='172.000'
+                          class='externalClass'/>
+                    <line x1='0.000'
+                          y1='17.000'
+                          x2='244.000'
+                          y2='17.000'
+                          class='separator'/>
+                    <text x='104.000'
+                          y='13.000'>Object</text>
+                    <line x1='0.000'
+                          y1='34.000'
+                          x2='244.000'
+                          y2='34.000'
+                          class='separator'/>
+                    <text x='5.000'
+                          y='30.000'/>
+                    <text x='5.000'
+                          y='47.000'>+ Object()</text>
+                    <text x='5.000'
+                          y='58.000'>+ getClass():java.lang.Class&lt;?&gt;</text>
+                    <text x='5.000'
+                          y='69.000'>+ hashCode():int</text>
+                    <text x='5.000'
+                          y='80.000'>+ equals(arg0:java.lang.Object):boolean</text>
+                    <text x='5.000'
+                          y='91.000'># clone():java.lang.Object</text>
+                    <text x='5.000'
+                          y='102.000'>+ toString():java.lang.String</text>
+                    <text x='5.000'
+                          y='113.000'>+ notify():void</text>
+                    <text x='5.000'
+                          y='124.000'>+ notifyAll():void</text>
+                    <text x='5.000'
+                          y='135.000'>+ wait():void</text>
+                    <text x='5.000'
+                          y='146.000'>+ wait(arg0:long):void</text>
+                    <text x='5.000'
+                          y='157.000'>+ wait(arg0:long,arg1:int):void</text>
+                    <text x='5.000'
+                          y='168.000'># finalize():void</text>
+                </g>
+            </g>
+        </symbol>
+        <clipPath id='ID000003'>
+            <rect class='externalClass'
+                  height='62.000'
+                  width='418.000'
+                  x='0.000'
+                  y='0.000'/>
+        </clipPath>
+        <symbol id='java.util.Formattable'>
+            <g>
+                <g clip-path='url(#ID000003)'>
+                    <rect x='0.000'
+                          y='0.000'
+                          width='418.000'
+                          height='62.000'
+                          class='externalClass'/>
+                    <line x1='0.000'
+                          y1='28.000'
+                          x2='418.000'
+                          y2='28.000'
+                          class='separator'/>
+                    <text x='182.600'
+                          y='13.000'
+                          class='stereotype'>&#xAB;Interface&#xBB;</text>
+                    <text x='176.000'
+                          y='24.000'
+                          class='abstract'>Formattable</text>
+                    <line x1='0.000'
+                          y1='45.000'
+                          x2='418.000'
+                          y2='45.000'
+                          class='separator'/>
+                    <text x='5.000'
+                          y='41.000'/>
+                    <text x='5.000'
+                          y='58.000'
+                          class='abstract'>+ formatTo(arg0:java.util.Formatter,arg1:int,arg2:int,arg3:int):void</text>
+                </g>
+            </g>
+        </symbol>
+        <clipPath id='ID000004'>
+            <rect class='externalClass'
+                  height='62.000'
+                  width='82.000'
+                  x='0.000'
+                  y='0.000'/>
+        </clipPath>
+        <symbol id='java.io.Serializable'>
+            <g>
+                <g clip-path='url(#ID000004)'>
+                    <rect x='0.000'
+                          y='0.000'
+                          width='82.000'
+                          height='62.000'
+                          class='externalClass'/>
+                    <line x1='0.000'
+                          y1='28.000'
+                          x2='82.000'
+                          y2='28.000'
+                          class='separator'/>
+                    <text x='14.600'
+                          y='13.000'
+                          class='stereotype'>&#xAB;Interface&#xBB;</text>
+                    <text x='5.000'
+                          y='24.000'
+                          class='abstract'>Serializable</text>
+                    <line x1='0.000'
+                          y1='45.000'
+                          x2='82.000'
+                          y2='45.000'
+                          class='separator'/>
+                    <text x='5.000'
+                          y='41.000'/>
+                    <text x='5.000'
+                          y='58.000'/>
+                </g>
+            </g>
+        </symbol>
+    </defs>
+    <path class='inheritance'
+          d='M637.000,297.000 c0.000,-85.000,-408.000,0.000,-408.000,-85.000 v-15'
+          marker-end='url(#inheritance)'/>
+    <path class='implementation'
+          d='M687.000,297.000 L687.000,87.000'
+          marker-end='url(#implementation)'/>
+    <path class='implementation'
+          d='M737.000,297.000 c0.000,-195.000,408.000,0.000,408.000,-195.000 v-15'
+          marker-end='url(#implementation)'/>
+    <use x='107.000'
+         y='25.000'
+         xlink:href='#java.lang.Object'/>
+    <use x='478.000'
+         y='25.000'
+         xlink:href='#java.util.Formattable'/>
+    <use x='1104.000'
+         y='25.000'
+         xlink:href='#java.io.Serializable'/>
+    <use x='25.000'
+         y='297.000'
+         xlink:href='#org.tquadrat.foundation.value.PhoneNumber'/>
+</svg>

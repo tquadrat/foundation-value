@@ -8,6 +8,7 @@
 <meta name="description" content="declaration: module: org.tquadrat.foundation.value, package: org.tquadrat.foundation.value, enum: WindForce">
 <meta name="generator" content="javadoc/ClassWriter">
 <meta name="keywords" content="org.tquadrat.foundation.value.WindForce class">
+<meta name="keywords" content="m_SpeedFactor">
 <meta name="keywords" content="m_MaxSpeed">
 <meta name="keywords" content="m_Number">
 <meta name="keywords" content="m_TranslationTable">
@@ -16,7 +17,9 @@
 <meta name="keywords" content="determineWindForce()">
 <meta name="keywords" content="emptySet()">
 <meta name="keywords" content="getMaxSpeed()">
+<meta name="keywords" content="getMediumSpeed()">
 <meta name="keywords" content="getNumber()">
+<meta name="keywords" content="printTable()">
 <meta name="keywords" content="toString()">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/jquery-ui.min.css">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/stylesheet.css">
@@ -30,7 +33,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.16 API</p></div>      <p>Build: 2026-11-24T01:11:21.892711883Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.16 API</p></div>      <p>Build: 2026-12-11T19:44:34.103995423Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -91,6 +94,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
+<li><a href="#m_SpeedFactor" tabindex="0">m_SpeedFactor</a></li>
 <li><a href="#m_MaxSpeed" tabindex="0">m_MaxSpeed</a></li>
 <li><a href="#m_Number" tabindex="0">m_Number</a></li>
 <li><a href="#m_TranslationTable" tabindex="0">m_TranslationTable</a></li>
@@ -110,7 +114,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#determineWindForce(org.tquadrat.foundation.value.SpeedValue)" tabindex="0">determineWindForce(SpeedValue)</a></li>
 <li><a href="#emptySet()" tabindex="0">emptySet()</a></li>
 <li><a href="#getMaxSpeed()" tabindex="0">getMaxSpeed()</a></li>
+<li><a href="#getMediumSpeed()" tabindex="0">getMediumSpeed()</a></li>
 <li><a href="#getNumber()" tabindex="0">getNumber()</a></li>
+<li><a href="#printTable()" tabindex="0">printTable()</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 <li><a href="#toString(java.util.Locale)" tabindex="0">toString(Locale)</a></li>
 </ol>
@@ -134,17 +140,17 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: WindForce.java 1073 2023-10-01 11:08:51Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: WindForce.java 1336 2026-12-11 19:59:29Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.4")
-</span><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-52">WindForce</a></span>
+</span><span class="modifiers">public enum </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-61">WindForce</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a>&gt;</span></div>
-<div class="block">The wind force according to the Beaufort table.</div>
+<div class="block"><p>The wind force according to the Beaufort table.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: WindForce.java 1073 2023-10-01 11:08:51Z tquadrat $</dd>
+<dd>$Id: WindForce.java 1336 2026-12-11 19:59:29Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.0.4</dd>
 
@@ -209,8 +215,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code><a href="#BFT13" class="member-name-link">BFT13</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Wind force 13 Bft.; although it is not official, we added it to the
-list.</div>
+<div class="block">Wind force 13 Bft.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="#BFT2" class="member-name-link">BFT2</a></code></div>
 <div class="col-last even-row-color">
@@ -266,9 +271,14 @@ list.</div>
 <div class="col-last odd-row-color">
 <div class="block">The numerical value for the wind force.</div>
 </div>
-<div class="col-first even-row-color"><code>private static final <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Lazy.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link">Lazy</a><wbr>&lt;<a href="https://tquadrat.github.io/foundation-util/javadoc/org.tquadrat.foundation.util/org/tquadrat/foundation/util/RangeMap.html" title="class or interface in org.tquadrat.foundation.util" class="external-link">RangeMap</a>&lt;<a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a>&gt;&gt;</code></div>
-<div class="col-second even-row-color"><code><a href="#m_TranslationTable" class="member-name-link">m_TranslationTable</a></code></div>
+<div class="col-first even-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></code></div>
+<div class="col-second even-row-color"><code><a href="#m_SpeedFactor" class="member-name-link">m_SpeedFactor</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">The speed factor.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static final <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Lazy.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link">Lazy</a><wbr>&lt;<a href="https://tquadrat.github.io/foundation-util/javadoc/org.tquadrat.foundation.util/org/tquadrat/foundation/util/RangeMap.html" title="class or interface in org.tquadrat.foundation.util" class="external-link">RangeMap</a>&lt;<a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a>&gt;&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#m_TranslationTable" class="member-name-link">m_TranslationTable</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The translation table.</div>
 </div>
 </div>
@@ -287,7 +297,7 @@ list.</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(int,java.lang.String)" class="member-name-link">WindForce</a><wbr>(int&nbsp;number,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;maxSpeed)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>WindForce</code> object.</div>
+<div class="block">Creates a new instance of <code>WindForce</code>.</div>
 </div>
 </div>
 </section>
@@ -322,7 +332,7 @@ list.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#emptySet()" class="member-name-link">emptySet</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Return an empty
+<div class="block">Returns an empty
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link"><code>Set</code></a>
 of <code>WindForce</code> instances.</div>
 </div>
@@ -331,10 +341,20 @@ of <code>WindForce</code> instances.</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns maximum wind speed for this wind force.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNumber()" class="member-name-link">getNumber</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="SpeedValue.html" title="class in org.tquadrat.foundation.value">SpeedValue</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMediumSpeed()" class="member-name-link">getMediumSpeed</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns medium wind speed for this wind force.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNumber()" class="member-name-link">getNumber</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the wind force number.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#printTable()" class="member-name-link">printTable</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Prints a Beaufort table.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -342,8 +362,8 @@ of <code>WindForce</code> instances.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString(java.util.Locale)" class="member-name-link">toString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the String representation for this wind force for the given
-language.</div>
+<div class="block">Returns the String representation for this wind force for
+the given language.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
@@ -380,8 +400,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT0">
 <h3>BFT0</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-62">BFT0</a></span></div>
-<div class="block">Wind force 0 Bft.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-71">BFT0</a></span></div>
+<div class="block"><p>Wind force 0 Bft.</p></div>
 </div>
 </section>
 </li>
@@ -389,8 +409,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT1">
 <h3>BFT1</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-76">BFT1</a></span></div>
-<div class="block">Wind force 1 Bft.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-86">BFT1</a></span></div>
+<div class="block"><p>Wind force 1 Bft.</p></div>
 </div>
 </section>
 </li>
@@ -398,8 +418,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT2">
 <h3>BFT2</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-90">BFT2</a></span></div>
-<div class="block">Wind force 2 Bft.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-101">BFT2</a></span></div>
+<div class="block"><p>Wind force 2 Bft.</p></div>
 </div>
 </section>
 </li>
@@ -407,8 +427,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT3">
 <h3>BFT3</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-104">BFT3</a></span></div>
-<div class="block">Wind force 3 Bft.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-116">BFT3</a></span></div>
+<div class="block"><p>Wind force 3 Bft.</p></div>
 </div>
 </section>
 </li>
@@ -416,8 +436,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT4">
 <h3>BFT4</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-118">BFT4</a></span></div>
-<div class="block">Wind force 4 Bft.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-131">BFT4</a></span></div>
+<div class="block"><p>Wind force 4 Bft.</p></div>
 </div>
 </section>
 </li>
@@ -425,8 +445,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT5">
 <h3>BFT5</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-132">BFT5</a></span></div>
-<div class="block">Wind force 5.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-146">BFT5</a></span></div>
+<div class="block"><p>Wind force 5.</p></div>
 </div>
 </section>
 </li>
@@ -434,8 +454,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT6">
 <h3>BFT6</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-146">BFT6</a></span></div>
-<div class="block">Wind force 6.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-161">BFT6</a></span></div>
+<div class="block"><p>Wind force 6.</p></div>
 </div>
 </section>
 </li>
@@ -443,8 +463,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT7">
 <h3>BFT7</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-160">BFT7</a></span></div>
-<div class="block">Wind force 7.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-176">BFT7</a></span></div>
+<div class="block"><p>Wind force 7.</p></div>
 </div>
 </section>
 </li>
@@ -452,8 +472,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT8">
 <h3>BFT8</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-174">BFT8</a></span></div>
-<div class="block">Wind force 8.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-191">BFT8</a></span></div>
+<div class="block"><p>Wind force 8.</p></div>
 </div>
 </section>
 </li>
@@ -461,8 +481,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT9">
 <h3>BFT9</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-188">BFT9</a></span></div>
-<div class="block">Wind force 9.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-206">BFT9</a></span></div>
+<div class="block"><p>Wind force 9.</p></div>
 </div>
 </section>
 </li>
@@ -470,8 +490,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT10">
 <h3>BFT10</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-202">BFT10</a></span></div>
-<div class="block">Wind force 10 Bft.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-221">BFT10</a></span></div>
+<div class="block"><p>Wind force 10 Bft.</p></div>
 </div>
 </section>
 </li>
@@ -479,8 +499,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT11">
 <h3>BFT11</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-217">BFT11</a></span></div>
-<div class="block">Wind force 11 Bft.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-237">BFT11</a></span></div>
+<div class="block"><p>Wind force 11 Bft.</p></div>
 </div>
 </section>
 </li>
@@ -488,8 +508,8 @@ the order they are declared.</div>
 <section class="detail" id="BFT12">
 <h3>BFT12</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-232">BFT12</a></span></div>
-<div class="block">Wind force 12 Bft.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-253">BFT12</a></span></div>
+<div class="block"><p>Wind force 12 Bft.</p></div>
 </div>
 </section>
 </li>
@@ -497,9 +517,9 @@ the order they are declared.</div>
 <section class="detail" id="BFT13">
 <h3>BFT13</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-247">BFT13</a></span></div>
-<div class="block">Wind force 13 Bft.; although it is not official, we added it to the
-list.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-269">BFT13</a></span></div>
+<div class="block"><p>Wind force 13 Bft.; although it is not official, we added
+it to the list.</p></div>
 </div>
 </section>
 </li>
@@ -512,11 +532,20 @@ list.</div>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="m_SpeedFactor">
+<h3>m_SpeedFactor</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-287">m_SpeedFactor</a></span></div>
+<div class="block"><p>The speed factor.</p></div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="m_MaxSpeed">
 <h3>m_MaxSpeed</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="SpeedValue.html" title="class in org.tquadrat.foundation.value">SpeedValue</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-264">m_MaxSpeed</a></span></div>
-<div class="block">The maximum wind speed in m/s.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="SpeedValue.html" title="class in org.tquadrat.foundation.value">SpeedValue</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-295">m_MaxSpeed</a></span></div>
+<div class="block"><p>The maximum wind speed in m/s.</p></div>
 </div>
 </section>
 </li>
@@ -524,8 +553,8 @@ list.</div>
 <section class="detail" id="m_Number">
 <h3>m_Number</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-270">m_Number</a></span></div>
-<div class="block">The numerical value for the wind force.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-301">m_Number</a></span></div>
+<div class="block"><p>The numerical value for the wind force.</p></div>
 </div>
 </section>
 </li>
@@ -533,8 +562,8 @@ list.</div>
 <section class="detail" id="m_TranslationTable">
 <h3>m_TranslationTable</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Lazy.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link">Lazy</a>&lt;<a href="https://tquadrat.github.io/foundation-util/javadoc/org.tquadrat.foundation.util/org/tquadrat/foundation/util/RangeMap.html" title="class or interface in org.tquadrat.foundation.util" class="external-link">RangeMap</a>&lt;<a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-278">m_TranslationTable</a></span></div>
-<div class="block">The translation table.</div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Lazy.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link">Lazy</a>&lt;<a href="https://tquadrat.github.io/foundation-util/javadoc/org.tquadrat.foundation.util/org/tquadrat/foundation/util/RangeMap.html" title="class or interface in org.tquadrat.foundation.util" class="external-link">RangeMap</a>&lt;<a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-309">m_TranslationTable</a></span></div>
+<div class="block"><p>The translation table.</p></div>
 </div>
 </section>
 </li>
@@ -550,9 +579,9 @@ list.</div>
 <section class="detail" id="&lt;init&gt;(int,java.lang.String)">
 <h3>WindForce</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-309">WindForce</a></span><wbr><span class="parameters">(int&nbsp;number,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-340">WindForce</a></span><wbr><span class="parameters">(int&nbsp;number,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;maxSpeed)</span></div>
-<div class="block">Creates a new <code>WindForce</code> object.</div>
+<div class="block"><p>Creates a new instance of <code>WindForce</code>.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>number</code> - The numerical wind force.</dd>
@@ -573,7 +602,7 @@ list.</div>
 <section class="detail" id="values()">
 <h3>values</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-52">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-61">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -587,7 +616,7 @@ the order they are declared.</div>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-52">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-61">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -608,8 +637,8 @@ not permitted.)</div>
 <section class="detail" id="determineWindForce(double)">
 <h3>determineWindForce</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-326">determineWindForce</a></span><wbr><span class="parameters">(double&nbsp;speed)</span></div>
-<div class="block">Returns the wind force for the given wind speed.</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-355">determineWindForce</a></span><wbr><span class="parameters">(double&nbsp;speed)</span></div>
+<div class="block"><p>Returns the wind force for the given wind speed.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>speed</code> - The wind speed in m/s.</dd>
@@ -623,9 +652,9 @@ not permitted.)</div>
 <section class="detail" id="determineWindForce(org.tquadrat.foundation.value.Speed,double)">
 <h3>determineWindForce</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-338">determineWindForce</a></span><wbr><span class="parameters">(<a href="Speed.html" title="enum class in org.tquadrat.foundation.value">Speed</a>&nbsp;unit,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-367">determineWindForce</a></span><wbr><span class="parameters">(<a href="Speed.html" title="enum class in org.tquadrat.foundation.value">Speed</a>&nbsp;unit,
  double&nbsp;speed)</span></div>
-<div class="block">Returns the wind force for the given wind speed.</div>
+<div class="block"><p>Returns the wind force for the given wind speed.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>unit</code> - The unit for the speed value.</dd>
@@ -640,8 +669,8 @@ not permitted.)</div>
 <section class="detail" id="determineWindForce(org.tquadrat.foundation.value.SpeedValue)">
 <h3>determineWindForce</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-349">determineWindForce</a></span><wbr><span class="parameters">(<a href="SpeedValue.html" title="class in org.tquadrat.foundation.value">SpeedValue</a>&nbsp;speed)</span></div>
-<div class="block">Returns the wind force for the given wind speed.</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-378">determineWindForce</a></span><wbr><span class="parameters">(<a href="SpeedValue.html" title="class in org.tquadrat.foundation.value">SpeedValue</a>&nbsp;speed)</span></div>
+<div class="block"><p>Returns the wind force for the given wind speed.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>speed</code> - The wind speed.</dd>
@@ -655,10 +684,10 @@ not permitted.)</div>
 <section class="detail" id="emptySet()">
 <h3>emptySet</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-362">emptySet</a></span>()</div>
-<div class="block">Return an empty
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-391">emptySet</a></span>()</div>
+<div class="block"><p>Returns an empty
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link"><code>Set</code></a>
-of <code>WindForce</code> instances.</div>
+of <code>WindForce</code> instances.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>An empty set.</dd>
@@ -670,8 +699,8 @@ of <code>WindForce</code> instances.</div>
 <section class="detail" id="getMaxSpeed()">
 <h3>getMaxSpeed</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="SpeedValue.html" title="class in org.tquadrat.foundation.value">SpeedValue</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-369">getMaxSpeed</a></span>()</div>
-<div class="block">Returns maximum wind speed for this wind force.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="SpeedValue.html" title="class in org.tquadrat.foundation.value">SpeedValue</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-398">getMaxSpeed</a></span>()</div>
+<div class="block"><p>Returns maximum wind speed for this wind force.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The maximum speed.</dd>
@@ -680,11 +709,24 @@ of <code>WindForce</code> instances.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="getMediumSpeed()">
+<h3>getMediumSpeed</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="SpeedValue.html" title="class in org.tquadrat.foundation.value">SpeedValue</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-405">getMediumSpeed</a></span>()</div>
+<div class="block"><p>Returns medium wind speed for this wind force.</p></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The medium speed of wind for this wind force.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getNumber()">
 <h3>getNumber</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-376">getNumber</a></span>()</div>
-<div class="block">Returns the wind force number.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-420">getNumber</a></span>()</div>
+<div class="block"><p>Returns the wind force number.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The number.</dd>
@@ -693,10 +735,23 @@ of <code>WindForce</code> instances.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="printTable()">
+<h3>printTable</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-427">printTable</a></span>()</div>
+<div class="block"><p>Prints a Beaufort table.</p></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The table.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-381">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-457">toString</a></span>()</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a>&gt;</code></dd>
@@ -708,9 +763,9 @@ of <code>WindForce</code> instances.</div>
 <section class="detail" id="toString(java.util.Locale)">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-397">toString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale)</span></div>
-<div class="block">Returns the String representation for this wind force for the given
-language.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/WindForce.html#line-473">toString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale)</span></div>
+<div class="block"><p>Returns the String representation for this wind force for
+the given language.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>locale</code> - The locale.</dd>

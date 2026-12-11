@@ -18,29 +18,31 @@
 
 package org.tquadrat.foundation.value;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.util.stringconverter.DimensionedValueStringConverter;
+import static org.apiguardian.api.API.Status.STABLE;
 
 import java.io.Serial;
 import java.math.BigDecimal;
+import java.util.ServiceLoader;
 
-import static org.apiguardian.api.API.Status.STABLE;
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.lang.StringConverter;
+import org.tquadrat.foundation.util.stringconverter.DimensionedValueStringConverter;
 
 /**
- *  The implementation of
- *  {@link org.tquadrat.foundation.lang.StringConverter}
+ *  <p>{@summary The implementation of
+ *  {@link StringConverter}
  *  for
  *  {@link AreaValue}
- *  instances.
+ *  instances.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: AreaValueStringConverter.java 1195 2026-04-15 21:33:40Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: AreaValueStringConverter.java 1331 2026-12-09 00:44:03Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: AreaValueStringConverter.java 1195 2026-04-15 21:33:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: AreaValueStringConverter.java 1331 2026-12-09 00:44:03Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public class AreaValueStringConverter extends DimensionedValueStringConverter<Area,AreaValue>
 {
@@ -48,7 +50,8 @@ public class AreaValueStringConverter extends DimensionedValueStringConverter<Ar
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
      *
      *  @hidden
      */
@@ -56,7 +59,7 @@ public class AreaValueStringConverter extends DimensionedValueStringConverter<Ar
     private static final long serialVersionUID = 1L;
 
     /**
-     *  An instance of this class.
+     *  <p>{@summary An instance of this class.}</p>
      */
     public static final AreaValueStringConverter INSTANCE = new AreaValueStringConverter();
 
@@ -64,7 +67,7 @@ public class AreaValueStringConverter extends DimensionedValueStringConverter<Ar
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new instance of {@code AreaValueStringConverter}.
+     *  <p>{@summary {@constructor}}</p>
      */
     public AreaValueStringConverter() { super( AreaValue.class ); }
 
@@ -81,11 +84,11 @@ public class AreaValueStringConverter extends DimensionedValueStringConverter<Ar
     }   //  createValue()
 
     /**
-     *  This method is used by the
-     *  {@link java.util.ServiceLoader}
+     *  <p>{@summary This method is used by the
+     *  {@link ServiceLoader}
      *  to obtain the instance for this
-     *  {@link org.tquadrat.foundation.lang.StringConverter}
-     *  implementation.
+     *  {@link StringConverter}
+     *  implementation.}</p>
      *
      *  @return The instance for this {@code StringConverter} implementation.
      */

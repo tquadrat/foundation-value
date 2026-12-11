@@ -17,28 +17,28 @@
 
 package org.tquadrat.foundation.value;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
-
-import java.math.BigDecimal;
-
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
+import java.math.BigDecimal;
+
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
+
 /**
- *  The various instances of force &hellip;
+ *  <p>{@summary The various instances of force &hellip;}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Force.java 1195 2026-04-15 21:33:40Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Force.java 1334 2026-12-11 16:19:13Z tquadrat $
  *  @since 0.3.0
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Force.java 1195 2026-04-15 21:33:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Force.java 1334 2026-12-11 16:19:13Z tquadrat $" )
 @API( status = STABLE, since = "0.3.0" )
 public enum Force implements DimensionWithLinearConversion
 {
@@ -46,7 +46,7 @@ public enum Force implements DimensionWithLinearConversion
     ====** Enum Declaration **=================================================
         \*------------------*/
     /**
-     *  A micro Newton.
+     *  <p>{@summary A micro Newton.}</p>
      */
     MICRONEWTON( new BigDecimal( "1E-6" ), "µN", 1 ),
 
@@ -57,27 +57,27 @@ public enum Force implements DimensionWithLinearConversion
     DYN( new BigDecimal( "1E-5" ), "dyn", 1 ),
 
     /**
-     *  A pond
+     *  <p>{@summary A pond}</p>
      */
     POND( new BigDecimal( "0.00980665" ), "p" ),
 
     /**
-     *  A Newton.
+     *  <p>{@summary A Newton.}</p>
      */
     NEWTON( BigDecimal.ONE, "N", 1 ),
 
     /**
-     *  A kilo pond
+     *  <p>{@summary A kilo pond.}</p>
      */
     KILOPOND( new BigDecimal( "9.80665" ), "kp" ),
 
     /**
-     *  A kilo Newton.
+     *  <p>{@summary A kilo Newton.}</p>
      */
     KILONEWTON( new BigDecimal( "1000" ), "kN", 1 ),
 
     /**
-     *  A Mega pond
+     *  <p>{@summary A Mega pond.}</p>
      */
     MEGAPOND( new BigDecimal( "9806.65" ), "Mp" );
 
@@ -85,17 +85,17 @@ public enum Force implements DimensionWithLinearConversion
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The factor.
+     *  <p>{@summary The factor.}</p>
      */
     private final BigDecimal m_Factor;
 
     /**
-     *  The default precision.
+     *  <p>{@summary The default precision.}</p>
      */
     private final int m_Precision;
 
     /**
-     *  The unit string.
+     *  <p>{@summary The unit string.}</p>
      */
     private final String m_UnitSymbol;
 
@@ -103,8 +103,8 @@ public enum Force implements DimensionWithLinearConversion
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code Force} instance, with a default precision of zero
-     *  mantissa digits.
+     *  <p>{@summary Creates a new {@class} instance, with a default precision
+     *  of zero mantissa digits.}</p>
      *
      *  @param  factor  The factor.
      *  @param  unitSymbol    The unit symbol String.
@@ -115,7 +115,7 @@ public enum Force implements DimensionWithLinearConversion
     }   //  Force()
 
     /**
-     *  Creates a new {@code Force} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  factor  The factor.
      *  @param  unitSymbol    The unit symbol String.
@@ -145,7 +145,8 @@ public enum Force implements DimensionWithLinearConversion
     public final BigDecimal factor() { return m_Factor; }
 
     /**
-     *  Returns the {@code Force} instance for the given unit symbol.
+     *  <p>{@summary Returns the {@code Force} instance for the given unit
+     *  symbol.}</p>
      *
      *  @param  unitSymbol  The unit symbol.
      *  @return The respective instance.

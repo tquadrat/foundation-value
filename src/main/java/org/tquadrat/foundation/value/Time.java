@@ -17,10 +17,13 @@
 
 package org.tquadrat.foundation.value;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.lang.CommonConstants;
-import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
+import static java.lang.String.format;
+import static java.math.BigDecimal.TEN;
+import static java.util.Arrays.stream;
+import static org.apiguardian.api.API.Status.STABLE;
+import static org.tquadrat.foundation.lang.CommonConstants.TROPICAL_YEAR;
+import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
+import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
 import java.math.BigDecimal;
 import java.time.Duration;
@@ -30,13 +33,10 @@ import java.time.temporal.TemporalUnit;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
-import static java.lang.String.format;
-import static java.math.BigDecimal.TEN;
-import static java.util.Arrays.stream;
-import static org.apiguardian.api.API.Status.STABLE;
-import static org.tquadrat.foundation.lang.CommonConstants.TROPICAL_YEAR;
-import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
-import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.lang.CommonConstants;
+import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
 
 /**
  *  <p>{@summary The various instances of time periods &hellip;}</p>
@@ -46,14 +46,14 @@ import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
  *  {@link java.time.temporal.ChronoUnit}
  *  wherever possible.</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Time.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Time.java 1334 2026-12-11 16:19:13Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Time.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Time.java 1334 2026-12-11 16:19:13Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public enum Time implements DimensionWithLinearConversion
 {
@@ -61,37 +61,37 @@ public enum Time implements DimensionWithLinearConversion
     ====** Enum Declaration **=================================================
         \*------------------*/
     /**
-     *  A nanosecond.
+     *  <p>{@summary A nanosecond.}</p>
      */
     NANOSECOND( new BigDecimal( "1E-9" ), "ns", TimeUnit.NANOSECONDS, ChronoUnit.NANOS ),
 
     /**
-     *  A microsecond.
+     *  <p>{@summary A microsecond.}</p>
      */
     MICROSECOND( new BigDecimal( "1E-6" ), "µs", TimeUnit.MICROSECONDS, ChronoUnit.MICROS ),
 
     /**
-     *  A millisecond.
+     *  <p>{@summary A millisecond.}</p>
      */
     MILLISECOND( new BigDecimal( "0.001" ), "ms", TimeUnit.MILLISECONDS, ChronoUnit.MILLIS ),
 
     /**
-     *  A second.
+     *  <p>{@summary A second.}</p>
      */
     SECOND( BigDecimal.ONE, "s", TimeUnit.SECONDS, ChronoUnit.SECONDS ),
 
     /**
-     *  A minute.
+     *  <p>{@summary A minute.}</p>
      */
     MINUTE( new BigDecimal( "60" ), "min", TimeUnit.MINUTES, ChronoUnit.MINUTES ),
 
     /**
-     *  An hour.
+     *  <p>{@summary An hour.}</p>
      */
     HOUR( new BigDecimal( "3600.0" ), "h", TimeUnit.HOURS, ChronoUnit.HOURS ),
 
     /**
-     *  Half a day.
+     *  <p>{@summary Half a day.}</p>
      */
     HALF_DAY( new BigDecimal( "43200.0" ), "d/2", null, ChronoUnit.HALF_DAYS )
     {
@@ -103,17 +103,17 @@ public enum Time implements DimensionWithLinearConversion
     },
 
     /**
-     *  A day.
+     *  <p>{@summary A day.}</p>
      */
     DAY( new BigDecimal( "86400.0" ), "d", TimeUnit.DAYS, ChronoUnit.DAYS ),
 
     /**
-     *  A week (7 days).
+     *  <p>{@summary A week (7 days).}</p>
      */
     WEEK( new BigDecimal( "604800.0" ), "w", null, ChronoUnit.WEEKS ),
 
     /**
-     *  A fortnight (2 weeks or 14 days).
+     *  <p>{@summary A fortnight (2 weeks or 14 days).}</p>
      */
     FORTNIGHT( new BigDecimal( "1209600.0" ), "fortnight", null, null )
     {
@@ -176,7 +176,7 @@ public enum Time implements DimensionWithLinearConversion
     },
 
     /**
-     *  A tropical year, according to SI.
+     *  <p>{@summary A tropical year, according to SI.}</p>
      *
      *  @see CommonConstants#TROPICAL_YEAR
      */
@@ -224,17 +224,17 @@ public enum Time implements DimensionWithLinearConversion
     ====** Inner Classes **====================================================
         \*---------------*/
     /**
-     *  An implementation of
+     *  <p>{@summary An implementation of
      *  {@link TemporalUnit},
-     *  based on the settings for the {@code Time} instance.
+     *  based on the settings for the {@code Time} instance.}</p>
      *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Time.java 1258 2026-06-04 18:33:06Z tquadrat $
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: Time.java 1334 2026-12-11 16:19:13Z tquadrat $
      *  @since 0.1.0
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: Time.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Time.java 1334 2026-12-11 16:19:13Z tquadrat $" )
     @API( status = STABLE, since = "0.1.0" )
     private class TemporalUnitImpl implements TemporalUnit
     {
@@ -242,12 +242,12 @@ public enum Time implements DimensionWithLinearConversion
         ====** Attributes **===================================================
             \*------------*/
         /**
-         *  The duration for this temporal unit.
+         *  <p>{@summary The duration for this temporal unit.}</p>
          */
         private final Duration m_Duration;
 
         /**
-         *  The name of this temporal unit.
+         *  <p>{@summary The name of this temporal unit.}</p>
          */
         private final String m_Name;
 
@@ -255,7 +255,7 @@ public enum Time implements DimensionWithLinearConversion
         ====** Constructors **=================================================
             \*--------------*/
         /**
-         *  Creates a new {@code TemporalUnitImpl} instance.
+         *  <p>{@summary {@constructor}}</p>>
          *
          *  @param  name    The name of this temporal unit.
          */
@@ -323,23 +323,25 @@ public enum Time implements DimensionWithLinearConversion
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The factor.
+     *  <p>{@summary The factor.}</p>
      */
     private final BigDecimal m_Factor;
 
     /**
-     *  The unit symbol.
+     *  <p>{@summary The unit symbol.}</p>
      */
     private final String m_UnitSymbol;
 
     /**
-     *  The time unit as used by the {@code java.time} package.
+     *  <p>{@summary The time unit as used by the {@code java.time}
+     *  package.}</p>
      */
     @SuppressWarnings( "OptionalUsedAsFieldOrParameterType" )
     private final Optional<TemporalUnit> m_TemporalUnit;
 
     /**
-     *  The time unit as used by the {@code java.util.concurrent} package.
+     *  <p>{@summary The time unit as used by the {@code java.util.concurrent}
+     *  package.}</p>
      */
     private final TimeUnit m_TimeUnit;
 
@@ -347,7 +349,7 @@ public enum Time implements DimensionWithLinearConversion
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code Time} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  factor  The factor.
      *  @param  unitSymbol  The unit symbol.
@@ -368,8 +370,8 @@ public enum Time implements DimensionWithLinearConversion
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Returns this instance of {@code Time} as an instance of
-     *  {@link TemporalUnit}.
+     *  <p>{@summary Returns this instance of {@code Time} as an instance of
+     *  {@link TemporalUnit}.}</p>
      *
      *  @return {@code this} as {@code TemporalUnit}.
      */
@@ -390,8 +392,9 @@ public enum Time implements DimensionWithLinearConversion
     public final BigDecimal factor() { return m_Factor; }
 
     /**
-     *  Returns the {@code Time} instance for the given instance of
-     *  {@link ChronoUnit}.
+     *  <p>{@summary Returns the {@code Time} instance for the given instance
+     *  of
+     *  {@link ChronoUnit}.}</p>
      *
      *  @param  unit    The unit.
      *  @return The respective instance.
@@ -411,8 +414,9 @@ public enum Time implements DimensionWithLinearConversion
     }   //  forUnit()
 
     /**
-     *  Returns the {@code Time} instance for the given instance of
-     *  {@link TemporalUnit}.
+     *  <p>{@summary Returns the {@code Time} instance for the given instance
+     *  of
+     *  {@link TemporalUnit}.}</p>
      *
      *  @param  unit    The unit.
      *  @return The respective instance.
@@ -432,8 +436,9 @@ public enum Time implements DimensionWithLinearConversion
     }   //  forUnit()
 
     /**
-     *  Returns the {@code Time} instance for the given instance of
-     *  {@link TimeUnit}.
+     *  <p>{@summary Returns the {@code Time} instance for the given instance
+     *  of
+     *  {@link TimeUnit}.}</p>
      *
      *  @param  unit    The unit.
      *  @return The respective instance.
@@ -453,7 +458,8 @@ public enum Time implements DimensionWithLinearConversion
     }   //  forUnit()
 
     /**
-     *  Returns the {@code Time} instance for the given unit.
+     *  <p>{@summary Returns the {@code Time} instance for the given
+     *  unit.}</p>
      *
      *  @param  unitSymbol  The unit symbol.
      *  @return The respective instance.
@@ -473,11 +479,11 @@ public enum Time implements DimensionWithLinearConversion
     }   //  forUnit()
 
     /**
-     *  Returns the correspondent
+     *  <p>{@summary Returns the correspondent
      *  {@link TemporalUnit}
      *  for this instance, as used by the {@code java.time}
-     *  package. Because  we define here more units as in that package, the
-     *  return value may be {@null}.
+     *  package.} Because  we define here more units as in that package, the
+     *  return value may be {@null}.</p>
      *
      *  @return The corresponding temporal unit instance, or {@null} if
      *      there is no corresponding time unit.
@@ -486,11 +492,11 @@ public enum Time implements DimensionWithLinearConversion
     public final TemporalUnit getTemporalUnit() { return m_TemporalUnit.orElse( asTemporalUnit() ); }
 
     /**
-     *  Returns the correspondent
+     *  <p>{@summary Returns the correspondent
      *  {@link TimeUnit}
      *  for this instance, as used by the {@code java.util.concurrent}
-     *  package. Because  we define here more units as in that package, the
-     *  return value may be {@null}.
+     *  package.} Because  we define here more units as in that package, the
+     *  return value may be {@null}.</p>
      *
      *  @return The corresponding time unit instance, or {@null} if
      *      there is no corresponding time unit.
