@@ -68,7 +68,7 @@ import org.tquadrat.foundation.util.stringconverter.PathStringConverter;
  *  <p>Each IBAN starts with a country code (ISO 3166-1 alpha-2-Code) that
  *  identifies the country for the bank account. The length of the IBAN differs
  *  from country to country, the value can be obtained from a registry that is
- *  maintained at SWIFT. An excerpt of that registry as added to this  library;
+ *  maintained at SWIFT. An excerpt of that registry as added to this library;
  *  for the release parameter refer to
  *  {@link #getReleaseNumber()}
  *  and
@@ -95,7 +95,8 @@ import org.tquadrat.foundation.util.stringconverter.PathStringConverter;
  *  of this class first.</p>
  *  <p>The method
  *  {@link #toString()}
- *  returns the raw IBAN, without any formatting. To get a &quot;pretty printed&quot; output for the IBAN, use
+ *  returns the raw IBAN, without any formatting. To get a &quot;pretty
+ *  printed&quot; output for the IBAN, use
  *  {@link #formatted()}
  *  or</p>
  *  {@snippet :
@@ -108,13 +109,13 @@ import org.tquadrat.foundation.util.stringconverter.PathStringConverter;
  *  &quot;<code>DE43&#8239;1234&#8239;5678&#8239;9012&#8239;3456&#8239;78</code>&quot;</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: IBAN.java 1331 2026-12-09 00:44:03Z tquadrat $
+ *  @version $Id: IBAN.java 1338 2026-12-13 20:37:50Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( {"NewClassNamingConvention", "SerializableDeserializableClassInSecureContext"} )
-@ClassVersion( sourceVersion = "$Id: IBAN.java 1331 2026-12-09 00:44:03Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: IBAN.java 1338 2026-12-13 20:37:50Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class IBAN implements CharSequence, Comparable<IBAN>, Formattable, Serializable
 {
@@ -128,12 +129,12 @@ public final class IBAN implements CharSequence, Comparable<IBAN>, Formattable, 
      *  @param  length  The IBAN length for that country.
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: IBAN.java 1331 2026-12-09 00:44:03Z tquadrat $
+     *  @version $Id: IBAN.java 1338 2026-12-13 20:37:50Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: IBAN.java 1331 2026-12-09 00:44:03Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: IBAN.java 1338 2026-12-13 20:37:50Z tquadrat $" )
     @API( status = INTERNAL, since = "0.25.17" )
     private static record IBANParam( Locale locale, int length ) {}
 
@@ -141,12 +142,12 @@ public final class IBAN implements CharSequence, Comparable<IBAN>, Formattable, 
      *  <p>{@summary The registry for IBAN related information.}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: IBAN.java 1331 2026-12-09 00:44:03Z tquadrat $
+     *  @version $Id: IBAN.java 1338 2026-12-13 20:37:50Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: IBAN.java 1331 2026-12-09 00:44:03Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: IBAN.java 1338 2026-12-13 20:37:50Z tquadrat $" )
     @API( status = INTERNAL, since = "0.25.17" )
     @NotRecord
     private static final class IBANRegistry
@@ -316,12 +317,12 @@ public final class IBAN implements CharSequence, Comparable<IBAN>, Formattable, 
      *  account number is invalid.}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: IBAN.java 1331 2026-12-09 00:44:03Z tquadrat $
+     *  @version $Id: IBAN.java 1338 2026-12-13 20:37:50Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: IBAN.java 1331 2026-12-09 00:44:03Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: IBAN.java 1338 2026-12-13 20:37:50Z tquadrat $" )
     @API( status = INTERNAL, since = "0.25.17" )
     public static final class InvalidIBANFormatException extends IllegalArgumentException
     {
@@ -329,7 +330,8 @@ public final class IBAN implements CharSequence, Comparable<IBAN>, Formattable, 
         ====** Static Initialisations **=======================================
             \*------------------------*/
         /**
-         *  The serial version UID for objects of this class: {@value}.
+         *  <p>{@summary The serial version UID for objects of this class:
+         *  {@value}.}</p>
          *
          *  @hidden
          */
@@ -367,12 +369,12 @@ public final class IBAN implements CharSequence, Comparable<IBAN>, Formattable, 
      *  does not support the official IBAN format for account numbers.}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: IBAN.java 1331 2026-12-09 00:44:03Z tquadrat $
+     *  @version $Id: IBAN.java 1338 2026-12-13 20:37:50Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: IBAN.java 1331 2026-12-09 00:44:03Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: IBAN.java 1338 2026-12-13 20:37:50Z tquadrat $" )
     @API( status = INTERNAL, since = "0.25.17" )
     public static final class UnsupportedCountryException extends IllegalArgumentException
     {
@@ -380,7 +382,8 @@ public final class IBAN implements CharSequence, Comparable<IBAN>, Formattable, 
         ====** Static Initialisations **=======================================
             \*------------------------*/
         /**
-         *  The serial version UID for objects of this class: {@value}.
+         *  <p>{@summary The serial version UID for objects of this class:
+         *  {@value}.}</p>
          *
          *  @hidden
          */
@@ -400,7 +403,7 @@ public final class IBAN implements CharSequence, Comparable<IBAN>, Formattable, 
         {
             super( """
                 The account number "%1$s" specifies a country that does not support the IBAN format: %2$s (%3$s)\
-                """.formatted( accountNumber, requireNonNullArgument( country, "country" ).getDisplayCountry( ROOT ) ,country.getCountry()) );
+                """.formatted( accountNumber, requireNonNullArgument( country, "country" ).getDisplayCountry( ROOT ), country.getCountry()) );
         }   //  UnsupportedCountryException()
     }
     //  class UnsupportedCountryException

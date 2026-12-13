@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.16 API</p></div>      <p>Build: 2026-12-11T19:44:34.103995423Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.16 API</p></div>      <p>Build: 2026-12-13T20:22:18.896843162Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -115,6 +115,18 @@ instances.</div>
 <dt><a href="../org.tquadrat.foundation.value/org/tquadrat/foundation/value/AreaValueStringConverter.html#%3Cinit%3E()" class="member-name-link">AreaValueStringConverter()</a> - Constructor for class org.tquadrat.foundation.value.<a href="../org.tquadrat.foundation.value/org/tquadrat/foundation/value/AreaValueStringConverter.html" title="class in org.tquadrat.foundation.value">AreaValueStringConverter</a></dt>
 <dd>
 <div class="block">Creates a new instance of <code>AreaValueStringConverter</code>.</div>
+</dd>
+<dt><a href="../org.tquadrat.foundation.value/org/tquadrat/foundation/value/EmailAddress.html#ASCII_DOMAIN_PATTERN" class="member-name-link">ASCII_DOMAIN_PATTERN</a> - Static variable in record class org.tquadrat.foundation.value.<a href="../org.tquadrat.foundation.value/org/tquadrat/foundation/value/EmailAddress.html" title="class in org.tquadrat.foundation.value">EmailAddress</a></dt>
+<dd>
+<div class="block">The regular expression that is used to validate the email
+domain after is was converted to puny code through a call to
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/IDN.html#toASCII(java.lang.String)" title="class or interface in java.net" class="external-link"><code>IDN.toASCII(String)</code></a>,
+including the <code>xn--</code> TLDs: "^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+(?:[a-z]{2,63}|xn--[a-z0-9]{2,59})$".</div>
+</dd>
+<dt><a href="../org.tquadrat.foundation.value/org/tquadrat/foundation/value/EmailAddress.html#asciiDomain()" class="member-name-link">asciiDomain()</a> - Method in record class org.tquadrat.foundation.value.<a href="../org.tquadrat.foundation.value/org/tquadrat/foundation/value/EmailAddress.html" title="class in org.tquadrat.foundation.value">EmailAddress</a></dt>
+<dd>
+<div class="block">Returns the domain part of the email address as ASCII puny
+code.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html#asDuration()" class="member-name-link">asDuration()</a> - Method in class org.tquadrat.foundation.value.<a href="../org.tquadrat.foundation.value/org/tquadrat/foundation/value/TimeValue.html" title="class in org.tquadrat.foundation.value">TimeValue</a></dt>
 <dd>
