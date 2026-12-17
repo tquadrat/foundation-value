@@ -62,12 +62,12 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  occurrences must not be positioned consecutively.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TaxIDGerman.java 1334 2026-12-11 16:19:13Z tquadrat $
+ *  @version $Id: TaxIDGerman.java 1341 2026-12-16 00:31:08Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: TaxIDGerman.java 1334 2026-12-11 16:19:13Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TaxIDGerman.java 1341 2026-12-16 00:31:08Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class TaxIDGerman implements CharSequence, Comparable<TaxIDGerman>, Formattable, Serializable
 {
@@ -246,7 +246,7 @@ public final class TaxIDGerman implements CharSequence, Comparable<TaxIDGerman>,
 
         //---* Done *----------------------------------------------------------
         return retValue;
-    }   //  checkDigitFrequency()
+    }   //  checkFrequency()
 
     /**
      *  {@inheritDoc}
@@ -348,6 +348,15 @@ public final class TaxIDGerman implements CharSequence, Comparable<TaxIDGerman>,
     }   //  formatTo()
 
     /**
+     *  {@inheritDoc}
+     */
+    @Override
+    public final void getChars( final int srcBegin, final int srcEnd, final char[] dst, final int dstBegin )
+    {
+        m_Value.getChars( srcBegin, srcEnd, dst, dstBegin );
+    }   //  getChars()
+
+    /**
      *  <p>{@summary Returns the regular expression that is used to validate
      *  the base format of a tax id.}</p>
      *
@@ -360,6 +369,12 @@ public final class TaxIDGerman implements CharSequence, Comparable<TaxIDGerman>,
      */
     @Override
     public final int hashCode() { return m_Value.hashCode(); }
+
+    /**
+     *  {@inheritDoc}
+     */
+    @Override
+    public final boolean isEmpty() { return m_Value.isEmpty(); }
 
     /**
      *  <p>{@summary Checks whether the given tax id is a valid
