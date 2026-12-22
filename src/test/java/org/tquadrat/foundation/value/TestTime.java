@@ -24,9 +24,10 @@ import static java.util.Locale.GERMANY;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
-import static org.tquadrat.foundation.value.Time.MILLISECOND;
-import static org.tquadrat.foundation.value.Time.MINUTE;
-import static org.tquadrat.foundation.value.Time.YEAR;
+import static org.tquadrat.foundation.value.Time.Unit.MILLISECOND;
+import static org.tquadrat.foundation.value.Time.Unit.MINUTE;
+import static org.tquadrat.foundation.value.Time.Unit.WEEK;
+import static org.tquadrat.foundation.value.Time.Unit.YEAR;
 
 import java.math.BigDecimal;
 import java.time.Duration;
@@ -41,22 +42,23 @@ import java.util.stream.Stream.Builder;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.util.stringconverter.DimensionedValueStringConverter;
 
 /**
  *  Tests for the classes
- *  {@link Time}
+ *  {@link Time.Unit}
  *  and
- *  {@link TimeValue}.
+ *  {@link Time}.
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestTime.java 1335 2026-12-11 18:33:04Z tquadrat $
+ *  @version $Id: TestTime.java 1355 2026-12-21 23:51:14Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestTime.java 1335 2026-12-11 18:33:04Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestTime.java 1355 2026-12-21 23:51:14Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestTime" )
-public class TestTime extends DimensionedValueTestBase<Time,TimeValue>
+public class TestTime extends DimensionedValueTestBase<Time.Unit,Time>
 {
         /*---------*\
     ====** Methods **==========================================================
@@ -65,18 +67,18 @@ public class TestTime extends DimensionedValueTestBase<Time,TimeValue>
      *  {@inheritDoc}
      */
     @Override
-    protected final Collection<Time> getDimensions()
+    protected final Collection<Time.Unit> getDimensions()
     {
-        return asList( Time.values() );
+        return asList( Time.Unit.values() );
     }   //  getDimensions()
 
     /**
      *  {@inheritDoc}
      */
     @Override
-    protected final DimensionedValueStringConverter<Time,TimeValue> getStringConverter()
+    protected final DimensionedValueStringConverter<Time.Unit,Time> getStringConverter()
     {
-        return TimeValueStringConverter.INSTANCE;
+        return TimeStringConverter.INSTANCE;
     }   //  getStringConverter()
 
     /**
@@ -89,11 +91,11 @@ public class TestTime extends DimensionedValueTestBase<Time,TimeValue>
     {
         skipThreadTest();
 
-        var candidate = new TimeValue( YEAR, "22.4456789" );
+        var candidate = new Time( YEAR, "22.4456789" );
 
         assertEquals( "22yr 23w 1d 18h 44min 15,738s", format( GERMANY, "%#s", candidate ) );
 
-        candidate = new TimeValue( MILLISECOND, "10" );
+        candidate = new Time( MILLISECOND, "10" );
         assertEquals( "0,010s", format( GERMANY, "%#s", candidate ) );
 
         assertEquals( "10,00 ms", format( GERMANY, "%6.2s", candidate ) );
@@ -109,11 +111,11 @@ public class TestTime extends DimensionedValueTestBase<Time,TimeValue>
     {
         skipThreadTest();
 
-        var candidate = new TimeValue( MILLISECOND, 10 );
+        var candidate = new Time( MILLISECOND, 10 );
         var value = candidate.baseValue();
         assertEquals( 0, new BigDecimal( "0.01" ).compareTo( value ) );
 
-        candidate = new TimeValue( MINUTE, 10 );
+        candidate = new Time( MINUTE, 10 );
         value = candidate.baseValue();
         assertEquals( 0, new BigDecimal( "600" ).compareTo( value ) );
     }   //  testTimeValues()
@@ -127,52 +129,52 @@ public class TestTime extends DimensionedValueTestBase<Time,TimeValue>
     {
         skipThreadTest();
 
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (Time) null, BigDecimal.ONE ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (Time) null, 1.0 ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (Time) null, "1.0" ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (Time) null, Duration.ofDays( 1 ) ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (Time) null, Period.ofDays( 1 ) ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (Time.Unit) null, BigDecimal.ONE ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (Time.Unit) null, 1.0 ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (Time.Unit) null, "1.0" ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (Time.Unit) null, Duration.ofDays( 1 ) ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (Time.Unit) null, Period.ofDays( 1 ) ) );
 
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (TimeUnit) null, BigDecimal.ONE ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (TimeUnit) null, 1.0 ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (TimeUnit) null, "1.0" ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (TimeUnit) null, Duration.ofDays( 1 ) ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (TimeUnit) null, Period.ofDays( 1 ) ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (TimeUnit) null, BigDecimal.ONE ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (TimeUnit) null, 1.0 ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (TimeUnit) null, "1.0" ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (TimeUnit) null, Duration.ofDays( 1 ) ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (TimeUnit) null, Period.ofDays( 1 ) ) );
 
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (ChronoUnit) null, BigDecimal.ONE ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (ChronoUnit) null, 1.0 ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (ChronoUnit) null, "1.0" ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (ChronoUnit) null, Duration.ofDays( 1 ) ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (ChronoUnit) null, Period.ofDays( 1 ) ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (ChronoUnit) null, BigDecimal.ONE ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (ChronoUnit) null, 1.0 ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (ChronoUnit) null, "1.0" ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (ChronoUnit) null, Duration.ofDays( 1 ) ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (ChronoUnit) null, Period.ofDays( 1 ) ) );
 
-        assertThrows( NullArgumentException.class, () -> new TimeValue( Time.WEEK, (BigDecimal) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( Time.WEEK, (Number) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( Time.WEEK, (String) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( Time.WEEK, (Duration) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( Time.WEEK, (Period) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( WEEK, (BigDecimal) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( WEEK, (Number) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( WEEK, (String) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( WEEK, (Duration) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( WEEK, (Period) null ) );
 
-        assertThrows( NullArgumentException.class, () -> new TimeValue( TimeUnit.DAYS, (BigDecimal) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( TimeUnit.DAYS, (Number) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( TimeUnit.DAYS, (String) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( TimeUnit.DAYS, (Duration) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( TimeUnit.DAYS, (Period) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( TimeUnit.DAYS, (BigDecimal) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( TimeUnit.DAYS, (Number) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( TimeUnit.DAYS, (String) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( TimeUnit.DAYS, (Duration) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( TimeUnit.DAYS, (Period) null ) );
 
-        assertThrows( NullArgumentException.class, () -> new TimeValue( ChronoUnit.DAYS, (BigDecimal) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( ChronoUnit.DAYS, (Number) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( ChronoUnit.DAYS, (String) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( ChronoUnit.DAYS, (Duration) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( ChronoUnit.DAYS, (Period) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( ChronoUnit.DAYS, (BigDecimal) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( ChronoUnit.DAYS, (Number) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( ChronoUnit.DAYS, (String) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( ChronoUnit.DAYS, (Duration) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( ChronoUnit.DAYS, (Period) null ) );
 
-        assertThrows( EmptyArgumentException.class, () -> new TimeValue( Time.WEEK, EMPTY_STRING ) );
-        assertThrows( EmptyArgumentException.class, () -> new TimeValue( TimeUnit.DAYS, EMPTY_STRING ) );
-        assertThrows( EmptyArgumentException.class, () -> new TimeValue( ChronoUnit.DAYS, EMPTY_STRING ) );
+        assertThrows( EmptyArgumentException.class, () -> new Time( WEEK, EMPTY_STRING ) );
+        assertThrows( EmptyArgumentException.class, () -> new Time( TimeUnit.DAYS, EMPTY_STRING ) );
+        assertThrows( EmptyArgumentException.class, () -> new Time( ChronoUnit.DAYS, EMPTY_STRING ) );
 
-        assertThrows( NumberFormatException.class, () -> new TimeValue( Time.WEEK, " " ) );
-        assertThrows( NumberFormatException.class, () -> new TimeValue( TimeUnit.DAYS, " " ) );
-        assertThrows( NumberFormatException.class, () -> new TimeValue( ChronoUnit.DAYS, " " ) );
+        assertThrows( BlankArgumentException.class, () -> new Time( WEEK, " " ) );
+        assertThrows( BlankArgumentException.class, () -> new Time( TimeUnit.DAYS, " " ) );
+        assertThrows( BlankArgumentException.class, () -> new Time( ChronoUnit.DAYS, " " ) );
 
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (Duration) null ) );
-        assertThrows( NullArgumentException.class, () -> new TimeValue( (Period) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (Duration) null ) );
+        assertThrows( NullArgumentException.class, () -> new Time( (Period) null ) );
     }   //  testValueTypeConstructor()
 
     /**
@@ -183,22 +185,22 @@ public class TestTime extends DimensionedValueTestBase<Time,TimeValue>
      *  @throws Exception   Something unexpected went wrong.
      */
     @SuppressWarnings( "unused" )
-    static final Stream<TimeValue> valueProvider() throws Exception
+    static final Stream<Time> valueProvider() throws Exception
     {
-        final Builder<TimeValue> builder = Stream.builder();
-        for( final var u : Time.values() )
+        final Builder<Time> builder = Stream.builder();
+        for( final var u : Time.Unit.values() )
         {
             for( final var v : List.of( "0.0", "1", "3.1415", "23456789", "1024" ) )
             {
-                builder.add( new TimeValue( u, v ) );
+                builder.add( new Time( u, v ) );
             }
             for( final var v : List.of( BigDecimal.ZERO, BigDecimal.ONE, BigDecimal.TEN ) )
             {
-                builder.add( new TimeValue( u, v ) );
+                builder.add( new Time( u, v ) );
             }
             for( final var v : List.of( 0.0, 0.1, 0.2, 0.25, 0.5, 1, 2, 3.1415, 1.0e10 ) )
             {
-                builder.add( new TimeValue( u, v ) );
+                builder.add( new Time( u, v ) );
             }
         }
         builder.add( null );

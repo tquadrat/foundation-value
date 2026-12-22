@@ -22,7 +22,7 @@ import static java.util.Arrays.asList;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
-import static org.tquadrat.foundation.value.Power.WATT;
+import static org.tquadrat.foundation.value.Power.Unit.WATT;
 
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -36,20 +36,21 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.lang.StringConverter;
+import org.tquadrat.foundation.value.Power.Unit;
 
 /**
  *  Tests for the classes
+ *  {@link Power.Unit},
  *  {@link Power},
- *  {@link PowerValue},
  *  and
- *  {@link PowerValueStringConverter}.
+ *  {@link PowerStringConverter}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestPower.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @version $Id: TestPower.java 1355 2026-12-21 23:51:14Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestPower.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestPower.java 1355 2026-12-21 23:51:14Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestPower" )
-public class TestPower extends DimensionedValueTestBase<Power,PowerValue>
+public class TestPower extends DimensionedValueTestBase<Unit,Power>
 {
         /*---------*\
     ====** Methods **==========================================================
@@ -58,18 +59,18 @@ public class TestPower extends DimensionedValueTestBase<Power,PowerValue>
      *  {@inheritDoc}
      */
     @Override
-    protected final Collection<Power> getDimensions()
+    protected final Collection<Unit> getDimensions()
     {
-        return asList( Power.values() );
+        return asList( Unit.values() );
     }   //  getDimensions()
 
     /**
      *  {@inheritDoc}
      */
     @Override
-    protected final StringConverter<PowerValue> getStringConverter()
+    protected final StringConverter<Power> getStringConverter()
     {
-        final var converter = StringConverter.forClass( PowerValue.class );
+        final var converter = StringConverter.forClass( Power.class );
         assertTrue( converter.isPresent() );
         final var retValue = converter.get();
 
@@ -86,39 +87,39 @@ public class TestPower extends DimensionedValueTestBase<Power,PowerValue>
     {
         skipThreadTest();
 
-        assertThrows( NullArgumentException.class, () -> new PowerValue( null, BigDecimal.ONE ) );
-        assertThrows( NullArgumentException.class, () -> new PowerValue( null, 1.0 ) );
-        assertThrows( NullArgumentException.class, () -> new PowerValue( null, "1.0" ) );
-        assertThrows( NullArgumentException.class, () -> new PowerValue( WATT, (BigDecimal) null ) );
-        assertThrows( NullArgumentException.class, () -> new PowerValue( WATT, (String) null ) );
+        assertThrows( NullArgumentException.class, () -> new Power( null, BigDecimal.ONE ) );
+        assertThrows( NullArgumentException.class, () -> new Power( null, 1.0 ) );
+        assertThrows( NullArgumentException.class, () -> new Power( null, "1.0" ) );
+        assertThrows( NullArgumentException.class, () -> new Power( WATT, (BigDecimal) null ) );
+        assertThrows( NullArgumentException.class, () -> new Power( WATT, (String) null ) );
 
-        assertThrows( EmptyArgumentException.class, () -> new PowerValue( WATT, EMPTY_STRING ) );
+        assertThrows( EmptyArgumentException.class, () -> new Power( WATT, EMPTY_STRING ) );
     }   //  testValueTypeConstructor()
 
     /**
      *  Provides test values for
-     *  {@link #testValueConversion(PowerValue)}.
+     *  {@link #testValueConversion(Power)}.
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.
      */
     @SuppressWarnings( "unused" )
-    static final Stream<PowerValue> valueProvider() throws Exception
+    static final Stream<Power> valueProvider() throws Exception
     {
-        final Builder<PowerValue> builder = Stream.builder();
-        for( final var u : Power.values() )
+        final Builder<Power> builder = Stream.builder();
+        for( final var u : Unit.values() )
         {
             for( final var v : List.of( "0.0", "1", "3.1415", "23456789", "1024" ) )
             {
-                builder.add( new PowerValue( u, v ) );
+                builder.add( new Power( u, v ) );
             }
             for( final var v : List.of( BigDecimal.ZERO, BigDecimal.ONE, BigDecimal.TEN ) )
             {
-                builder.add( new PowerValue( u, v ) );
+                builder.add( new Power( u, v ) );
             }
             for( final var v : List.of( 0.0, 0.1, 0.2, 0.25, 0.5, 1, 2, 3.1415, 1.0E+10 ) )
             {
-                builder.add( new PowerValue( u, v ) );
+                builder.add( new Power( u, v ) );
             }
         }
         builder.add( null );
@@ -127,7 +128,7 @@ public class TestPower extends DimensionedValueTestBase<Power,PowerValue>
 
         //---* Done *----------------------------------------------------------
         return retValue;
-    }   //  valueProviderBigDecimal()
+    }   //  valueProvider()
 }
 //  class TestPower
 

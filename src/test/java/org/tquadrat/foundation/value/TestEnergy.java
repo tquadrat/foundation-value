@@ -22,7 +22,7 @@ import static java.util.Arrays.asList;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
-import static org.tquadrat.foundation.value.Energy.JOULE;
+import static org.tquadrat.foundation.value.Energy.Unit.JOULE;
 
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -36,20 +36,21 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.lang.StringConverter;
+import org.tquadrat.foundation.value.Energy.Unit;
 
 /**
  *  Tests for the classes
+ *  {@link Energy.Unit},
  *  {@link Energy},
- *  {@link EnergyValue},
  *  and
- *  {@link EnergyValueStringConverter}.
+ *  {@link EnergyStringConverter}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestEnergy.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @version $Id: TestEnergy.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestEnergy.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestEnergy.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestEnergy" )
-public class TestEnergy extends DimensionedValueTestBase<Energy,EnergyValue>
+public class TestEnergy extends DimensionedValueTestBase<Unit,Energy>
 {
         /*---------*\
     ====** Methods **==========================================================
@@ -58,18 +59,18 @@ public class TestEnergy extends DimensionedValueTestBase<Energy,EnergyValue>
      *  {@inheritDoc}
      */
     @Override
-    protected final Collection<Energy> getDimensions()
+    protected final Collection<Unit> getDimensions()
     {
-        return asList( Energy.values() );
+        return asList( Unit.values() );
     }   //  getDimensions()
 
     /**
      *  {@inheritDoc}
      */
     @Override
-    protected final StringConverter<EnergyValue> getStringConverter()
+    protected final StringConverter<Energy> getStringConverter()
     {
-        final var converter = StringConverter.forClass( EnergyValue.class );
+        final var converter = StringConverter.forClass( Energy.class );
         assertTrue( converter.isPresent() );
         final var retValue = converter.get();
 
@@ -86,39 +87,39 @@ public class TestEnergy extends DimensionedValueTestBase<Energy,EnergyValue>
     {
         skipThreadTest();
 
-        assertThrows( NullArgumentException.class, () -> new EnergyValue( null, BigDecimal.ONE ) );
-        assertThrows( NullArgumentException.class, () -> new EnergyValue( null, 1.0 ) );
-        assertThrows( NullArgumentException.class, () -> new EnergyValue( null, "1.0" ) );
-        assertThrows( NullArgumentException.class, () -> new EnergyValue( JOULE, (BigDecimal) null ) );
-        assertThrows( NullArgumentException.class, () -> new EnergyValue( JOULE, (String) null ) );
+        assertThrows( NullArgumentException.class, () -> new Energy( null, BigDecimal.ONE ) );
+        assertThrows( NullArgumentException.class, () -> new Energy( null, 1.0 ) );
+        assertThrows( NullArgumentException.class, () -> new Energy( null, "1.0" ) );
+        assertThrows( NullArgumentException.class, () -> new Energy( JOULE, (BigDecimal) null ) );
+        assertThrows( NullArgumentException.class, () -> new Energy( JOULE, (String) null ) );
 
-        assertThrows( EmptyArgumentException.class, () -> new EnergyValue( JOULE, EMPTY_STRING ) );
+        assertThrows( EmptyArgumentException.class, () -> new Energy( JOULE, EMPTY_STRING ) );
     }   //  testValueTypeConstructor()
 
     /**
      *  Provides test values for
-     *  {@link #testValueConversion(EnergyValue)}.
+     *  {@link #testValueConversion(Energy)}.
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.
      */
     @SuppressWarnings( "unused" )
-    static final Stream<EnergyValue> valueProvider() throws Exception
+    static final Stream<Energy> valueProvider() throws Exception
     {
-        final Builder<EnergyValue> builder = Stream.builder();
-        for( final var u : Energy.values() )
+        final Builder<Energy> builder = Stream.builder();
+        for( final var u : Energy.Unit.values() )
         {
             for( final var v : List.of( "0.0", "1", "3.1415", "23456789", "1024" ) )
             {
-                builder.add( new EnergyValue( u, v ) );
+                builder.add( new Energy( u, v ) );
             }
             for( final var v : List.of( BigDecimal.ZERO, BigDecimal.ONE, BigDecimal.TEN ) )
             {
-                builder.add( new EnergyValue( u, v ) );
+                builder.add( new Energy( u, v ) );
             }
             for( final var v : List.of( 0.0, 0.1, 0.2, 0.25, 0.5, 1, 2, 3.1415, 1.0E+10 ) )
             {
-                builder.add( new EnergyValue( u, v ) );
+                builder.add( new Energy( u, v ) );
             }
         }
         builder.add( null );

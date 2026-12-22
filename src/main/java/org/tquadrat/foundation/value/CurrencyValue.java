@@ -18,6 +18,7 @@
 package org.tquadrat.foundation.value;
 
 import static java.lang.String.format;
+import static java.math.RoundingMode.UP;
 import static java.util.FormattableFlags.ALTERNATE;
 import static java.util.FormattableFlags.LEFT_JUSTIFY;
 import static java.util.Locale.ROOT;
@@ -25,8 +26,9 @@ import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.hash;
 import static org.tquadrat.foundation.lang.Objects.isNull;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
+import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
-import static org.tquadrat.foundation.lang.value.DimensionedValue.MATH_CONTEXT;
+import static org.tquadrat.foundation.lang.value.DimensionedValue.VALUE_MATH_CONTEXT;
 import static org.tquadrat.foundation.util.StringUtils.padRight;
 
 import java.io.Serial;
@@ -50,13 +52,13 @@ import org.tquadrat.foundation.lang.Objects;
  *  {@link org.tquadrat.foundation.lang.value.DimensionedValue}.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: CurrencyValue.java 1331 2026-12-09 00:44:03Z tquadrat $
+ *  @version $Id: CurrencyValue.java 1354 2026-12-20 16:10:30Z tquadrat $
  *  @since 0.0.4
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "SerializableDeserializableClassInSecureContext" )
-@ClassVersion( sourceVersion = "$Id: CurrencyValue.java 1331 2026-12-09 00:44:03Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: CurrencyValue.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @API( status = STABLE, since = "0.0.4" )
 public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>, Formattable, Serializable
 {
@@ -94,13 +96,12 @@ public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>
      *  <p>{@summary {@constructor}}</p>
      *
      *  @param  unit   The unit.
-     *  @param  value   The value; only absolute (positive) values are allowed,
-     *      a sign will be stripped.
+     *  @param  value  The value.
      */
     public CurrencyValue( final Currency unit, final BigDecimal value )
     {
         m_Unit = requireNonNullArgument( unit, "unit" );
-        m_Value = requireNonNullArgument( value, "value" ).abs().stripTrailingZeros();
+        m_Value = requireNonNullArgument( value, "value" ).stripTrailingZeros();
     }   //  CurrencyValue()
 
     /**
@@ -133,6 +134,29 @@ public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
+    /**
+     *  <p>{@summary Adds the given currency value to this one and returns the
+     *  result as a new instance of {@class}.} This instance remains
+     *  unaffected.</p>
+     *
+     *  @param  other   The value to add.
+     *  @return The result.
+     *  @throws IllegalArgumentException    The currencies are different.
+     */
+    public final CurrencyValue add( final CurrencyValue other )
+    {
+        if( !m_Unit.equals( requireNonNullArgument( other, "other" ).m_Unit ) )
+        {
+            throw new IllegalArgumentException( """
+                The currencies do not match: %1$s != %2$s\
+                """. formatted( m_Unit, other.m_Unit ) );
+        }
+        final var retValue = new CurrencyValue( m_Unit, m_Value.add( other.m_Value ) );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  add()
+
     /**
      *  <p>{@summary Returns the amount.}</p>
      *
@@ -170,12 +194,113 @@ public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>
     @Override
     public final int compareTo( final CurrencyValue other )
     {
-        if( !m_Unit.equals( requireNonNullArgument( other, "other" ).m_Unit ) ) throw new IllegalArgumentException( "Currency differs" );
+        if( !m_Unit.equals( requireNonNullArgument( other, "other" ).m_Unit ) )
+        {
+            throw new IllegalArgumentException( """
+                Cannot compare "%1$s" and "%2$s" because the currency differs\
+                """.formatted( this, other ) );
+        }
         final var retValue = Integer.signum( m_Value.compareTo( other.m_Value ) );
 
         //---* Done *----------------------------------------------------------
         return retValue;
     }   //  compareTo()
+
+    /**
+     *  <p>{@summary Converts this currency value into a value for the given
+     *  other currency, by multiplying this value with the given conversion
+     *  factor.}</p>
+     *  <p>This method creates a new instance of {@class}, this instance
+     *  remains unchanged.</p>
+     *  <p>If the given currency is the same as the current one, an
+     *  {@link IllegalArgumentException}
+     *  is thrown if the conversion factor is not equal to 1.0; otherwise the
+     *  current instance will be returned.</p>
+     *
+     *  @param  newCurrency The currency for the conversion.
+     *  @param  conversionFactor    The conversion factor; must be greater than
+     *      0.0.
+     *  @return The converted currency value.
+     */
+    public final CurrencyValue convert( final Currency newCurrency, final double conversionFactor )
+    {
+        final var retValue = convert( newCurrency, BigDecimal.valueOf( conversionFactor ) );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  convert()
+
+    /**
+     *  <p>{@summary Converts this currency value into a value for the given
+     *  other currency, by multiplying this value with the given conversion
+     *  factor.}</p>
+     *  <p>This method creates a new instance of {@class}, this instance
+     *  remains unchanged.</p>
+     *  <p>If the given currency is the same as the current one, an
+     *  {@link IllegalArgumentException}
+     *  is thrown if the conversion factor is not equal to 1.0; otherwise the
+     *  current instance will be returned.</p>
+     *
+     *  @param  newCurrency The currency for the conversion.
+     *  @param  conversionFactor    The conversion factor; must be greater than
+     *      0.0.
+     *  @return The converted currency value.
+     */
+    public final CurrencyValue convert( final Currency newCurrency, final String conversionFactor )
+    {
+        final var factor = new BigDecimal( requireNotBlankArgument( conversionFactor, "conversionFactor" ) );
+        final var retValue = convert( newCurrency, factor );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  convert()
+
+    /**
+     *  <p>{@summary Converts this currency value into a value for the given
+     *  other currency, by multiplying this value with the given conversion
+     *  factor.}</p>
+     *  <p>This method creates a new instance of {@class}, this instance
+     *  remains unchanged.</p>
+     *  <p>If the given currency is the same as the current one, an
+     *  {@link IllegalArgumentException}
+     *  is thrown if the conversion factor is not equal to 1.0; otherwise the
+     *  current instance will be returned.</p>
+     *
+     *  @param  newCurrency The currency for the conversion.
+     *  @param  conversionFactor    The conversion factor; must be greater than
+     *      0.0.
+     *  @return The converted currency value.
+     */
+    public final CurrencyValue convert( final Currency newCurrency, final BigDecimal conversionFactor )
+    {
+        if( !requireNonNullArgument( conversionFactor, "conversionFactor" ).abs().equals( conversionFactor ) )
+        {
+            throw new IllegalArgumentException( """
+                The conversionFactor is less than 0: %f\
+                """.formatted( conversionFactor ) );
+        }
+        if( conversionFactor.equals( BigDecimal.ZERO ) )
+        {
+            throw new IllegalArgumentException( "The conversionFactor is 0" );
+        }
+        var retValue = this;
+        if( m_Unit.equals( requireNonNullArgument( newCurrency, "newCurrency" ) ) )
+        {
+            if( !conversionFactor.equals( BigDecimal.ONE ) )
+            {
+                throw new IllegalArgumentException( """
+                    The new currency is same, but the conversionFactor is not 1: %f
+                    """.formatted( conversionFactor ) );
+            }
+        }
+        else
+        {
+            retValue = new CurrencyValue( newCurrency, m_Value.multiply( conversionFactor ) );
+        }
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  convert()
 
     /**
      *  <p>{@summary Creates a new copy of this value.}</p>
@@ -203,11 +328,34 @@ public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>
      */
     public final CurrencyValue copy( final Currency unit, final BigDecimal conversionFactor )
     {
-        final var retValue = new CurrencyValue( requireNonNullArgument( unit, "unit" ), m_Value.multiply( requireNonNullArgument( conversionFactor, "conversionFactor" ), MATH_CONTEXT ) );
+        final var retValue = new CurrencyValue( requireNonNullArgument( unit, "unit" ), m_Value.multiply( requireNonNullArgument( conversionFactor, "conversionFactor" ), VALUE_MATH_CONTEXT ) );
 
         //---* Done *----------------------------------------------------------
         return retValue;
     }   //  copy()
+
+    /**
+     *  <p>{@summary Divides this currency value by the given value and returns
+     *  the result as a new instance of {@class}.} This instance remains
+     *  unaffected.</p>
+     *  <p>The division is using the
+     *  {@link java.math.RoundingMode RoundingMode}
+     *  {@link java.math.RoundingMode#UP UP}</p>
+     *
+     *  @param  divisor The value for the division; may not be 0.0.
+     *  @return The division result.
+     */
+    public final CurrencyValue divide( final BigDecimal divisor )
+    {
+        if( requireNonNullArgument( divisor, "divisor" ).equals( BigDecimal.ZERO ) )
+        {
+            throw new IllegalArgumentException( "The divisor is 0" );
+        }
+        final var retValue = new CurrencyValue( m_Unit, m_Value.divide( divisor, UP ) );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  divide()
 
     /**
      *  {@inheritDoc}
@@ -273,10 +421,72 @@ public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>
     public final Currency getUnit() { return m_Unit; }
 
     /**
+     *  <p>{@summary Returns the given percentage of this currency value.} This
+     *  instance remains unaffected.</p>
+     *  <p>The division is using the
+     *  {@link java.math.RoundingMode RoundingMode}
+     *  {@link java.math.RoundingMode#UP UP}</p>
+     *
+     *  @param  percentage  The percentage.
+     *  @return An instance of {@class} with a value that matches the given
+     *      percentage of this one.
+     */
+    public final CurrencyValue getPercentage( final BigDecimal percentage )
+    {
+        final var retValue = new CurrencyValue(
+            m_Unit,
+            m_Value.divide( BigDecimal.valueOf( 100L ), UP )
+                .multiply( requireNonNullArgument( percentage, "percentage" ) )
+        );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  getPercentage()
+
+    /**
      *  {@inheritDoc}
      */
     @Override
     public final int hashCode() { return hash( m_Value, m_Unit ); }
+
+    /**
+     *  <p>{@summary Multiplies this currency value by the given value and
+     *  returns the result as a new instance of {@class}.} This instance
+     *  remains unaffected.</p>
+     *
+     *  @param  multiplicand    The value for the multiplication.
+     *  @return The multiplication result.
+     */
+    public final CurrencyValue multiply( final BigDecimal multiplicand )
+    {
+        final var retValue = new CurrencyValue( m_Unit, m_Value.multiply( requireNonNullArgument( multiplicand, "multiplicand" ) ) );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  multiply()
+
+    /**
+     *  <p>{@summary Subtracts the given currency value to this one and
+     *  returns the result as a new instance of {@class}.} This instance
+     *  remains unaffected.</p>
+     *
+     *  @param  other   The value to subtract.
+     *  @return The result.
+     *  @throws IllegalArgumentException    The currencies are different.
+     */
+    public final CurrencyValue subtract( final CurrencyValue other )
+    {
+        if( !m_Unit.equals( requireNonNullArgument( other, "other" ).m_Unit ) )
+        {
+            throw new IllegalArgumentException( """
+                The currencies do not match: %1$s != %2$s\
+                """. formatted( m_Unit, other.m_Unit ) );
+        }
+        final var retValue = new CurrencyValue( m_Unit, m_Value.subtract( other.m_Value ) );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  subtract()
 
     /**
      *  <p>{@summary Provides a String representation of this value}, in the

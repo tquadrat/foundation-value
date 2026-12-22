@@ -19,10 +19,10 @@ package org.tquadrat.foundation.value;
 
 import static java.lang.System.err;
 import static java.lang.System.out;
-import static org.tquadrat.foundation.value.Length.CENTIMETER;
-import static org.tquadrat.foundation.value.Length.KILOMETER;
-import static org.tquadrat.foundation.value.Length.METER;
-import static org.tquadrat.foundation.value.Length.PICA;
+import static org.tquadrat.foundation.value.Length.Unit.CENTIMETER;
+import static org.tquadrat.foundation.value.Length.Unit.KILOMETER;
+import static org.tquadrat.foundation.value.Length.Unit.METER;
+import static org.tquadrat.foundation.value.Length.Unit.PICA;
 
 import java.math.BigDecimal;
 
@@ -32,13 +32,13 @@ import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledE
 
 /**
  *  Some playing around with
- *  {@link LengthValue}.
+ *  {@link Length}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: LengthTester.java 820 2020-12-29 20:34:22Z tquadrat $
+ *  @version $Id: LengthTester.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
 @PlaygroundClass
-@ClassVersion( sourceVersion = "$Id: LengthTester.java 820 2020-12-29 20:34:22Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: LengthTester.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 public final class LengthTester
 {
         /*--------------*\
@@ -68,7 +68,7 @@ public final class LengthTester
             out.println( BigDecimal.ONE );
             out.printf( "%f%n", BigDecimal.ONE );
 
-            final var v1 = new LengthValue( METER, BigDecimal.ONE );
+            final var v1 = new Length( METER, BigDecimal.ONE );
             out.println( v1 );
             out.printf( "%s%n", v1 );
             out.printf( "%1s%n", v1 );
@@ -99,7 +99,7 @@ public final class LengthTester
 
             out.printf( "%.0s%n", v2 );
 
-            final var v3 = new LengthValue( METER, 555 );
+            final var v3 = new Length( METER, 555 );
             v3.setUnit( KILOMETER );
             out.printf( "%.0s%n", v3 );
         }

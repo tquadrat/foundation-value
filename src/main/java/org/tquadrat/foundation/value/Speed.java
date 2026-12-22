@@ -21,91 +21,200 @@ import static java.lang.String.format;
 import static java.math.MathContext.DECIMAL128;
 import static java.util.Arrays.stream;
 import static org.apiguardian.api.API.Status.STABLE;
+import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
-import static org.tquadrat.foundation.value.Length.FOOT;
-import static org.tquadrat.foundation.value.Length.KILOMETER;
-import static org.tquadrat.foundation.value.Length.MILE;
-import static org.tquadrat.foundation.value.Length.NAUTICAL_MILE;
-import static org.tquadrat.foundation.value.Time.HOUR;
-import static org.tquadrat.foundation.value.Time.SECOND;
-import static org.tquadrat.foundation.value.Time.WEEK;
+import static org.tquadrat.foundation.value.Length.Unit.FOOT;
+import static org.tquadrat.foundation.value.Length.Unit.KILOMETER;
+import static org.tquadrat.foundation.value.Length.Unit.MILE;
+import static org.tquadrat.foundation.value.Length.Unit.NAUTICAL_MILE;
+import static org.tquadrat.foundation.value.Length.Unit.ÅNGSTRÖM;
+import static org.tquadrat.foundation.value.Time.Unit.HOUR;
+import static org.tquadrat.foundation.value.Time.Unit.SECOND;
+import static org.tquadrat.foundation.value.Time.Unit.WEEK;
 
+import java.io.Serial;
 import java.math.BigDecimal;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.lang.CommonConstants;
 import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
+import org.tquadrat.foundation.lang.value.ValueBase;
+import org.tquadrat.foundation.value.Speed.Unit;
 
 /**
- *  <p>{@summary The various instances of speed &hellip;}</p>
- *  <p>Because speed is distance per time, the values for
- *  {@link #factor()}
- *  are calculated based on the values from
- *  {@link Length#factor()}
- *  and
- *  {@link Time#factor()}.</p>
+ *  <p>{@summary A value class for speeds.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Speed.java 1332 2026-12-10 15:36:21Z tquadrat $
- *  @since 0.0.4
+ *  @version $Id: Speed.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Speed.java 1332 2026-12-10 15:36:21Z tquadrat $" )
-@API( status = STABLE, since = "0.0.4" )
-public enum Speed implements DimensionWithLinearConversion
+@ClassVersion( sourceVersion = "$Id: Speed.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@API( status = STABLE, since = "0.25.17" )
+public final class Speed extends ValueBase<Unit,Speed>
 {
-        /*------------------*\
-    ====** Enum Declaration **=================================================
-        \*------------------*/
+        /*---------------*\
+    ====** Inner Classes **====================================================
+        \*---------------*/
     /**
-     *  <p>{@summary &#x00C5;ngström per Week.} This is by far not a useful
-     *  unit for speed, but it is the implementation of a famous instance of
-     *  Murphy's Laws:</p>
-     *  <cite>&quot;Units are always provided in the most impractical form,
-     *  e.g. a speed as &#x00C5;ngström per Week.&quot;</cite>
+     *  <p>{@summary The various instances of speed &hellip;}</p>
+     *  <p>Because speed is distance per time, the values for
+     *  {@link #factor()}
+     *  are calculated based on the values from
+     *  {@link Length.Unit#factor()}
+     *  and
+     *  {@link Time.Unit#factor()}.</p>
+     *
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: Speed.java 1354 2026-12-20 16:10:30Z tquadrat $
+     *  @since 0.25.17
+     *
+     *  @UMLGraph.link
      */
-    @SuppressWarnings( "NonAsciiCharacters" )
-    ÅNGSTRÖM_PER_WEEK( Length.ÅNGSTRÖM.factor().divide( WEEK.factor(), DECIMAL128 ), "Å/w" ),
+    @SuppressWarnings( "NewClassNamingConvention" )
+    @ClassVersion( sourceVersion = "$Id: Speed.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+    @API( status = STABLE, since = "0.25.17" )
+    public enum Unit implements DimensionWithLinearConversion
+    {
+            /*------------------*\
+        ====** Enum Declaration **=============================================
+            \*------------------*/
+        /**
+         *  <p>{@summary &#x00C5;ngström per Week.} This is by far not a useful
+         *  unit for speed, but it is the implementation of a famous instance
+         *  of Murphy's Laws:</p>
+         *  <cite>&quot;Units are always provided in the most impractical form,
+         *  e.g. a speed as &#x00C5;ngström per Week.&quot;</cite>
+         */
+        @SuppressWarnings( {"NonAsciiCharacters", "FieldNamingConvention"} )
+        ÅNGSTRÖM_PER_WEEK( ÅNGSTRÖM.factor().divide( WEEK.factor(), VALUE_MATH_CONTEXT ), "Å/w" ),
 
-    /**
-     *  <p>{@summary Feet per second.}</p>
-     */
-    FEET_PER_SECOND( FOOT.factor().divide( SECOND.factor(), DECIMAL128 ), "fps" ),
+        /**
+         *  <p>{@summary Feet per second.}</p>
+         */
+        FEET_PER_SECOND( FOOT.factor().divide( SECOND.factor(), VALUE_MATH_CONTEXT ), "fps" ),
 
-    /**
-     *  <p>{@summary Knot (nautical mile per hour).}</p>
-     */
-    KNOT( NAUTICAL_MILE.factor().divide( HOUR.factor(), DECIMAL128 ), "kn" ),
+        /**
+         *  <p>{@summary Knot (nautical mile per hour).}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        KNOT( NAUTICAL_MILE.factor().divide( HOUR.factor(), VALUE_MATH_CONTEXT ), "kn" ),
 
-    /**
-     *  <p>{@summary Kilometer per hour.}</p>
-     */
-    KILOMETER_PER_HOUR( KILOMETER.factor().divide( HOUR.factor(), DECIMAL128 ), "km/h" ),
+        /**
+         *  <p>{@summary Kilometer per hour.}</p>
+         */
+        KILOMETER_PER_HOUR( KILOMETER.factor().divide( HOUR.factor(), VALUE_MATH_CONTEXT ), "km/h" ),
 
-    /**
-     *  <p>{@summary Meter per second.}</p>
-     */
-    METER_PER_SECOND( BigDecimal.ONE, "m/s" ),
+        /**
+         *  <p>{@summary Kilometer per second.}</p>
+         */
+        KILOMETER_PER_SECOND( KILOMETER.factor().divide( SECOND.factor(), VALUE_MATH_CONTEXT ), "km/s" ),
 
-    /**
-     *  <p>{@summary Miles per hour.}</p>
-     */
-    MILE_PER_HOUR( MILE.factor().divide( HOUR.factor(), DECIMAL128 ), "mph" );
+        /**
+         *  <p>{@summary Meter per second.}</p>
+         */
+        METER_PER_SECOND( BigDecimal.ONE, "m/s" ),
 
-        /*------------*\
-    ====** Attributes **=======================================================
-        \*------------*/
-    /**
-     *  <p>{@summary The factor.}</p>
-     */
-    private final BigDecimal m_Factor;
+        /**
+         *  <p>{@summary Miles per hour.}</p>
+         */
+        MILE_PER_HOUR( MILE.factor().divide( HOUR.factor(), VALUE_MATH_CONTEXT ), "mph" );
 
+            /*------------*\
+        ====** Attributes **===================================================
+            \*------------*/
+        /**
+         *  <p>{@summary The factor.}</p>
+         */
+        private final BigDecimal m_Factor;
+
+        /**
+         *  <p>{@summary The unit symbol.}</p>
+         */
+        private final String m_UnitSymbol;
+
+            /*--------------*\
+        ====** Constructors **=================================================
+            \*--------------*/
+        /**
+         *  <p>{@summary {@constructor}}</p>
+         *
+         *  @param  factor  The factor.
+         *  @param  unitSymbol  The unit symbol.
+         */
+        private Unit( final BigDecimal factor, final String unitSymbol )
+        {
+            m_Factor = factor.stripTrailingZeros();
+            m_UnitSymbol = unitSymbol;
+        }   //  Speed()
+
+            /*---------*\
+        ====** Methods **======================================================
+            \*---------*/
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        @SuppressWarnings( "unchecked" )
+        public final Unit baseUnit() { return METER_PER_SECOND; }
+
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        public final BigDecimal factor() { return m_Factor; }
+
+        /**
+         *  <p>{@summary Returns the {@code Speed} instance for the given
+         *  unit.}</p>
+         *
+         *  @param  unitSymbol  The unit symbol.
+         *  @return The respective instance.
+         *  @throws IllegalArgumentException    The given unit is unknown.
+         */
+        public static final Unit forUnit( final String unitSymbol ) throws IllegalArgumentException
+        {
+            requireNotEmptyArgument( unitSymbol, "unit" );
+
+            final var retValue = stream( values() )
+                .filter( v -> v.unitSymbol().equals( unitSymbol ) )
+                .findFirst()
+                .orElseThrow( () -> new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );
+
+            //---* Done *------------------------------------------------------
+            return retValue;
+        }   //  forUnit()
+
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        public final String unitSymbol() { return m_UnitSymbol; }
+    }
+    //  enum Unit
+
+        /*-----------*\
+    ====** Constants **========================================================
+        \*-----------*/
     /**
-     *  <p>{@summary The unit symbol.}</p>
+     *  <p>{@summary The speed of light}</p>
      */
-    private final String m_UnitSymbol;
+    public static final Speed SPEED_OF_LIGHT = new Speed( Unit.KILOMETER_PER_SECOND, CommonConstants.SPEED_OF_LIGHT );
+
+        /*------------------------*\
+    ====** Static Initialisations **===========================================
+        \*------------------------*/
+    /**
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
+     *
+     *  @hidden
+     */
+    @Serial
+    private static final long serialVersionUID = 1729884766468723788L;
 
         /*--------------*\
     ====** Constructors **=====================================================
@@ -113,14 +222,57 @@ public enum Speed implements DimensionWithLinearConversion
     /**
      *  <p>{@summary {@constructor}}</p>
      *
-     *  @param  factor  The factor.
-     *  @param  unitSymbol  The unit symbol.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value.
      */
-    private Speed( final BigDecimal factor, final String unitSymbol )
+    public Speed( final Unit dimension, final BigDecimal value )
     {
-        m_Factor = factor.stripTrailingZeros();
-        m_UnitSymbol = unitSymbol;
-    }   //  Speed()
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
+    }   //  SpeedValue()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  dimension   The dimension.
+     *  @param  value   The value; it must be possible to parse the given
+     *      String into a
+     *      {@link BigDecimal}.
+     *  @throws NumberFormatException   The provided value cannot be converted
+     *      into a {@code BigDecimal}.
+     */
+    public Speed( final Unit dimension, final String value ) throws NumberFormatException
+    {
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
+    }   //  SpeedValue()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  <N> The type of {@code value}.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value.
+     */
+    public <N extends Number> Speed( final Unit dimension, final N value )
+    {
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
+    }   //  SpeedValue()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  dimension   The dimension.
+     *  @param  distance    The travelled distance.
+     *  @param  time    The time for travelling the given distance.
+     */
+    @SuppressWarnings( "UseOfConcreteClass" )
+    public Speed( final Unit dimension, final Length distance, final Time time )
+    {
+        //noinspection unchecked
+        super( dimension, requireNonNullArgument( distance, "distance" ).baseValue().divide( requireNonNullArgument( time, "time" ).baseValue(), DECIMAL128 ), DEFAULT_VALIDATOR );
+    }   //  SpeedValue()
 
         /*---------*\
     ====** Methods **==========================================================
@@ -129,43 +281,15 @@ public enum Speed implements DimensionWithLinearConversion
      *  {@inheritDoc}
      */
     @Override
-    @SuppressWarnings( "unchecked" )
-    public final Speed baseUnit() { return METER_PER_SECOND; }
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final BigDecimal factor() { return m_Factor; }
-
-    /**
-     *  <p>{@summary Returns the {@code Speed} instance for the given
-     *  unit.}</p>
-     *
-     *  @param  unitSymbol  The unit symbol.
-     *  @return The respective instance.
-     *  @throws IllegalArgumentException    The given unit is unknown.
-     */
-    public static final Speed forUnit( final String unitSymbol ) throws IllegalArgumentException
+    public final Speed clone()
     {
-        requireNotEmptyArgument( unitSymbol, "unit" );
-
-        final var retValue = stream( values() )
-            .filter( v -> v.unitSymbol().equals( unitSymbol ) )
-            .findFirst()
-            .orElseThrow( () -> new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );
+        final var retValue = super.clone();
 
         //---* Done *----------------------------------------------------------
         return retValue;
-    }   //  forUnit()
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final String unitSymbol() { return m_UnitSymbol; }
+    }   //  clone()
 }
-//  enum Speed
+//  class Speed
 
 /*
  *  End of File

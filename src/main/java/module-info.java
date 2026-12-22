@@ -16,20 +16,23 @@
  * under the License.
  */
 
-import org.tquadrat.foundation.value.AreaValueStringConverter;
-import org.tquadrat.foundation.value.DataSizeValueStringConverter;
-import org.tquadrat.foundation.value.EnergyValueStringConverter;
-import org.tquadrat.foundation.value.ForceValueStringConverter;
-import org.tquadrat.foundation.value.LengthValueStringConverter;
-import org.tquadrat.foundation.value.MassValueStringConverter;
+import org.tquadrat.foundation.value.AreaStringConverter;
+import org.tquadrat.foundation.value.DataSizeStringConverter;
+import org.tquadrat.foundation.value.EnergyStringConverter;
+import org.tquadrat.foundation.value.ForceStringConverter;
+import org.tquadrat.foundation.value.FrequencyStringConverter;
+import org.tquadrat.foundation.value.IBANStringConverter;
+import org.tquadrat.foundation.value.KVNRStringConverter;
+import org.tquadrat.foundation.value.LengthStringConverter;
+import org.tquadrat.foundation.value.MassStringConverter;
 import org.tquadrat.foundation.value.NameStringConverter;
-import org.tquadrat.foundation.value.PowerValueStringConverter;
-import org.tquadrat.foundation.value.PressureValueStringConverter;
-import org.tquadrat.foundation.value.SpeedValueStringConverter;
+import org.tquadrat.foundation.value.PowerStringConverter;
+import org.tquadrat.foundation.value.PressureStringConverter;
+import org.tquadrat.foundation.value.SpeedStringConverter;
 import org.tquadrat.foundation.value.TaxIDGermanStringConverter;
-import org.tquadrat.foundation.value.TemperatureValueStringConverter;
-import org.tquadrat.foundation.value.TimeValueStringConverter;
-import org.tquadrat.foundation.value.VolumeValueStringConverter;
+import org.tquadrat.foundation.value.TemperatureStringConverter;
+import org.tquadrat.foundation.value.TimeStringConverter;
+import org.tquadrat.foundation.value.VolumeStringConverter;
 
 /**
  *  <p>{@summary The module for the definition of value classes for the
@@ -51,20 +54,23 @@ module org.tquadrat.foundation.value
     exports org.tquadrat.foundation.value;
 
     provides org.tquadrat.foundation.lang.StringConverter with
-        AreaValueStringConverter,
-        DataSizeValueStringConverter,
-        EnergyValueStringConverter,
-        ForceValueStringConverter,
-        LengthValueStringConverter,
-        MassValueStringConverter,
+        AreaStringConverter,
+        DataSizeStringConverter,
+        EnergyStringConverter,
+        ForceStringConverter,
+        FrequencyStringConverter,
+        IBANStringConverter,
+        KVNRStringConverter,
+        LengthStringConverter,
+        MassStringConverter,
         NameStringConverter,
-        PowerValueStringConverter,
-        PressureValueStringConverter,
-        SpeedValueStringConverter,
+        PowerStringConverter,
+        PressureStringConverter,
+        SpeedStringConverter,
         TaxIDGermanStringConverter,
-        TemperatureValueStringConverter,
-        TimeValueStringConverter,
-        VolumeValueStringConverter;
+        TemperatureStringConverter,
+        TimeStringConverter,
+        VolumeStringConverter;
 }
 
 /*

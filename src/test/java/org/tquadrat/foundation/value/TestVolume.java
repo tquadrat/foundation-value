@@ -25,6 +25,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+import static org.tquadrat.foundation.value.Area.Unit.SQUARE_METER;
+import static org.tquadrat.foundation.value.Length.Unit.METER;
+import static org.tquadrat.foundation.value.Volume.Unit.CUBIC_METER;
 
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -41,17 +44,17 @@ import org.tquadrat.foundation.lang.StringConverter;
 
 /**
  *  Tests for the classes
+ *  {@link Volume.Unit},
  *  {@link Volume},
- *  {@link VolumeValue},
  *  and
- *  {@link VolumeValueStringConverter}.
+ *  {@link VolumeStringConverter}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestVolume.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @version $Id: TestVolume.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestVolume.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestVolume.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestVolume" )
-public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
+public class TestVolume extends DimensionedValueTestBase<Volume.Unit,Volume>
 {
         /*---------*\
     ====** Methods **==========================================================
@@ -60,18 +63,18 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
      *  {@inheritDoc}
      */
     @Override
-    protected final Collection<Volume> getDimensions()
+    protected final Collection<Volume.Unit> getDimensions()
     {
-        return asList( Volume.values() );
+        return asList( Volume.Unit.values() );
     }   //  getDimensions()
 
     /**
      *  {@inheritDoc}
      */
     @Override
-    protected final StringConverter<VolumeValue> getStringConverter()
+    protected final StringConverter<Volume> getStringConverter()
     {
-        final var converter = StringConverter.forClass( VolumeValue.class );
+        final var converter = StringConverter.forClass( Volume.class );
         assertTrue( converter.isPresent() );
         final var retValue = converter.get();
 
@@ -88,9 +91,9 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
     {
         skipThreadTest();
 
-        Volume dimension;
-        AreaValue area;
-        LengthValue height, length, width;
+        Volume.Unit dimension;
+        Area area;
+        Length height, length, width;
         BigDecimal value;
         String stringValue;
 
@@ -101,7 +104,7 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
             value = BigDecimal.ONE;
             try
             {
-                final var candidate = new VolumeValue( dimension, value );
+                final var candidate = new Volume( dimension, value );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -119,7 +122,7 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
             dimension = null;
             try
             {
-                final var candidate = new VolumeValue( dimension, 1.0 );
+                final var candidate = new Volume( dimension, 1.0 );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -138,7 +141,7 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
             stringValue = "1.0";
             try
             {
-                final var candidate = new VolumeValue( dimension, stringValue );
+                final var candidate = new Volume( dimension, stringValue );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -154,11 +157,11 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
             }
 
             dimension = null;
-            height = new LengthValue( Length.METER, BigDecimal.ONE );
-            area = new AreaValue( Area.SQUARE_METER, BigDecimal.ONE );
+            height = new Length( METER, BigDecimal.ONE );
+            area = new Area( SQUARE_METER, BigDecimal.ONE );
             try
             {
-                final var candidate = new VolumeValue( dimension, area, height );
+                final var candidate = new Volume( dimension, area, height );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -174,12 +177,12 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
             }
 
             dimension = null;
-            height = new LengthValue( Length.METER, BigDecimal.ONE );
-            length = new LengthValue( Length.METER, BigDecimal.ONE );
-            width = new LengthValue( Length.METER, BigDecimal.ONE );
+            height = new Length( METER, BigDecimal.ONE );
+            length = new Length( METER, BigDecimal.ONE );
+            width = new Length( METER, BigDecimal.ONE );
             try
             {
-                final var candidate = new VolumeValue( dimension, length, width, height );
+                final var candidate = new Volume( dimension, length, width, height );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -194,11 +197,11 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
                 assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
             }
 
-            dimension = Volume.CUBIC_METER;
+            dimension = CUBIC_METER;
             value = null;
             try
             {
-                final var candidate = new VolumeValue( dimension, value );
+                final var candidate = new Volume( dimension, value );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -213,11 +216,11 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
                 assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
             }
 
-            dimension = Volume.CUBIC_METER;
+            dimension = CUBIC_METER;
             stringValue = null;
             try
             {
-                final var candidate = new VolumeValue( dimension, stringValue );
+                final var candidate = new Volume( dimension, stringValue );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -232,12 +235,12 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
                 assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
             }
 
-            dimension = Volume.CUBIC_METER;
+            dimension = CUBIC_METER;
             height = null;
-            area = new AreaValue( Area.SQUARE_METER, BigDecimal.ONE );
+            area = new Area( SQUARE_METER, BigDecimal.ONE );
             try
             {
-                final var candidate = new VolumeValue( dimension, area, height );
+                final var candidate = new Volume( dimension, area, height );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -252,12 +255,12 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
                 assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
             }
 
-            dimension = Volume.CUBIC_METER;
-            height = new LengthValue( Length.METER, BigDecimal.ONE );
+            dimension = CUBIC_METER;
+            height = new Length( METER, BigDecimal.ONE );
             area = null;
             try
             {
-                final var candidate = new VolumeValue( dimension, area, height );
+                final var candidate = new Volume( dimension, area, height );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -272,13 +275,13 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
                 assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
             }
 
-            dimension = Volume.CUBIC_METER;
+            dimension = CUBIC_METER;
             height = null;
-            length = new LengthValue( Length.METER, BigDecimal.ONE );
-            width = new LengthValue( Length.METER, BigDecimal.ONE );
+            length = new Length( METER, BigDecimal.ONE );
+            width = new Length( METER, BigDecimal.ONE );
             try
             {
-                final var candidate = new VolumeValue( dimension, length, width, height );
+                final var candidate = new Volume( dimension, length, width, height );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -293,13 +296,13 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
                 assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
             }
 
-            dimension = Volume.CUBIC_METER;
-            height = new LengthValue( Length.METER, BigDecimal.ONE );
+            dimension = CUBIC_METER;
+            height = new Length( METER, BigDecimal.ONE );
             length = null;
-            width = new LengthValue( Length.METER, BigDecimal.ONE );
+            width = new Length( METER, BigDecimal.ONE );
             try
             {
-                final var candidate = new VolumeValue( dimension, length, width, height );
+                final var candidate = new Volume( dimension, length, width, height );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -314,13 +317,13 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
                 assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
             }
 
-            dimension = Volume.CUBIC_METER;
-            height = new LengthValue( Length.METER, BigDecimal.ONE );
-            length = new LengthValue( Length.METER, BigDecimal.ONE );
+            dimension = CUBIC_METER;
+            height = new Length( METER, BigDecimal.ONE );
+            length = new Length( METER, BigDecimal.ONE );
             width = null;
             try
             {
-                final var candidate = new VolumeValue( dimension, length, width, height );
+                final var candidate = new Volume( dimension, length, width, height );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -340,11 +343,11 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
         {
             final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
 
-            dimension = Volume.CUBIC_METER;
+            dimension = CUBIC_METER;
             stringValue = EMPTY_STRING;
             try
             {
-                final var candidate = new VolumeValue( dimension, stringValue );
+                final var candidate = new Volume( dimension, stringValue );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -363,28 +366,28 @@ public class TestVolume extends DimensionedValueTestBase<Volume,VolumeValue>
 
     /**
      *  Provides test values for
-     *  {@link #testValueConversion(VolumeValue)}.
+     *  {@link #testValueConversion(Volume)}.
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.
      */
     @SuppressWarnings( "unused" )
-    static final Stream<VolumeValue> valueProvider() throws Exception
+    static final Stream<Volume> valueProvider() throws Exception
     {
-        final Builder<VolumeValue> builder = Stream.builder();
-        for( final var u : Volume.values() )
+        final Builder<Volume> builder = Stream.builder();
+        for( final var u : Volume.Unit.values() )
         {
             for( final var v : List.of( "0.0", "1", "3.1415", "23456789", "1024" ) )
             {
-                builder.add( new VolumeValue( u, v ) );
+                builder.add( new Volume( u, v ) );
             }
             for( final var v : List.of( BigDecimal.ZERO, BigDecimal.ONE, BigDecimal.TEN ) )
             {
-                builder.add( new VolumeValue( u, v ) );
+                builder.add( new Volume( u, v ) );
             }
             for( final var v : List.of( 0.0, 0.1, 0.2, 0.25, 0.5, 1, 2, 3.1415, 1.0E+10 ) )
             {
-                builder.add( new VolumeValue( u, v ) );
+                builder.add( new Volume( u, v ) );
             }
         }
         builder.add( null );

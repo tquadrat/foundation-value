@@ -17,6 +17,23 @@
 
 package org.tquadrat.foundation.value;
 
+import static java.lang.String.format;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
+import static org.tquadrat.foundation.lang.Objects.isNull;
+import static org.tquadrat.foundation.value.Temperature.Unit.KELVIN;
+import static org.tquadrat.foundation.value.Temperature.Unit.RANKINE;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Set;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -27,31 +44,17 @@ import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
 import org.tquadrat.foundation.lang.value.DimensionedValue;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Collection;
-
-import static java.lang.String.format;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNotSame;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.fail;
-import static org.junit.jupiter.api.Assumptions.assumeFalse;
-import static org.tquadrat.foundation.lang.Objects.isNull;
-
 /**
  *  The abstract base class for tests of classes that are derived from
  *  {@link DimensionedValue}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DimensionedValueTestBase.java 1195 2026-04-15 21:33:40Z tquadrat $
+ *  @version $Id: DimensionedValueTestBase.java 1355 2026-12-21 23:51:14Z tquadrat $
  *
  *  @param  <D> The type for the dimension.
  *  @param  <T> The type for the dimensioned value.
  */
-@ClassVersion( sourceVersion = "$Id: DimensionedValueTestBase.java 1195 2026-04-15 21:33:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DimensionedValueTestBase.java 1355 2026-12-21 23:51:14Z tquadrat $" )
 public abstract class DimensionedValueTestBase<D extends Dimension, T extends DimensionedValue<D>> extends TestBaseClass
 {
         /*---------*\
@@ -67,7 +70,7 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
     {
         Class<D> retValue = null;
         final var dimensions = new ArrayList<>( getDimensions() );
-        if( dimensions.getFirst() instanceof Enum<?> enumConstant )
+        if( dimensions.getFirst() instanceof final Enum<?> enumConstant )
         {
             retValue = (Class<D>) enumConstant.getDeclaringClass();
         }
@@ -155,19 +158,26 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
             //---* Same dimension *--------------------------------------------
             if( dimension == value.getUnit() ) continue;
 
-            if( dimension instanceof DimensionWithLinearConversion dimensionWithFactor )
+            if( dimension instanceof final DimensionWithLinearConversion dimensionWithFactor )
             {
                 //---* Alternative unit *--------------------------------------
-                if( dimensionWithFactor.factor().equals( ((DimensionWithLinearConversion) value.getUnit()).factor() ) ) continue;
+                if( dimensionWithFactor.factor().compareTo( ((DimensionWithLinearConversion) value.getUnit()).factor() ) == 0 ) continue;
             }
 
             //---* Base value is zero *----------------------------------------
-            if( value.baseValue().equals( BigDecimal.ZERO ) ) continue;
+            if( value.baseValue().compareTo( BigDecimal.ZERO ) == 0 ) continue;
             final var number = value.value();
 
             //---* Effective value is zero *-----------------------------------
-            if( number.equals( BigDecimal.ZERO ) ) continue;
+            if( number.compareTo( BigDecimal.ZERO ) == 0 ) continue;
 
+            if( dimension  instanceof final Temperature.Unit unit )
+            {
+                if( Set.of( KELVIN, RANKINE ).contains( dimension ) )
+                {
+                    if( value.value().abs().compareTo( value.value() ) != 0 ) continue;
+                }
+            }
             final var other = value.newInstance( dimension, value.value() );
             assertNotEquals( other, value );
         }
@@ -191,7 +201,25 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
         final var candidate = getStringConverter();
         assertNotNull( candidate );
 
-        assertEquals( value, candidate.fromString( candidate.toString( value ) ) );
+        final var valueAsString = candidate.toString( value );
+        if( isNull( value ) )
+        {
+            assertNull( valueAsString );
+        }
+        else
+        {
+            assertNotNull( valueAsString );
+        }
+        final var valueFromString = candidate.fromString( valueAsString );
+        if( isNull( value ) )
+        {
+            assertNull( valueFromString );
+        }
+        else
+        {
+            assertNotNull( valueFromString );
+        }
+        assertEquals( value, valueFromString );
     }   //  testStringConverter()
 
     /**
@@ -229,7 +257,7 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
             .distinct()
             .count();
 
-        assertEquals( dimensions.size(), unitCount, format( "Duplicate unit symbol for %s", determineEnumClass().getName() ) );
+        assertEquals( (long) dimensions.size(), unitCount, format( "Duplicate unit symbol for %s", determineEnumClass().getName() ) );
     }   //  testUniqueness()
 
     /**

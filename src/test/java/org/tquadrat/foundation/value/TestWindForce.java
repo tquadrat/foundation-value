@@ -18,7 +18,7 @@
 package org.tquadrat.foundation.value;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.tquadrat.foundation.value.Speed.METER_PER_SECOND;
+import static org.tquadrat.foundation.value.Speed.Unit.METER_PER_SECOND;
 import static org.tquadrat.foundation.value.WindForce.BFT0;
 import static org.tquadrat.foundation.value.WindForce.BFT1;
 import static org.tquadrat.foundation.value.WindForce.BFT10;
@@ -44,9 +44,9 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  *  {@link }WindForce}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestWindForce.java 1336 2026-12-11 19:59:29Z tquadrat $
+ *  @version $Id: TestWindForce.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestWindForce.java 1336 2026-12-11 19:59:29Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestWindForce.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestWindForce" )
 public class TestWindForce extends TestBaseClass
 {
@@ -59,52 +59,53 @@ public class TestWindForce extends TestBaseClass
      *
      *  @throws Exception Something went wrong unexpectedly.
      */
+    @SuppressWarnings( "NewMethodNamingConvention" )
     @Test
     final void compareDocumentedWithCalculatedValues() throws Exception
     {
         skipThreadTest();
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "0.1045" ), BFT0.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "0.2" ), BFT0.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "0.1045" ), BFT0.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "0.2" ), BFT0.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "0.836" ), BFT1.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "1.5" ), BFT1.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "0.836" ), BFT1.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "1.5" ), BFT1.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "2.364565076287814921596423546878615056" ), BFT2.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "3.3" ), BFT2.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "2.364565076287814921596423546878615056" ), BFT2.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "3.3" ), BFT2.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "4.343983425382744252166835424496726976" ), BFT3.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "5.4" ), BFT3.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "4.343983425382744252166835424496726976" ), BFT3.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "5.4" ), BFT3.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "6.688" ), BFT4.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "8.9" ), BFT4.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "6.688" ), BFT4.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "8.9" ), BFT4.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "9.34676414594912093099034593529673368" ), BFT5.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "11.0" ), BFT5.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "9.34676414594912093099034593529673368" ), BFT5.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "11.0" ), BFT5.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "12.2866405498004213405575769187247526" ), BFT6.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "14.0" ), BFT6.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "12.2866405498004213405575769187247526" ), BFT6.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "14.0" ), BFT6.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "15.48293667234998413561545539029694952" ), BFT7.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "17.0" ), BFT7.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "15.48293667234998413561545539029694952" ), BFT7.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "17.0" ), BFT7.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "18.91652061030251937277138837502892212" ), BFT8.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "21.0" ), BFT8.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "18.91652061030251937277138837502892212" ), BFT8.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "21.0" ), BFT8.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "22.572" ), BFT9.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "24.0" ), BFT9.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "22.572" ), BFT9.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "24.0" ), BFT9.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "26.43664123900765121551075003145753084" ), BFT10.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "28.0" ), BFT10.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "26.43664123900765121551075003145753084" ), BFT10.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "28.0" ), BFT10.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "30.49968157210825701246092144642364016" ), BFT11.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "33.0" ), BFT11.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "30.49968157210825701246092144642364016" ), BFT11.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "33.0" ), BFT11.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "34.75186740306195401733468339597382584" ), BFT12.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "36.9" ), BFT12.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "34.75186740306195401733468339597382584" ), BFT12.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "36.9" ), BFT12.getMaxSpeed() );
 
-        assertEquals( new SpeedValue( METER_PER_SECOND, "39.1851312617426356376196967348693522" ), BFT13.getMediumSpeed() );
-        assertEquals( new SpeedValue( METER_PER_SECOND, "113.2" ), BFT13.getMaxSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "39.1851312617426356376196967348693522" ), BFT13.getMediumSpeed() );
+        assertEquals( new Speed( METER_PER_SECOND, "113.2" ), BFT13.getMaxSpeed() );
     }   //  compareDocumentedWithCalculatedValues()
 
     /**

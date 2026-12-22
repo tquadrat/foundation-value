@@ -17,155 +17,280 @@
 
 package org.tquadrat.foundation.value;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
-
-import java.math.BigDecimal;
-
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
+import java.io.Serial;
+import java.math.BigDecimal;
+
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
+import org.tquadrat.foundation.lang.value.ValueBase;
+import org.tquadrat.foundation.value.Pressure.Unit;
+
 /**
- *  The various instances of pressure.
+ *  <p>{@summary A value class for pressure values.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Pressure.java 1195 2026-04-15 21:33:40Z tquadrat $
- *  @since 0.1.0
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Pressure.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: Pressure.java 1195 2026-04-15 21:33:40Z tquadrat $" )
-@API( status = STABLE, since = "0.1.0" )
-public enum Pressure implements DimensionWithLinearConversion
+@ClassVersion( sourceVersion = "$Id: Pressure.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@API( status = STABLE, since = "0.25.17" )
+public final class Pressure extends ValueBase<Unit,Pressure>
 {
-        /*------------------*\
-    ====** Enum Declaration **=================================================
-        \*------------------*/
+        /*---------------*\
+    ====** Inner Classes **====================================================
+        \*---------------*/
     /**
-     *  A milli Pascal.
+     *  <p>{@summary The various instances of pressure unit.}</p>
+     *
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: Pressure.java 1354 2026-12-20 16:10:30Z tquadrat $
+     *  @since 0.25.17
+     *
+     *  @UMLGraph.link
      */
-    MILLI_PASCAL( new BigDecimal( "0.001" ), "mPa" ),
-
-    /**
-     *  One Pascal.
-     */
-    PASCAL( BigDecimal.ONE, "Pa" ),
-
-    /**
-     *  Same as
-     *  {@link #PASCAL},
-     *  but a different unit.
-     */
-    NEWTON_PER_SQUAREMETER( PASCAL.factor(), "N/m^2" )
+    @SuppressWarnings( "NewClassNamingConvention" )
+    @ClassVersion( sourceVersion = "$Id: Pressure.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+    @API( status = STABLE, since = "0.25.17" )
+    public enum Unit implements DimensionWithLinearConversion
     {
+            /*------------------*\
+        ====** Enum Declaration **=============================================
+            \*------------------*/
+        /**
+         *  <p>{@summary A milli Pascal.}</p>
+         */
+        MILLI_PASCAL( new BigDecimal( "0.001" ), "mPa" ),
+
+        /**
+         *  <p>{@summary One Pascal.}</p>
+         */
+        PASCAL( BigDecimal.ONE, "Pa" ),
+
+        /**
+         *  <p>{@summary Same as
+         *  {@link #PASCAL},
+         *  but a different unit.}</p>
+         */
+        NEWTON_PER_SQUAREMETER( PASCAL.factor(), "N/m^2" )
+        {
+            /**
+             *  {@inheritDoc}
+             */
+            @Override
+            public final String unitSymbolForPrinting() { return "N/m²"; }
+        },
+
+        /**
+         *  <p>{@summary A hekto Pascal.}</p>
+         */
+        HEKTO_PASCAL( BigDecimal.valueOf( 100L ), "hPa" ),
+
+        /**
+         *  <p>{@summary A milli bar; same as
+         *  {@link #HEKTO_PASCAL}.}</p>
+         */
+        MILLI_BAR( HEKTO_PASCAL.factor(), "mbar" ),
+
+        /**
+         *  <p>{@summary A Torr.}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        TORR( new BigDecimal( "133.322368421" ), "Torr" ),
+
+        /**
+         *  <p>{@summary A mm of Mercury; same as
+         *  {@link #TORR}.}</p>
+         */
+        MILLIMETER_OF_MERCURY( TORR.factor(), "mmHg" ),
+
+        /**
+         *  <p>{@summary An inch of Mercury.}</p>
+         */
+        INCH_OF_MERCURY( new BigDecimal( "3386.3881578" ), "inHg" ),
+
+        /**
+         *  <p>{@summary A kilo Pascal.}</p>
+         */
+        KILO_PASCAL( BigDecimal.valueOf( 1_000L ), "kPa" ),
+
+        /**
+         *  <p>{@summary A psi.}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        PSI( new BigDecimal( "6894.757293178" ), "psi" ),
+
+        /**
+         *  <p>{@summary A technical <i>atmosphere</i> (at).}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        AT( new BigDecimal( "98066.5" ), "at" ),
+
+        /**
+         *  <p>{@summary A <i>bar</i>.}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        BAR( BigDecimal.valueOf( 100_000L ), "bar" ),
+
+        /**
+         *  <p>{@summary A physical <i>atmosphere</i> (atm).}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        ATM( new BigDecimal( "101325.2738" ), "atm" ),
+
+        /**
+         *  <p>{@summary A mega Pascal.}</p>
+         */
+        MEGA_PASCAL( BigDecimal.valueOf( 1_000_000L ), "MPa" ),
+
+        /**
+         *  <p>{@summary Same as
+         *  {@link #MEGA_PASCAL},
+         *  but a different unit.}</p>
+         */
+        NEWTON_PER_SQUAREMILLIMETER( MEGA_PASCAL.factor(), "N/mm^2" )
+        {
+            /**
+             *  {@inheritDoc}
+             */
+            @Override
+            public final String unitSymbolForPrinting() { return "N/mm²"; }
+        };
+
+            /*------------*\
+        ====** Attributes **===================================================
+            \*------------*/
+        /**
+         *  <p>{@summary The factor.}</p>
+         */
+        private final BigDecimal m_Factor;
+
+        /**
+         *  <p>{@summary The unit string.}</p>
+         */
+        private final String m_UnitSymbol;
+
+            /*--------------*\
+        ====** Constructors **=================================================
+            \*--------------*/
+        /**
+         *  <p>{@summary {@constructor}}</p>
+         *
+         *  @param  factor  The factor.
+         *  @param  unitSymbol    The unit string.
+         */
+        private Unit( final BigDecimal factor, final String unitSymbol )
+        {
+            m_Factor = factor.stripTrailingZeros();
+            m_UnitSymbol = unitSymbol;
+        }   //  Pressure()
+
+            /*---------*\
+        ====** Methods **======================================================
+            \*---------*/
         /**
          *  {@inheritDoc}
          */
         @Override
-        public final String unitSymbolForPrinting() { return "N/m²"; }
-    },
+        @SuppressWarnings( "unchecked" )
+        public final Unit baseUnit() { return PASCAL; }
 
-    /**
-     *  A hekto Pascal.
-     */
-    HEKTO_PASCAL( new BigDecimal( "100" ), "hPa" ),
-
-    /**
-     *  A milli bar; same as
-     *  {@link #HEKTO_PASCAL}.
-     */
-    MILLI_BAR( HEKTO_PASCAL.factor(), "mbar" ),
-
-    /**
-     *  A Torr.
-     */
-    TORR( new BigDecimal( "133.322368421" ), "Torr" ),
-
-    /**
-     *  A mm of Mercury; same as
-     *  {@link #TORR}.
-     */
-    MILLIMETER_OF_MERCURY( TORR.factor(), "mmHg" ),
-
-    /**
-     *  An inch of Mercury.
-     */
-    INCH_OF_MERCURY( new BigDecimal( "3386.3881578" ), "inHg" ),
-
-    /**
-     *  A kilo Pascal.
-     */
-    KILO_PASCAL( new BigDecimal( "1000" ), "kPa" ),
-
-    /**
-     *  A psi.
-     */
-    PSI( new BigDecimal( "6894.757293178" ), "psi" ),
-
-    /**
-     *  A technical <i>atmosphere</i> (at).
-     */
-    AT( new BigDecimal( "98066.5" ), "at" ),
-
-    /**
-     *  A <i>bar</i>.
-     */
-    BAR( new BigDecimal( "100.000" ), "bar" ),
-
-    /**
-     *  A physical <i>atmosphere</i> (atm).
-     */
-    ATM( new BigDecimal( "101325.2738" ), "atm" ),
-
-    /**
-     *  A mega Pascal.
-     */
-    MEGA_PASCAL( new BigDecimal( "1000000" ), "MPa" ),
-
-    /**
-     *  Same as
-     *  {@link #MEGA_PASCAL},
-     *  but a different unit.
-     */
-    NEWTON_PER_SQUAREMILLIMETER( MEGA_PASCAL.factor(), "N/mm^2" )
-    {
         /**
          *  {@inheritDoc}
          */
         @Override
-        public final String unitSymbolForPrinting() { return "N/mm²"; }
-    };
+        public final BigDecimal factor() { return m_Factor; }
 
-        /*------------*\
-    ====** Attributes **=======================================================
-        \*------------*/
-    /**
-     *  The factor.
-     */
-    private final BigDecimal m_Factor;
+        /**
+         *  <p>{@summary Returns the {@class} instance for the given unit.}</p>
+         *
+         *  @param  unitSymbol    The unit symbol.
+         *  @return The respective instance.
+         *  @throws IllegalArgumentException    The given unit is unknown.
+         */
+        public static final Unit forUnit( final String unitSymbol ) throws IllegalArgumentException
+        {
+            requireNotEmptyArgument( unitSymbol, "unitSymbol" );
 
+            final var retValue = stream( values() )
+                .filter( v -> v.unitSymbol().equals( unitSymbol ) )
+                .findFirst()
+                .orElseThrow( () -> new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );
+
+            //---* Done *----------------------------------------------------------
+            return retValue;
+        }   //  forUnit()
+
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        public final String unitSymbol() { return m_UnitSymbol; }
+    }
+    //  enum Unit
+
+        /*------------------------*\
+    ====** Static Initialisations **===========================================
+        \*------------------------*/
     /**
-     *  The unit string.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
+     *
+     *  @hidden
      */
-    private final String m_UnitSymbol;
+    @Serial
+    private static final long serialVersionUID = 1729884766468723788L;
 
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code Pressure} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
-     *  @param  factor  The factor.
-     *  @param  unitSymbol    The unit string.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value.
      */
-    private Pressure( final BigDecimal factor, final String unitSymbol )
+    public Pressure( final Unit dimension, final BigDecimal value )
     {
-        m_Factor = factor.stripTrailingZeros();
-        m_UnitSymbol = unitSymbol;
-    }   //  Pressure()
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
+    }   //  PressureValue()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  dimension   The dimension.
+     *  @param  value   The value; it must be possible to parse the given
+     *      String into a
+     *      {@link BigDecimal}.
+     *  @throws NumberFormatException   The provided value cannot be converted
+     *      into a {@code BigDecimal}.
+     */
+    public Pressure( final Unit dimension, final String value ) throws NumberFormatException
+    {
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
+    }   //  PressureValue()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  <N> The type of {@code value}.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value.
+     */
+    public <N extends Number> Pressure( final Unit dimension, final N value )
+    {
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
+    }   //  PressureValue()
 
         /*---------*\
     ====** Methods **==========================================================
@@ -174,42 +299,15 @@ public enum Pressure implements DimensionWithLinearConversion
      *  {@inheritDoc}
      */
     @Override
-    @SuppressWarnings( "unchecked" )
-    public final Pressure baseUnit() { return PASCAL; }
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final BigDecimal factor() { return m_Factor; }
-
-    /**
-     *  Returns the {@code Pressure} instance for the given unit.
-     *
-     *  @param  unitSymbol    The unit symbol.
-     *  @return The respective instance.
-     *  @throws IllegalArgumentException    The given unit is unknown.
-     */
-    public static final Pressure forUnit( final String unitSymbol ) throws IllegalArgumentException
+    public final Pressure clone()
     {
-        requireNotEmptyArgument( unitSymbol, "unitSymbol" );
-
-        final var retValue = stream( values() )
-            .filter( v -> v.unitSymbol().equals( unitSymbol ) )
-            .findFirst()
-            .orElseThrow( () -> new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );
+        final var retValue = super.clone();
 
         //---* Done *----------------------------------------------------------
         return retValue;
-    }   //  forUnit()
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final String unitSymbol() { return m_UnitSymbol; }
+    }   //  clone()
 }
-//  enum Pressure
+//  class Pressure
 
 /*
  *  End of File

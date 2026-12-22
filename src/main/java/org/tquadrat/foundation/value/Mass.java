@@ -17,165 +17,332 @@
 
 package org.tquadrat.foundation.value;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
-
-import java.math.BigDecimal;
-
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
+import java.io.Serial;
+import java.math.BigDecimal;
+
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
+import org.tquadrat.foundation.lang.value.ValueBase;
+import org.tquadrat.foundation.value.Mass.Unit;
+
 /**
- *  The various instances of masses and weights (although this is not really
- *  the same, from a physical or scientific point of view ...).
+ *  <p>{@summary A value class for weights and masses (although this is not
+ *  really the same, from a physical or scientific point of
+ *  view&nbsp;...).}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Mass.java 1195 2026-04-15 21:33:40Z tquadrat $
- *  @since 0.1.0
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Mass.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Mass.java 1195 2026-04-15 21:33:40Z tquadrat $" )
-@API( status = STABLE, since = "0.1.0" )
-public enum Mass implements DimensionWithLinearConversion
+@ClassVersion( sourceVersion = "$Id: Mass.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@API( status = STABLE, since = "0.25.17" )
+public final class Mass extends ValueBase<Unit,Mass>
 {
-        /*------------------*\
-    ====** Enum Declaration **=================================================
-        \*------------------*/
+        /*---------------*\
+    ====** Inner Classes **====================================================
+        \*---------------*/
     /**
-     *  A milligram.
+     *  <p>{@summary The various instances of units of masses and weights
+     *  (although this is not really the same, from a physical or scientific
+     *  point of view&nbsp;...).}</p>
+     *
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: Mass.java 1354 2026-12-20 16:10:30Z tquadrat $
+     *  @since 0.25.17
+     *
+     *  @UMLGraph.link
      */
-    MILLIGRAM( new BigDecimal( "0.000001" ), "mg" ),
+    @SuppressWarnings( "NewClassNamingConvention" )
+    @ClassVersion( sourceVersion = "$Id: Mass.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+    @API( status = STABLE, since = "0.25.17" )
+    public enum Unit implements DimensionWithLinearConversion
+    {
+            /*------------------*\
+        ====** Enum Declaration **=============================================
+            \*------------------*/
+        /**
+         *  <p>{@summary A milligram.}</p>
+         */
+        MILLIGRAM( new BigDecimal( "0.000001" ), "mg" ),
 
-    /**
-     *  An English grain. This unit is still in use to define the mass of
-     *  firearm bullets, arrow heads, or the explosives load for firearm
-     *  cartridges.
-     */
-    GRAIN( new BigDecimal( "0.00006479891" ), "gr." ),
+        /**
+         *  <p>{@summary An imperial pound (Avoirdupois), 7000
+         *  {@linkplain #GRAIN grain}.}</p>
+         */
+        POUND( new BigDecimal( "0.45359237" ), "lb." ),
 
-    /**
-     *  A metric carat; this is defined as 0.2&nbsp;g; although no unit sign is
-     *  officially defined, the use of &quot;ct&quot; is widely accepted. That
-     *  is why we use it here as well.
-     */
-    CARAT( new BigDecimal( "0.0002" ), "ct" ),
+        /**
+         *  <p>{@summary An English grain.} This unit is still in use to define
+         *  the mass of firearm bullets, arrow heads, or the explosives load
+         *  for firearm cartridges.</p>
+         */
+        GRAIN( POUND.factor().divide( BigDecimal.valueOf( 7000 ), VALUE_MATH_CONTEXT ), "gr." ),
 
-    /**
-     *  A gram.
-     */
-    GRAM( new BigDecimal( "0.001" ), "g" ),
+        /**
+         *  <p>{@summary A metric carat; this is defined as 0.2&nbsp;g.}
+         *  Although no unit sign is officially defined, the use of
+         *  &quot;ct&quot; is widely accepted. That is why we use it here as
+         *  well.</p>
+         */
+        CARAT( new BigDecimal( "0.0002" ), "ct" ),
 
-    /**
-     *  A dram (Avoirdupois), a 1/16 of an
-     *  {@linkplain #OUNCE ounce}.
-     */
-    DRAM( new BigDecimal( "0.001771845195312500" ), "dr." ),
+        /**
+         *  <p>{@summary A gram.}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        GRAM( new BigDecimal( "0.001" ), "g" ),
 
-    /**
-     *  An ounce (Avoirdupois), a 1/16 of a
-     *  {@linkplain #POUND pound}.
-     */
-    OUNCE( new BigDecimal( "0.028349523125" ), "oz." ),
+        /**
+         *  <p>{@summary An ounce (Avoirdupois), a 1/16 of a
+         *  {@linkplain #POUND pound}.}</p>
+         */
+        OUNCE( POUND.factor().divide( BigDecimal.valueOf( 16L ), VALUE_MATH_CONTEXT ), "oz." ),
 
-    /**
-     *  A troy ounce (same as <i>Apothecaries Ounce</i>, as used for precious
-     *  metals).
-     */
-    TROY_OUNCE( new BigDecimal( "0.0311034768" ), "oz.tr." ),
+        /**
+         *  <p>{@summary A dram (Avoirdupois), a 1/16 of an
+         *  {@linkplain #OUNCE ounce}.}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        DRAM( OUNCE.factor().divide( BigDecimal.valueOf( 16L ), VALUE_MATH_CONTEXT ), "dr." ),
 
-    /**
-     *  An imperial pound (Avoirdupois), 7000
-     *  {@linkplain #GRAIN grain}.
-     */
-    POUND( new BigDecimal( "0.45359237" ), "lb." ),
+        /**
+         *  <p>{@summary A troy ounce (same as <i>Apothecaries Ounce</i>, as
+         *  used for precious metals).}</p>
+         */
+        TROY_OUNCE( new BigDecimal( "0.0311034768" ), "oz.tr." ),
 
-    /**
-     *  A kilogram.
-     */
-    KILOGRAM( BigDecimal.ONE, "kg" ),
+        /**
+         *  <p>{@summary A kilogram.}</p>
+         */
+        KILOGRAM( BigDecimal.ONE, "kg" ),
 
-    /**
-     *  <p>{@summary A stone; although abandoned since 1985, it will still be used in some
-     *  Commonwealth countries to determine the body weight.}</p>
-     *  <p>1&nbsp;st&nbsp;=&nbsp;14&nbsp;{@linkplain #POUND lb.}&nbsp;=&nbsp;224&nbsp;{@linkplain #OUNCE oz.}&nbsp;=&nbsp;3584&nbsp;{@linkplain #DRAM dr.}</p>
-     */
-    STONE( new BigDecimal( "6.35029318" ), "st" ),
+        /**
+         *  <p>{@summary A stone; although abandoned since 1985, it will still
+         *  be used in some Commonwealth countries to determine the body
+         *  weight.}</p>
+         *  <p>1&nbsp;st&nbsp;=&nbsp;14&nbsp;{@linkplain #POUND lb.}&nbsp;=&nbsp;224&nbsp;{@linkplain #OUNCE oz.}&nbsp;=&nbsp;3584&nbsp;{@linkplain #DRAM dr.}</p>
+         */
+        STONE( POUND.factor().multiply( BigDecimal.valueOf( 14L ) ), "st" ),
 
-    /**
-     *  A short ton (2000 pound avoirdupois).
-     */
-    SHORT_TON( new BigDecimal( "907.18474" ), "to." ),
+        /**
+         *  <p>{@summary A Zentner.} This is the German version with
+         *  50&nbsp;kg. In Austria and Switzerland, a Zentner is 100&nbsp;kg
+         *  which corresponds to a
+         *  {@link #DOPPELZENTNER}
+         *  (or one
+         *  {@link DECITON}).</p>
+         *  <p>This weight unit is often used for coal, potatoes, grain and
+         *  alike.</p>
+         */
+        ZENTNER( BigDecimal.valueOf( 50L ), "Ztr." ),
 
-    /**
-     *  A metric ton.
-     */
-    TON( new BigDecimal( "1000.0" ), "t" ),
+        /**
+         *  <p>{@summary A Deciton (metric).}
+         */
+        DECITON( BigDecimal.valueOf( 100L ), "dt" ),
 
-    /**
-     *  <p>{@summary The (estimated) mass of our sun.} This is often used when
-     *  comparing stars.</p>
-     */
-    @API( status = STABLE, since ="0.3.0" )
-    SOLAR_MASS( new BigDecimal( "1.989E+30" ), "SolarMass" ),
+        /**
+         *  <p>{@summary A Doppelzentner.} This is the German version with
+         *  100&nbsp;kg.</p>
+         *  <p>This weight unit is often used for coal, potatoes, grain and
+         *  alike.</p>
+         */
+        DOPPELZENTNER( DECITON.factor(), "q" ),
 
-    /**
-     *  <p>{@summary The mass of our planet Earth.} This is often used when
-     *  comparing masses of astronomical objects.</p>
-     */
-    @API( status = STABLE, since ="0.3.0" )
-    EARTH_MASS( new BigDecimal( "5.9722E+24" ), "EarthMass" );
+        /**
+         *  <p>{@summary A short ton (2000 pound avoirdupois).}</p>
+         */
+        SHORT_TON( new BigDecimal( "907.18474" ), "to." ),
 
-        /*------------*\
-    ====** Attributes **=======================================================
-        \*------------*/
-    /**
-     *  The factor.
-     */
-    private final BigDecimal m_Factor;
+        /**
+         *  <p>{@summary A metric ton.}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        TON( BigDecimal.valueOf( 1_000L ), "t" ),
 
-    /**
-     *  The default precision.
-     */
-    private final int m_Precision;
+        /**
+         *  <p>{@summary A kilo ton.}</p>
+         */
+        KILOTON( TON.factor().multiply( BigDecimal.valueOf( 1_000L ) ), "kt" ),
 
+        /**
+         *  <p>{@summary A mega ton (metric).}</p>
+         */
+        MEGATON( KILOTON.factor().multiply( BigDecimal.valueOf( 1_000L ) ), "Mt" ),
+
+        /**
+         *  <p>{@summary The mass of our planet Earth.} This is often used when
+         *  comparing masses of astronomical objects.</p>
+         */
+        EARTH_MASS( new BigDecimal( "5.9722E+24" ), "EarthMass" ),
+
+        /**
+         *  <p>{@summary The (estimated) mass of our sun.} This is often used when
+         *  comparing stars.</p>
+         */
+        SOLAR_MASS( new BigDecimal( "1.989E+30" ), "SolarMass" );
+
+            /*------------*\
+        ====** Attributes **===================================================
+            \*------------*/
+        /**
+         *  <p>{@summary The factor.}</p>
+         */
+        private final BigDecimal m_Factor;
+
+        /**
+         *  <p>{@summary The default precision.}</p>
+         */
+        private final int m_Precision;
+
+        /**
+         *  <p>{@summary The unit string.}</p>
+         */
+        private final String m_UnitSymbol;
+
+            /*--------------*\
+        ====** Constructors **=================================================
+            \*--------------*/
+        /**
+         *  <p>{@summary Creates a new {@class} instance with a default
+         *  precision of zero mantissa digits.}</p>
+         *
+         *  @param  factor  The factor.
+         *  @param  unitSymbol    The unit string.
+         */
+        private Unit( final BigDecimal factor, final String unitSymbol )
+        {
+            this( factor, unitSymbol, 0 );
+        }   //  Unit()
+
+        /**
+         *  <p>{@summary {@constructor}}</p>
+         *
+         *  @param  factor  The factor.
+         *  @param  unitSymbol    The unit string.
+         *  @param  precision   The default precision.
+         */
+        private Unit( final BigDecimal factor, final String unitSymbol, final int precision )
+        {
+            m_Factor = factor.stripTrailingZeros();
+            m_UnitSymbol = unitSymbol;
+            m_Precision = precision;
+        }   //  Unit()
+
+            /*---------*\
+        ====** Methods **======================================================
+            \*---------*/
+        /**
+         *  {@inheritDoc}
+         */
+        @SuppressWarnings( "unchecked" )
+        @Override
+        public final Unit baseUnit() { return KILOGRAM; }
+
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        public final BigDecimal factor() { return m_Factor; }
+
+        /**
+         *  <p>{@summary Returns the {@class} instance for the given unit.}</p>
+         *
+         *  @param  unitSymbol  The unit symbol.
+         *  @return The respective instance.
+         *  @throws IllegalArgumentException    The given unit is unknown.
+         */
+        public static final Unit forUnit( final String unitSymbol ) throws IllegalArgumentException
+        {
+            requireNotEmptyArgument( unitSymbol, "unitSymbol" );
+
+            final var retValue = stream( values() )
+                .filter( v -> v.unitSymbol().equals( unitSymbol ) )
+                .findFirst()
+                .orElseThrow( () -> new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );
+
+            //---* Done *------------------------------------------------------
+            return retValue;
+        }   //  forUnit()
+
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        public final int getPrecision() { return m_Precision; }
+
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        public final String unitSymbol() { return m_UnitSymbol; }
+    }
+    //  enum Unit
+
+        /*------------------------*\
+    ====** Static Initialisations **===========================================
+        \*------------------------*/
     /**
-     *  The unit string.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
+     *
+     *  @hidden
      */
-    private final String m_UnitSymbol;
+    @Serial
+    private static final long serialVersionUID = 1729884766468723788L;
 
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code Mass} instance with a default precision of zero
-     *  mantissa digits.
+     *  <p>{@summary {@constructor}}</p>
      *
-     *  @param  factor  The factor.
-     *  @param  unitSymbol    The unit string.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value.
      */
-    private Mass( final BigDecimal factor, final String unitSymbol )
+    public Mass( final Unit dimension, final BigDecimal value )
     {
-        this( factor, unitSymbol, 0 );
-    }   //  Mass()
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
+    }   //  MassValue()
 
     /**
-     *  Creates a new {@code Mass} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
-     *  @param  factor  The factor.
-     *  @param  unitSymbol    The unit string.
-     *  @param  precision   The default precision.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value; it must be possible to parse the given
+     *      String into a
+     *      {@link BigDecimal}.
+     *  @throws NumberFormatException   The provided value cannot be converted
+     *      into a {@code BigDecimal}.
      */
-    private Mass( final BigDecimal factor, final String unitSymbol, final int precision )
+    public Mass( final Unit dimension, final String value ) throws NumberFormatException
     {
-        m_Factor = factor.stripTrailingZeros();
-        m_UnitSymbol = unitSymbol;
-        m_Precision = precision;
-    }   //  Mass()
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
+    }   //  MassValue()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  <N> The type of {@code value}.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value.
+     */
+    public <N extends Number> Mass( final Unit dimension, final N value )
+    {
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
+    }   //  MassValue()
 
         /*---------*\
     ====** Methods **==========================================================
@@ -183,49 +350,16 @@ public enum Mass implements DimensionWithLinearConversion
     /**
      *  {@inheritDoc}
      */
-    @SuppressWarnings( "unchecked" )
     @Override
-    public final Mass baseUnit() { return KILOGRAM; }
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final BigDecimal factor() { return m_Factor; }
-
-    /**
-     *  Returns the {@code Weight} instance for the given unit.
-     *
-     *  @param  unitSymbol  The unit symbol.
-     *  @return The respective instance.
-     *  @throws IllegalArgumentException    The given unit is unknown.
-     */
-    public static final Mass forUnit( final String unitSymbol ) throws IllegalArgumentException
+    public final Mass clone()
     {
-        requireNotEmptyArgument( unitSymbol, "unitSymbol" );
-
-        final var retValue = stream( values() )
-            .filter( v -> v.unitSymbol().equals( unitSymbol ) )
-            .findFirst()
-            .orElseThrow( () -> new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );
+        final var retValue = super.clone();
 
         //---* Done *----------------------------------------------------------
         return retValue;
-    }   //  forUnit()
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final int getPrecision() { return m_Precision; }
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final String unitSymbol() { return m_UnitSymbol; }
+    }   //  clone()
 }
-//  enum Mass
+//  class Mass
 
 /*
  *  End of File

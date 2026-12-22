@@ -20,183 +20,345 @@ package org.tquadrat.foundation.value;
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
 import static org.apiguardian.api.API.Status.STABLE;
+import static org.tquadrat.foundation.lang.Objects.isNull;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
+import static org.tquadrat.foundation.value.Mass.Unit.KILOTON;
+import static org.tquadrat.foundation.value.Mass.Unit.MEGATON;
+import static org.tquadrat.foundation.value.Time.Unit.HOUR;
 
+import java.io.Serial;
 import java.math.BigDecimal;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
+import org.tquadrat.foundation.lang.value.ValueBase;
+import org.tquadrat.foundation.value.Energy.Unit;
 
 /**
- *  <p>{@summary The various instances of energy &hellip;}</p>
+ *  <p>{@summary A value class for energy values.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Energy.java 1334 2026-12-11 16:19:13Z tquadrat $
- *  @since 0.3.0
+ *  @version $Id: Energy.java 1355 2026-12-21 23:51:14Z tquadrat $
+ *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: Energy.java 1334 2026-12-11 16:19:13Z tquadrat $" )
-@API( status = STABLE, since = "0.3.0" )
-public enum Energy implements DimensionWithLinearConversion
+@SuppressWarnings( "NewClassNamingConvention" )
+@ClassVersion( sourceVersion = "$Id: Energy.java 1355 2026-12-21 23:51:14Z tquadrat $" )
+@API( status = STABLE, since = "0.25.17" )
+public final class Energy extends ValueBase<Unit,Energy>
 {
-        /*------------------*\
-    ====** Enum Declaration **=================================================
-        \*------------------*/
+        /*---------------*\
+    ====** Inner Classes **====================================================
+        \*---------------*/
     /**
-     *  <p>{@summary An electron volt.}</p>
+     *  <p>{@summary The various instances of energy units &hellip;}</p>
+     *
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: Energy.java 1355 2026-12-21 23:51:14Z tquadrat $
+     *  @since 0.25.17
+     *
+     *  @UMLGraph.link
      */
-    ELECTRONVOLT( new BigDecimal( "1.602176634E-19"), "eV" ),
+    @ClassVersion( sourceVersion = "$Id: Energy.java 1355 2026-12-21 23:51:14Z tquadrat $" )
+    @API( status = STABLE, since = "0.25.17" )
+    public enum Unit implements DimensionWithLinearConversion
+    {
+            /*------------------*\
+        ====** Enum Declaration **=============================================
+            \*------------------*/
+        /**
+         *  <p>{@summary An electron volt.}</p>
+         */
+        ELECTRONVOLT( new BigDecimal( "1.602176634E-19"), "eV" ),
 
-    /**
-     *  <p>{@summary An erg.}</p>
-     */
-    ERG( new BigDecimal( "1E-7"), "erg" ),
+        /**
+         *  <p>{@summary An erg.}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        ERG( new BigDecimal( "1E-7"), "erg" ),
 
-    /**
-     *  <p>{@summary A Joule.}</p>
-     */
-    JOULE( BigDecimal.ONE, "J", 1 ),
+        /**
+         *  <p>{@summary A Joule.}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        JOULE( BigDecimal.ONE, "J", 1 ),
 
-    /**
-     *  <p>{@summary A calorie.}</p>
-     */
-    CALORIE( new BigDecimal( "4.1868" ), "cal" ),
+        /**
+         *  <p>{@summary A calorie.}</p>
+         */
+        CALORIE( new BigDecimal( "4.1868" ), "cal" ),
 
-    /**
-     *  <p>{@summary A kilo Joule.}</p>
-     */
-    KILOJOULE( new BigDecimal( "1000" ), "kJ", 1 ),
+        /**
+         *  <p>{@summary A kilo Joule.}</p>
+         */
+        KILOJOULE( BigDecimal.valueOf( 1_000L ), "kJ", 1 ),
 
-    /**
-     *  <p>{@summary A British Thermal Unit (BTU).}</p>
-     */
-    BTU( new BigDecimal( "1055.05585262" ), "BTU" ),
+        /**
+         *  <p>{@summary A British Thermal Unit (BTU).}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        BTU( new BigDecimal( "1055.05585262" ), "BTU" ),
 
-    /**
-     *  <p>{@summary A kilo calorie.}</p>
-     */
-    KILOCALORIE( new BigDecimal( "4186.8" ), "kcal" ),
+        /**
+         *  <p>{@summary A kilo calorie.}</p>
+         */
+        KILOCALORIE( CALORIE.factor().multiply( BigDecimal.valueOf( 1_000L ) ), "kcal" ),
 
-    /**
-     *  <p>{@summary A kilopond meter.}</p>
-     */
-    KILOPONDMETER( new BigDecimal( "9.80665" ), "kpm" ),
+        /**
+         *  <p>{@summary A kilopond meter.}</p>
+         */
+        KILOPONDMETER( new BigDecimal( "9.80665" ), "kpm" ),
 
-    /**
-     *  <p>{@summary A Mega Joule.}</p>
-     */
-    MEGAJOULE( new BigDecimal( "1E+6" ), "MJ" ),
+        /**
+         *  <p>{@summary A Mega Joule.}</p>
+         */
+        MEGAJOULE( BigDecimal.valueOf( 1_000_000L ), "MJ" ),
 
-    /**
-     *  <p>{@summary A kilo Watt per hour.}</p>
-     */
-    KILOWATT_HOUR( new BigDecimal( "3.6E+6" ), "kWh" ),
+        /**
+         *  <p>{@summary A Watt per hour.}</p>
+         */
+        WATT_HOUR( JOULE.factor().multiply( HOUR.factor() ), "Wh" ),
 
-    /**
-     *  <p>{@summary The energy equivalent of one kg TNT}. This is usually used
-     *  to rate the power of (nuclear) bombs or other explosives.</p>
-     */
-    KILOGRAM_TNT( new BigDecimal( "4.184E+6" ), "kg(TNT)" ),
+        /**
+         *  <p>{@summary A kilo Watt per hour.}</p>
+         */
+        KILOWATT_HOUR( WATT_HOUR.factor().multiply( BigDecimal.valueOf( 1_000 ) ), "kWh" ),
 
-    /**
-     *  <p>{@summary A Giga Joule.}</p>
-     */
-    GIGAJOULE( new BigDecimal( "1E+9" ), "GJ" ),
+        /**
+         *  <p>{@summary The energy equivalent of one kg TNT}. This is usually
+         *  used to rate the power of (nuclear) bombs or other explosives.</p>
+         */
+        KILOGRAM_TNT( new BigDecimal( "4.184E+6" ), "kg(TNT)" ),
 
-    /**
-     *  <p>{@summary A Tera Joule.}</p>
-     */
-    TERAJOULE( new BigDecimal( "1E+12" ), "TJ" ),
+        /**
+         *  <p>{@summary A Giga Joule.}</p>
+         */
+        GIGAJOULE( BigDecimal.valueOf( 1_000_000_000L ), "GJ" ),
 
-    /**
-     *  <p>{@summary The energy equivalent of one thousand tons of TNT}. This
-     *  is usually used to rate the power of (nuclear) bombs or other
-     *  explosives.</p>
-     */
-    KILOTON_TNT( new BigDecimal( "4.184E+12" ), "kT(TNT)" ),
+        /**
+         *  <p>{@summary A Tera Joule.}</p>
+         */
+        TERAJOULE( BigDecimal.valueOf( 1_000_000_000_000L ), "TJ" ),
 
-    /**
-     *  <p>{@summary The energy equivalent of one million tons of TNT}. This is
-     *  usually used to rate the power of (nuclear) bombs or other
-     *  explosives.</p>
-     */
-    MEGATON_TNT( new BigDecimal( "4.184E+15" ), "MT(TNT)" ),
+        /**
+         *  <p>{@summary The energy equivalent of one thousand tons of TNT}.
+         *  This is usually used to rate the power of (nuclear) bombs or other
+         *  explosives.</p>
+         */
+        KILOTON_TNT( KILOGRAM_TNT.factor().multiply( KILOTON.factor() ), "kT(TNT)" ),
 
-    /**
-     *  <p>{@summary A quad.}</p>
-     */
-    QUAD( new BigDecimal( "1055.05585262E+15" ), "quad" ),
+        /**
+         *  <p>{@summary The energy equivalent of one million tons of TNT}.
+         *  This is usually used to rate the power of (nuclear) bombs or other
+         *  explosives.</p>
+         */
+        MEGATON_TNT( KILOTON_TNT.factor().multiply( MEGATON.factor() ), "MT(TNT)" ),
 
-    /**
-     *  <p>{@summary A foe (or a 'bethe').}</p>
-     *  <p>A {@code foe} is used to express the large amount of energy released
-     *  by a supernova. An acronym for &quot;[ten to the power of] fifty-one
-     *  ergs&quot;, the term was introduced by Gerald E. Brown of Stony Brook
-     *  University in his work with Hans Bethe, because <cite>&quot;it came up
-     *  often enough in our work&quot;</cite>.</p>
-     *  <p>Without mentioning the foe, Steven Weinberg proposed in 2006 &quot;a
-     *  new unit called the bethe ({@code B})&quot; with the same value, to
-     *  &quot;<i>replace</i>&quot; it.</p>
-     *  <p>This unit of measure is convenient because a supernova typically
-     *  releases about one {@code foe} of observable energy in a very short
-     *  period (which can be measured in seconds).</p>
-     */
-    FOE( new BigDecimal( "1E+44" ), "foe" ),
+        /**
+         *  <p>{@summary A quad.}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        QUAD( new BigDecimal( "1055.05585262E+15" ), "quad" ),
 
-    /**
-     *  <p>{@summary A bethe.}</p>
-     *  <p>This is the same as
-     *  {@link #FOE foe}.</p>
-     */
-    BETHE( new BigDecimal( "1E+44" ), "B" );
+        /**
+         *  <p>{@summary A foe (or a 'bethe').}</p>
+         *  <p>A {@code foe} is used to express the large amount of energy
+         *  released by a supernova. An acronym for &quot;[ten to the power of]
+         *  fifty-one ergs&quot;, the term was introduced by Gerald E. Brown of
+         *  Stony Brook University in his work with Hans Bethe, because
+         *  <cite>&quot;it came up often enough in our work&quot;</cite>.</p>
+         *  <p>Without mentioning the foe, Steven Weinberg proposed in 2006
+         *  &quot;a new unit called the bethe ({@code B})&quot; with the same
+         *  value, to &quot;<i>replace</i>&quot; it.</p>
+         *  <p>This unit of measure is convenient because a supernova typically
+         *  releases about one {@code foe} of observable energy in a very short
+         *  period (which can be measured in seconds).</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        FOE( new BigDecimal( "1E+44" ), "foe" ),
 
-        /*------------*\
-    ====** Attributes **=======================================================
-        \*------------*/
-    /**
-     *  <p>{@summary The factor.}</p>
-     */
-    private final BigDecimal m_Factor;
+        /**
+         *  <p>{@summary A bethe.}</p>
+         *  <p>This is the same as
+         *  {@link #FOE foe}.</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        BETHE( FOE.factor(), "B" );
 
-    /**
-     *  <p>{@summary The default precision.}</p>
-     */
-    private final int m_Precision;
+            /*------------------------*\
+        ====** Static Initialisations **=======================================
+            \*------------------------*/
+        static
+        {
+            for( final var unit : values() )
+            {
+                if( isNull( unit ) )
+                {
+                    //noinspection ProhibitedExceptionThrown
+                    throw new NullPointerException( """
+                    Unit "%s" is null!\
+                    """.formatted( unit.name() ) );
+                }
+            }
+        }
 
+            /*------------*\
+        ====** Attributes **===================================================
+            \*------------*/
+        /**
+         *  <p>{@summary The factor.}</p>
+         */
+        private final BigDecimal m_Factor;
+
+        /**
+         *  <p>{@summary The default precision.}</p>
+         */
+        private final int m_Precision;
+
+        /**
+         *  <p>{@summary The unit string.}</p>
+         */
+        private final String m_UnitSymbol;
+
+            /*--------------*\
+        ====** Constructors **=================================================
+            \*--------------*/
+        /**
+         *  <p>{@summary Creates a new {@class} instance, with a default
+         *  precision of zero mantissa digits.}</p>
+         *
+         *  @param  factor  The factor.
+         *  @param  unitSymbol    The unit symbol String.
+         */
+        private Unit( final BigDecimal factor, final String unitSymbol )
+        {
+            this( factor, unitSymbol, 0 );
+        }   //  Unit()
+
+        /**
+         *  <p>{@summary {@constructor}}</p>
+         *
+         *  @param  factor  The factor.
+         *  @param  unitSymbol    The unit symbol String.
+         *  @param  precision   The default precision.
+         */
+        private Unit( final BigDecimal factor, final String unitSymbol, final int precision )
+        {
+            m_Factor = factor.stripTrailingZeros();
+            m_UnitSymbol = unitSymbol;
+            m_Precision = precision;
+        }   //  Unit()
+
+            /*---------*\
+        ====** Methods **======================================================
+            \*---------*/
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        @SuppressWarnings( "unchecked" )
+        public final Unit baseUnit() { return JOULE; }
+
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        public final BigDecimal factor() { return m_Factor; }
+
+        /**
+         *  <p>{@summary Returns the {@code Energy} instance for the given unit
+         *  symbol.}</p>
+         *
+         *  @param  unitSymbol  The unit symbol.
+         *  @return The respective instance.
+         *  @throws IllegalArgumentException    The given unit is unknown.
+         */
+        public static final Unit forUnit( final String unitSymbol ) throws IllegalArgumentException
+        {
+            requireNotEmptyArgument( unitSymbol, "unitSymbol" );
+
+            final var retValue = stream( values() )
+                .filter( v -> v.unitSymbol().equals( unitSymbol ) )
+                .findFirst()
+                .orElseThrow( () -> new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );
+
+            //---* Done *------------------------------------------------------
+            return retValue;
+        }   //  forUnit()
+
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        public final int getPrecision() { return m_Precision; }
+
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        public final String unitSymbol() { return m_UnitSymbol; }
+    }
+    //  enum Unit
+
+        /*------------------------*\
+    ====** Static Initialisations **===========================================
+        \*------------------------*/
     /**
-     *  <p>{@summary The unit string.}</p>
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
+     *
+     *  @hidden
      */
-    private final String m_UnitSymbol;
+    @Serial
+    private static final long serialVersionUID = 1729884766468723788L;
 
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  <p>{@summary Creates a new {@class} instance, with a default precision
-     *  of zero mantissa digits.}</p>
+     *  <p>{@summary {@constructor}}</p>>
      *
-     *  @param  factor  The factor.
-     *  @param  unitSymbol    The unit symbol String.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value.
      */
-    private Energy( final BigDecimal factor, final String unitSymbol )
+    public Energy( final Unit dimension, final BigDecimal value )
     {
-        this( factor, unitSymbol, 0 );
+        //---* Daddy's performing the null check ... *-------------------------
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
     }   //  Energy()
 
     /**
-     *  <p>{@summary {@constructor}}</p>
+     *  <p>{@summary {@constructor}}</p>>
      *
-     *  @param  factor  The factor.
-     *  @param  unitSymbol    The unit symbol String.
-     *  @param  precision   The default precision.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value; it must be possible to parse the given
+     *      String into a
+     *      {@link BigDecimal}.
+     *  @throws NumberFormatException   The provided value cannot be converted
+     *      into a {@code BigDecimal}.
      */
-    private Energy( final BigDecimal factor, final String unitSymbol, final int precision )
+    public Energy( final Unit dimension, final String value ) throws NumberFormatException
     {
-        m_Factor = factor.stripTrailingZeros();
-        m_UnitSymbol = unitSymbol;
-        m_Precision = precision;
+        //---* Daddy's performing the null check ... *-------------------------
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
+    }   //  Energy()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>>
+     *
+     *  @param  <N> The type of {@code value}.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value.
+     */
+    public <N extends Number> Energy( final Unit dimension, final N value )
+    {
+        //---* Daddy's performing the null check ... *-------------------------
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
     }   //  Energy()
 
         /*---------*\
@@ -206,49 +368,16 @@ public enum Energy implements DimensionWithLinearConversion
      *  {@inheritDoc}
      */
     @Override
-    @SuppressWarnings( "unchecked" )
-    public final Energy baseUnit() { return JOULE; }
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final BigDecimal factor() { return m_Factor; }
-
-    /**
-     *  <p>{@summary Returns the {@code Energy} instance for the given unit
-     *  symbol.}</p>
-     *
-     *  @param  unitSymbol  The unit symbol.
-     *  @return The respective instance.
-     *  @throws IllegalArgumentException    The given unit is unknown.
-     */
-    public static final Energy forUnit( final String unitSymbol ) throws IllegalArgumentException
+    public final Energy clone()
     {
-        requireNotEmptyArgument( unitSymbol, "unitSymbol" );
-
-        final var retValue = stream( values() )
-            .filter( v -> v.unitSymbol().equals( unitSymbol ) )
-            .findFirst()
-            .orElseThrow( () -> new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );
+        @SuppressWarnings( "cast" )
+        final var retValue = super.clone();
 
         //---* Done *----------------------------------------------------------
         return retValue;
-    }   //  forUnit()
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final int getPrecision() { return m_Precision; }
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final String unitSymbol() { return m_UnitSymbol; }
+    }   //  clone()
 }
-//  enum Energy
+//  class Energy
 
 /*
  *  End of File

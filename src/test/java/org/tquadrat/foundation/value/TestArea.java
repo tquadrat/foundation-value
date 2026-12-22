@@ -25,6 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+import static org.tquadrat.foundation.value.Area.Unit.SQUARE_INCH;
+import static org.tquadrat.foundation.value.Length.Unit.INCH;
 
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -42,16 +44,16 @@ import org.tquadrat.foundation.lang.StringConverter;
 /**
  *  Tests for the classes
  *  {@link Area},
- *  {@link AreaValue},
+ *  {@link Area.Unit},
  *  and
- *  {@link AreaValueStringConverter}.
+ *  {@link AreaStringConverter}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestArea.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @version $Id: TestArea.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestArea.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestArea.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestArea" )
-public class TestArea extends DimensionedValueTestBase<Area,AreaValue>
+public class TestArea extends DimensionedValueTestBase<Area.Unit,Area>
 {
         /*---------*\
     ====** Methods **==========================================================
@@ -60,18 +62,18 @@ public class TestArea extends DimensionedValueTestBase<Area,AreaValue>
      *  {@inheritDoc}
      */
     @Override
-    protected final Collection<Area> getDimensions()
+    protected final Collection<Area.Unit> getDimensions()
     {
-        return asList( Area.values() );
+        return asList( Area.Unit.values() );
     }   //  getDimensions()
 
     /**
      *  {@inheritDoc}
      */
     @Override
-    protected final StringConverter<AreaValue> getStringConverter()
+    protected final StringConverter<Area> getStringConverter()
     {
-        final var converter = StringConverter.forClass( AreaValue.class );
+        final var converter = StringConverter.forClass( Area.class );
         assertTrue( converter.isPresent() );
         final var retValue = converter.get();
 
@@ -93,7 +95,7 @@ public class TestArea extends DimensionedValueTestBase<Area,AreaValue>
 
             try
             {
-                final var candidate = new AreaValue( null, BigDecimal.ONE );
+                final var candidate = new Area( null, BigDecimal.ONE );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -109,7 +111,7 @@ public class TestArea extends DimensionedValueTestBase<Area,AreaValue>
             }
             try
             {
-                final var candidate = new AreaValue( null, 1.0 );
+                final var candidate = new Area( null, 1.0 );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -125,75 +127,7 @@ public class TestArea extends DimensionedValueTestBase<Area,AreaValue>
             }
             try
             {
-                final var candidate = new AreaValue( null, "1.0" );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            try
-            {
-                final var candidate = new AreaValue( Area.SQUARE_INCH, (BigDecimal) null );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            final var length = new LengthValue( Length.INCH, "10" );
-            final var width = new LengthValue( Length.INCH, "20" );
-            try
-            {
-                final var candidate = new AreaValue( Area.SQUARE_INCH, length, null );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new AreaValue( Area.SQUARE_INCH, null, width );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new AreaValue( null, length, width );
+                final var candidate = new Area( null, "1.0" );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -210,7 +144,75 @@ public class TestArea extends DimensionedValueTestBase<Area,AreaValue>
 
             try
             {
-                final var candidate = new AreaValue( Area.SQUARE_INCH, (String) null );
+                final var candidate = new Area( SQUARE_INCH, (BigDecimal) null );
+                assertNotNull( candidate );
+                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
+            }
+            catch( final AssertionError e ) { throw e; }
+            catch( final Throwable t )
+            {
+                final var isExpectedException = expectedException.isInstance( t );
+                if( !isExpectedException )
+                {
+                    t.printStackTrace( out );
+                }
+                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
+            }
+
+            final var length = new Length( INCH, "10" );
+            final var width = new Length( INCH, "20" );
+            try
+            {
+                final var candidate = new Area( SQUARE_INCH, length, null );
+                assertNotNull( candidate );
+                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
+            }
+            catch( final AssertionError e ) { throw e; }
+            catch( final Throwable t )
+            {
+                final var isExpectedException = expectedException.isInstance( t );
+                if( !isExpectedException )
+                {
+                    t.printStackTrace( out );
+                }
+                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
+            }
+            try
+            {
+                final var candidate = new Area( SQUARE_INCH, null, width );
+                assertNotNull( candidate );
+                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
+            }
+            catch( final AssertionError e ) { throw e; }
+            catch( final Throwable t )
+            {
+                final var isExpectedException = expectedException.isInstance( t );
+                if( !isExpectedException )
+                {
+                    t.printStackTrace( out );
+                }
+                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
+            }
+            try
+            {
+                final var candidate = new Area( null, length, width );
+                assertNotNull( candidate );
+                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
+            }
+            catch( final AssertionError e ) { throw e; }
+            catch( final Throwable t )
+            {
+                final var isExpectedException = expectedException.isInstance( t );
+                if( !isExpectedException )
+                {
+                    t.printStackTrace( out );
+                }
+                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
+            }
+
+            try
+            {
+                final var candidate = new Area( SQUARE_INCH, (String) null );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -231,7 +233,7 @@ public class TestArea extends DimensionedValueTestBase<Area,AreaValue>
 
             try
             {
-                final var candidate = new AreaValue( Area.SQUARE_INCH, EMPTY_STRING );
+                final var candidate = new Area( SQUARE_INCH, EMPTY_STRING );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -250,28 +252,28 @@ public class TestArea extends DimensionedValueTestBase<Area,AreaValue>
 
     /**
      *  Provides test values for
-     *  {@link #testValueConversion(AreaValue)}.
+     *  {@link #testValueConversion(Area)}.
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.
      */
     @SuppressWarnings( "unused" )
-    static final Stream<AreaValue> valueProvider() throws Exception
+    static final Stream<Area> valueProvider() throws Exception
     {
-        final Builder<AreaValue> builder = Stream.builder();
-        for( final var u : Area.values() )
+        final Builder<Area> builder = Stream.builder();
+        for( final var u : Area.Unit.values() )
         {
             for( final var v : List.of( "0.0", "1", "3.1415", "23456789", "1024" ) )
             {
-                builder.add( new AreaValue( u, v ) );
+                builder.add( new Area( u, v ) );
             }
             for( final var v : List.of( BigDecimal.ZERO, BigDecimal.ONE, BigDecimal.TEN ) )
             {
-                builder.add( new AreaValue( u, v ) );
+                builder.add( new Area( u, v ) );
             }
             for( final var v : List.of( 0.0, 0.1, 0.2, 0.25, 0.5, 1, 2, 3.1415, 1e10 ) )
             {
-                builder.add( new AreaValue( u, v ) );
+                builder.add( new Area( u, v ) );
             }
         }
         builder.add( null );

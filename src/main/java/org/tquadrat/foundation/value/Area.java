@@ -20,184 +20,347 @@ package org.tquadrat.foundation.value;
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
 import static org.apiguardian.api.API.Status.STABLE;
+import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
+import static org.tquadrat.foundation.value.Length.Unit.CENTIMETER;
+import static org.tquadrat.foundation.value.Length.Unit.FOOT;
+import static org.tquadrat.foundation.value.Length.Unit.INCH;
+import static org.tquadrat.foundation.value.Length.Unit.KILOMETER;
+import static org.tquadrat.foundation.value.Length.Unit.MILE;
+import static org.tquadrat.foundation.value.Length.Unit.MILLIMETER;
+import static org.tquadrat.foundation.value.Length.Unit.YARD;
 
+import java.io.Serial;
 import java.math.BigDecimal;
+import java.util.function.BiPredicate;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
+import org.tquadrat.foundation.lang.value.ValueBase;
 
 /**
- *  <p>{@summary The various instances of area &hellip;}</p>
+ *  <p>{@summary A value class for areas.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Area.java 1331 2026-12-09 00:44:03Z tquadrat $
- *  @since 0.1.0
+ *  @version $Id: Area.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Area.java 1331 2026-12-09 00:44:03Z tquadrat $" )
-@API( status = STABLE, since = "0.1.0" )
-public enum Area implements DimensionWithLinearConversion
+@ClassVersion( sourceVersion = "$Id: Area.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@API( status = STABLE, since = "0.25.17" )
+public final class Area extends ValueBase<Area.Unit,Area>
 {
-        /*------------------*\
-    ====** Enum Declaration **=================================================
-        \*------------------*/
+        /*---------------*\
+    ====** Inner Classes **====================================================
+        \*---------------*/
     /**
-     *  <p>{@summary A square millimeter.}</p>
+     *  <p>{@summary The various instances of area units &hellip;}</p>
+     *
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: Area.java 1354 2026-12-20 16:10:30Z tquadrat $
+     *  @since 0.25.17
+     *
+     *  @UMLGraph.link
      */
-    SQUARE_MILLIMETER( new BigDecimal( "0.000001" ), "mm^2" )
+    @SuppressWarnings( "NewClassNamingConvention" )
+    @ClassVersion( sourceVersion = "$Id: Area.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+    @API( status = STABLE, since = "0.25.17" )
+    public enum Unit implements DimensionWithLinearConversion
     {
+            /*------------------*\
+        ====** Enum Declaration **=============================================
+            \*------------------*/
+        /**
+         *  <p>{@summary A square millimeter.}</p>
+         */
+        SQUARE_MILLIMETER( MILLIMETER.factor().pow( 2, VALUE_MATH_CONTEXT ), "mm^2" )
+        {
+            /**
+             *  {@inheritDoc}
+             */
+            @Override
+            public final String unitSymbolForPrinting() { return "mm²"; }
+        },
+
+        /**
+         *  <p>{@summary A square centimeter.}</p>
+         */
+        SQUARE_CENTIMETER( CENTIMETER.factor().pow( 2, VALUE_MATH_CONTEXT ), "cm^2",1 )
+        {
+            /**
+             *  {@inheritDoc}
+             */
+            @Override
+            public final String unitSymbolForPrinting() { return "cm²"; }
+        },
+
+        /**
+         *  <p>{@summary A square inch.}</p>
+         */
+        SQUARE_INCH( INCH.factor().pow( 2, VALUE_MATH_CONTEXT ), "sqin" ),
+
+        /**
+         *  <p>{@summary A square foot (144
+         *  {@linkplain #SQUARE_INCH square inch}).}</p>
+         */
+        SQUARE_FOOT( FOOT.factor().pow( 2, VALUE_MATH_CONTEXT ), "sqft" ),
+
+        /**
+         *  <p>{@summary A square yard (9
+         *  {@linkplain #SQUARE_FOOT square feet}).}</p>
+         */
+        SQUARE_YARD( YARD.factor().pow( 2, VALUE_MATH_CONTEXT ), "yd^2" )
+        {
+            /**
+             *  {@inheritDoc}
+             */
+            @Override
+            public final String unitSymbolForPrinting() { return "yd²"; }
+        },
+
+        /**
+         *  <p>{@summary A square_meter.}</p>
+         */
+        SQUARE_METER( BigDecimal.ONE, "m^2", 1 )
+        {
+            /**
+             *  {@inheritDoc}
+             */
+            @Override
+            public final String unitSymbolForPrinting() { return "m²"; }
+        },
+
+        /**
+         *  <p>{@summary An Ar (a unit for areas, used in the EU and
+         *  Switzerland).} It is 100 {@linkplain #SQUARE_METER square
+         *  meter}.</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        AR( BigDecimal.valueOf( 100L ), "a" ),
+
+        /**
+         *  <p>{@summary A %quot;Morgen&quot;, an ancient unit for areas that
+         *  was used in Germany (and is still used sometimes).} It is 25
+         *  {@linkplain #AR ar},
+         *  2500
+         *  {@linkplain #SQUARE_METER square meter}
+         *  or &#188;
+         *  {@linkplain #HEKTAR ha}.</p>
+         */
+        MORGEN( BigDecimal.valueOf( 2_500L ), "Mg" ),
+
+        /**
+         *  <p>{@summary An acre.}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        ACRE( new BigDecimal( "4046.8564224" ), "ac" ),
+
+        /**
+         *  <p>{@summary A hektar (a unit for areas, used in the EU and
+         *  Switzerland).} It is 100
+         *  {@linkplain #AR a}
+         *  or 10000
+         *  {@linkplain #SQUARE_METER square meter}.</p>
+         */
+        HEKTAR( BigDecimal.valueOf( 10_000L ), "ha" ),
+
+        /**
+         *  <p>{@summary A square kilometer.}</p>
+         */
+        SQUARE_KILOMETER( KILOMETER.factor().pow( 2, VALUE_MATH_CONTEXT ), "km^2", 3 )
+        {
+            /**
+             *  {@inheritDoc}
+             */
+            @Override
+            public final String unitSymbolForPrinting() { return "km²"; }
+        },
+
+        /**
+         *  <p>{@summary A square mile (1760
+         *  {@linkplain #SQUARE_YARD square yard)}.}</p>
+         */
+        SQUARE_MILE( MILE.factor().pow( 2, VALUE_MATH_CONTEXT ), "sqmi" );
+
+            /*------------*\
+        ====** Attributes **===================================================
+            \*------------*/
+        /**
+         *  <p>{@summary The factor.}</p>
+         */
+        private final BigDecimal m_Factor;
+
+        /**
+         *  <p>{@summary The default precision.}</p>
+         */
+        private final int m_Precision;
+
+        /**
+         *  <p>{@summary The unit string.}</p>
+         */
+        private final String m_UnitSymbol;
+
+            /*--------------*\
+        ====** Constructors **=================================================
+            \*--------------*/
+        /**
+         *  <p>{@summary Creates a new {@class} instance, with a default
+         *  precision of zero mantissa digits.}</p>
+         *
+         *  @param  factor  The factor.
+         *  @param  unitSymbol    The unit symbol String.
+         */
+        private Unit( final BigDecimal factor, final String unitSymbol )
+        {
+            this( factor, unitSymbol, 0 );
+        }   //  Unit()
+
+        /**
+         *  <p>{@summary {@constructor}}</p>
+         *
+         *  @param  factor  The factor.
+         *  @param  unitSymbol    The unit symbol String.
+         *  @param  precision   The default precision.
+         */
+        private Unit( final BigDecimal factor, final String unitSymbol, final int precision )
+        {
+            m_Factor = factor.stripTrailingZeros();
+            m_UnitSymbol = unitSymbol;
+            m_Precision = precision;
+        }   //  Unit()
+
+            /*---------*\
+        ====** Methods **======================================================
+            \*---------*/
         /**
          *  {@inheritDoc}
          */
         @Override
-        public final String unitSymbolForPrinting() { return "mm²"; }
-    },
+        @SuppressWarnings( "unchecked" )
+        public final Unit baseUnit() { return SQUARE_METER; }
 
-    /**
-     *  <p>{@summary A square centimeter.}</p>
-     */
-    SQUARE_CENTIMETER( new BigDecimal( "0.0001" ), "cm^2",1 )
-    {
         /**
          *  {@inheritDoc}
          */
         @Override
-        public final String unitSymbolForPrinting() { return "cm²"; }
-    },
+        public final BigDecimal factor() { return m_Factor; }
 
-    /**
-     *  <p>{@summary A square inch.}</p>
-     */
-    SQUARE_INCH( new BigDecimal( "0.00064516" ), "sqin" ),
+        /**
+         *  <p>{@summary Returns the {@class} instance for the given unit
+         *  symbol.}</p>
+         *
+         *  @param  unitSymbol  The unit symbol.
+         *  @return The respective instance.
+         *  @throws IllegalArgumentException    The given unit is unknown.
+         */
+        public static final Unit forUnit( final String unitSymbol ) throws IllegalArgumentException
+        {
+            requireNotEmptyArgument( unitSymbol, "unitSymbol" );
 
-    /**
-     *  <p>{@summary A square foot (144
-     *  {@linkplain #SQUARE_INCH square inch}).}</p>
-     */
-    SQUARE_FOOT( new BigDecimal( "0.092990304" ), "sqft" ),
+            final var retValue = stream( values() )
+                .filter( v -> v.unitSymbol().equals( unitSymbol ) )
+                .findFirst()
+                .orElseThrow( () -> new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );
 
-    /**
-     *  <p>{@summary A square yard (9
-     *  {@linkplain #SQUARE_FOOT square feet}).}</p>
-     */
-    SQUARE_YARD( new BigDecimal( "0.83612736" ), "yd^2" )
-    {
+            //---* Done *------------------------------------------------------
+            return retValue;
+        }   //  forUnit()
+
         /**
          *  {@inheritDoc}
          */
         @Override
-        public final String unitSymbolForPrinting() { return "yd²"; }
-    },
+        public final int getPrecision() { return m_Precision; }
 
-    /**
-     *  <p>{@summary A square_meter.}</p>
-     */
-    SQUARE_METER( BigDecimal.ONE, "m^2", 1 )
-    {
         /**
          *  {@inheritDoc}
          */
         @Override
-        public final String unitSymbolForPrinting() { return "m²"; }
-    },
+        public final String unitSymbol() { return m_UnitSymbol; }
+    }
+    //  enum Unit
 
+        /*-----------*\
+    ====** Constants **========================================================
+        \*-----------*/
     /**
-     *  <p>{@summary An Ar (a unit for areas, used in the EU and Switzerland).}
-     *  It is 100 {@linkplain #SQUARE_METER square meter}.</p>
+     *  <p>{@summary The validator for areas.}</p>
+     *  <p>An area may not be less than 0.</p>
      */
-    AR( new BigDecimal( "100.0" ), "a" ),
+    private static final BiPredicate<Unit, BigDecimal> AREA_VALIDATOR = ( _, value) -> !(value.signum() < 0);
 
+        /*------------------------*\
+    ====** Static Initialisations **===========================================
+        \*------------------------*/
     /**
-     *  <p>{@summary A %quot;Morgen&quot;, an ancient unit for areas that was
-     *  used in Germany (and is still used sometimes).} It is 25
-     *  {@linkplain #AR ar},
-     *  2500
-     *  {@linkplain #SQUARE_METER square meter}
-     *  or &#188;
-     *  {@linkplain #HEKTAR ha}.</p>
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
+     *
+     *  @hidden
      */
-    MORGEN( new BigDecimal( "2500" ), "Mg" ),
-
-    /**
-     *  <p>{@summary An acre.}</p>
-     */
-    ACRE( new BigDecimal( "4046.8564224" ), "ac" ),
-
-    /**
-     *  <p>{@summary A hektar (a unit for areas, used in the EU and Switzerland).} It is 100
-     *  {@linkplain #AR a}
-     *  or 10000
-     *  {@linkplain #SQUARE_METER square meter}.</p>
-     */
-    HEKTAR( new BigDecimal( "10000.0" ), "ha" ),
-
-    /**
-     *  <p>{@summary A square kilometer.}</p>
-     */
-    SQUARE_KILOMETER( new BigDecimal( "1000000.0" ), "km^2", 3 )
-    {
-        /**
-         *  {@inheritDoc}
-         */
-        @Override
-        public final String unitSymbolForPrinting() { return "km²"; }
-    },
-
-    /**
-     *  <p>{@summary A square mile (1760
-     *  {@linkplain #SQUARE_YARD square yard)}.}</p>
-     */
-    SQUARE_MILE( new BigDecimal( "2589988.110336" ), "sqmi" );
-
-        /*------------*\
-    ====** Attributes **=======================================================
-        \*------------*/
-    /**
-     *  <p>{@summary The factor.}</p>
-     */
-    private final BigDecimal m_Factor;
-
-    /**
-     *  <p>{@summary The default precision.}</p>
-     */
-    private final int m_Precision;
-
-    /**
-     *  <p>{@summary The unit string.}</p>
-     */
-    private final String m_UnitSymbol;
+    @Serial
+    private static final long serialVersionUID = 1729884766468723788L;
 
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  <p>{@summary Creates a new {@class} instance, with a default precision
-     *  of zero mantissa digits.}</p>
+     *  <p>{@summary {@constructor}}</p>
      *
-     *  @param  factor  The factor.
-     *  @param  unitSymbol    The unit symbol String.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value.
      */
-    private Area( final BigDecimal factor, final String unitSymbol )
+    public Area( final Unit dimension, final BigDecimal value )
     {
-        this( factor, unitSymbol, 0 );
+        //---* Daddy's performing the null check ... *-------------------------
+        super( dimension, value, AREA_VALIDATOR );
     }   //  Area()
 
     /**
      *  <p>{@summary {@constructor}}</p>
      *
-     *  @param  factor  The factor.
-     *  @param  unitSymbol    The unit symbol String.
-     *  @param  precision   The default precision.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value; it must be possible to parse the given
+     *      String into a
+     *      {@link BigDecimal}.
+     *  @throws NumberFormatException   The provided value cannot be converted
+     *      into a {@code BigDecimal}.
      */
-    private Area( final BigDecimal factor, final String unitSymbol, final int precision )
+    public Area( final Unit dimension, final String value ) throws NumberFormatException
     {
-        m_Factor = factor.stripTrailingZeros();
-        m_UnitSymbol = unitSymbol;
-        m_Precision = precision;
+        //---* Daddy's performing the null check ... *-------------------------
+        super( dimension, value, AREA_VALIDATOR );
+    }   //  Area()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  <N> The type of {@code value}.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value.
+     */
+    public <N extends Number> Area( final Unit dimension, final N value )
+    {
+        //---* Daddy's performing the null check ... *-------------------------
+        super( dimension, value, AREA_VALIDATOR );
+    }   //  Area()
+
+    /**
+     *  <p>{@summary Creates a new {@class} instance.} An area can be
+     *  determined by multiplication of length and width.</p>
+     *
+     *  @param  dimension   The dimension.
+     *  @param  length  The length.
+     *  @param  width   The width.
+     */
+    @SuppressWarnings( "UseOfConcreteClass" )
+    public Area( final Unit dimension, final Length length, final Length width )
+    {
+        super( Unit.SQUARE_METER, requireNonNullArgument( length, "length" ).baseValue().multiply( requireNonNullArgument( width, "width" ).baseValue() ), AREA_VALIDATOR );
+        setUnit( requireNonNullArgument( dimension, "dimension" ) );
     }   //  Area()
 
         /*---------*\
@@ -207,49 +370,16 @@ public enum Area implements DimensionWithLinearConversion
      *  {@inheritDoc}
      */
     @Override
-    @SuppressWarnings( "unchecked" )
-    public final Area baseUnit() { return SQUARE_METER; }
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final BigDecimal factor() { return m_Factor; }
-
-    /**
-     *  <p>{@summary Returns the {@class} instance for the given unit
-     *  symbol.}</p>
-     *
-     *  @param  unitSymbol  The unit symbol.
-     *  @return The respective instance.
-     *  @throws IllegalArgumentException    The given unit is unknown.
-     */
-    public static final Area forUnit( final String unitSymbol ) throws IllegalArgumentException
+    public final Area clone()
     {
-        requireNotEmptyArgument( unitSymbol, "unitSymbol" );
-
-        final var retValue = stream( values() )
-            .filter( v -> v.unitSymbol().equals( unitSymbol ) )
-            .findFirst()
-            .orElseThrow( () -> new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );
+        @SuppressWarnings( "cast" )
+        final var retValue = super.clone();
 
         //---* Done *----------------------------------------------------------
         return retValue;
-    }   //  forUnit()
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final int getPrecision() { return m_Precision; }
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final String unitSymbol() { return m_UnitSymbol; }
+    }   //  clone()
 }
-//  enum Area
+//  class Area
 
 /*
  *  End of File

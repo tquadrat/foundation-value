@@ -25,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+import static org.tquadrat.foundation.value.Mass.Unit.GRAIN;
 
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -38,20 +39,21 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.lang.StringConverter;
+import org.tquadrat.foundation.value.Mass.Unit;
 
 /**
  *  Tests for the classes
- *  {@link Mass},
- *  {@link MassValue}
+ *  {@link Mass.Unit},
+ *  {@link Mass}
  *  and
- *  {@link MassValueStringConverter}.
+ *  {@link MassStringConverter}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestMass.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @version $Id: TestMass.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestMass.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestMass.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestMass" )
-public class TestMass extends DimensionedValueTestBase<Mass, MassValue>
+public class TestMass extends DimensionedValueTestBase<Unit,Mass>
 {
         /*---------*\
     ====** Methods **==========================================================
@@ -60,18 +62,18 @@ public class TestMass extends DimensionedValueTestBase<Mass, MassValue>
      *  {@inheritDoc}
      */
     @Override
-    protected final Collection<Mass> getDimensions()
+    protected final Collection<Unit> getDimensions()
     {
-        return asList( Mass.values() );
+        return asList( Unit.values() );
     }   //  getDimensions()
 
     /**
      *  {@inheritDoc}
      */
     @Override
-    protected final StringConverter<MassValue> getStringConverter()
+    protected final StringConverter<Mass> getStringConverter()
     {
-        final var converter = StringConverter.forClass( MassValue.class );
+        final var converter = StringConverter.forClass( Mass.class );
         assertTrue( converter.isPresent() );
         final var retValue = converter.get();
 
@@ -93,7 +95,7 @@ public class TestMass extends DimensionedValueTestBase<Mass, MassValue>
 
             try
             {
-                final var candidate = new MassValue( null, BigDecimal.ONE );
+                final var candidate = new Mass( null, BigDecimal.ONE );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -109,7 +111,7 @@ public class TestMass extends DimensionedValueTestBase<Mass, MassValue>
             }
             try
             {
-                final var candidate = new MassValue( null, 1.0 );
+                final var candidate = new Mass( null, 1.0 );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -125,7 +127,7 @@ public class TestMass extends DimensionedValueTestBase<Mass, MassValue>
             }
             try
             {
-                final var candidate = new MassValue( null, "1.0" );
+                final var candidate = new Mass( null, "1.0" );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -142,7 +144,7 @@ public class TestMass extends DimensionedValueTestBase<Mass, MassValue>
 
             try
             {
-                final var candidate = new MassValue( Mass.GRAIN, (BigDecimal) null );
+                final var candidate = new Mass( GRAIN, (BigDecimal) null );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -158,7 +160,7 @@ public class TestMass extends DimensionedValueTestBase<Mass, MassValue>
             }
             try
             {
-                final var candidate = new MassValue( Mass.GRAIN, (String) null );
+                final var candidate = new Mass( GRAIN, (String) null );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -179,7 +181,7 @@ public class TestMass extends DimensionedValueTestBase<Mass, MassValue>
 
             try
             {
-                final var candidate = new MassValue( Mass.GRAIN, EMPTY_STRING );
+                final var candidate = new Mass( GRAIN, EMPTY_STRING );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -198,28 +200,28 @@ public class TestMass extends DimensionedValueTestBase<Mass, MassValue>
 
     /**
      *  Provides test values for
-     *  {@link #testValueConversion(MassValue)}.
+     *  {@link #testValueConversion(Mass)}.
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.
      */
     @SuppressWarnings( "unused" )
-    static final Stream<MassValue> valueProvider() throws Exception
+    static final Stream<Mass> valueProvider() throws Exception
     {
-        final Builder<MassValue> builder = Stream.builder();
-        for( final var u : Mass.values() )
+        final Builder<Mass> builder = Stream.builder();
+        for( final var u : Unit.values() )
         {
             for( final var v : List.of( "0.0", "1", "3.1415", "23456789", "1024" ) )
             {
-                builder.add( new MassValue( u, v ) );
+                builder.add( new Mass( u, v ) );
             }
             for( final var v : List.of( BigDecimal.ZERO, BigDecimal.ONE, BigDecimal.TEN ) )
             {
-                builder.add( new MassValue( u, v ) );
+                builder.add( new Mass( u, v ) );
             }
             for( final var v : List.of( 0.0, 0.1, 0.2, 0.25, 0.5, 1, 2, 3.1415, 1e10 ) )
             {
-                builder.add( new MassValue( u, v ) );
+                builder.add( new Mass( u, v ) );
             }
         }
         builder.add( null );

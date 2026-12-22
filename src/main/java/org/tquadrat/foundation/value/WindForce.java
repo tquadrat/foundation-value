@@ -28,8 +28,8 @@ import static org.tquadrat.foundation.i18n.I18nUtil.retrieveText;
 import static org.tquadrat.foundation.lang.CommonConstants.CR;
 import static org.tquadrat.foundation.lang.DebugOutput.ifDebug;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
-import static org.tquadrat.foundation.value.Speed.KNOT;
-import static org.tquadrat.foundation.value.Speed.METER_PER_SECOND;
+import static org.tquadrat.foundation.value.Speed.Unit.KNOT;
+import static org.tquadrat.foundation.value.Speed.Unit.METER_PER_SECOND;
 import static org.tquadrat.foundation.value.internal.Tools.BASE_BUNDLE_NAME;
 import static org.tquadrat.foundation.value.internal.Tools.retrieveName;
 
@@ -48,17 +48,18 @@ import org.tquadrat.foundation.i18n.Text;
 import org.tquadrat.foundation.i18n.Translation;
 import org.tquadrat.foundation.lang.Lazy;
 import org.tquadrat.foundation.util.RangeMap;
+import org.tquadrat.foundation.value.Speed.Unit;
 
 /**
  *  <p>{@summary The wind force according to the Beaufort table.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: WindForce.java 1336 2026-12-11 19:59:29Z tquadrat $
+ *  @version $Id: WindForce.java 1354 2026-12-20 16:10:30Z tquadrat $
  *  @since 0.0.4
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: WindForce.java 1336 2026-12-11 19:59:29Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: WindForce.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @API( status = STABLE, since = "0.0.4" )
 public enum WindForce
 {
@@ -293,7 +294,7 @@ public enum WindForce
      *  <p>{@summary The maximum wind speed in m/s.}</p>
      */
     @SuppressWarnings( "UseOfConcreteClass" )
-    private final SpeedValue m_MaxSpeed;
+    private final Speed m_MaxSpeed;
 
     /**
      *  <p>{@summary The numerical value for the wind force.}</p>
@@ -340,7 +341,7 @@ public enum WindForce
     private WindForce( final int number, final String maxSpeed )
     {
         m_Number = number;
-        m_MaxSpeed = new SpeedValue( METER_PER_SECOND, maxSpeed );
+        m_MaxSpeed = new Speed( METER_PER_SECOND, maxSpeed );
     }   //  WindForce()
 
         /*---------*\
@@ -364,9 +365,9 @@ public enum WindForce
      *  @param  speed   The wind speed.
      *  @return The wind force.
      */
-    public static WindForce determineWindForce( final Speed unit, final double speed )
+    public static WindForce determineWindForce( final Unit unit, final double speed )
     {
-        return determineWindForce( new SpeedValue( requireNonNullArgument( unit, "unit" ), speed ) );
+        return determineWindForce( new Speed( requireNonNullArgument( unit, "unit" ), speed ) );
     }   //  determineWindForce()
 
     /**
@@ -376,7 +377,7 @@ public enum WindForce
      *  @return The wind force.
      */
     @SuppressWarnings( "UseOfConcreteClass" )
-    public static WindForce determineWindForce( final SpeedValue speed )
+    public static WindForce determineWindForce( final Speed speed )
     {
         return m_TranslationTable.get().get( requireNonNullArgument( speed, "speed" ).baseValue().doubleValue() );
     }   //  determineWindForce()
@@ -395,18 +396,18 @@ public enum WindForce
      *
      *  @return The maximum speed.
      */
-    public final SpeedValue getMaxSpeed() { return m_MaxSpeed; }
+    public final Speed getMaxSpeed() { return m_MaxSpeed; }
 
     /**
      *  <p>{@summary Returns medium wind speed for this wind force.}</p>
      *
      *  @return The medium speed of wind for this wind force.
      */
-    public final SpeedValue getMediumSpeed()
+    public final Speed getMediumSpeed()
     {
-        final var number = BigDecimal.valueOf( max( (double) m_Number, 0.25 ) );
+        final var number = BigDecimal.valueOf( max(  m_Number, 0.25 ) );
         final var value = m_SpeedFactor.multiply( number.multiply( number.sqrt( DECIMAL128 ), DECIMAL128 ) );
-        final var retValue = new SpeedValue( METER_PER_SECOND, value );
+        final var retValue = new Speed( METER_PER_SECOND, value );
 
         //---* Done *----------------------------------------------------------
         return retValue;
@@ -428,7 +429,7 @@ public enum WindForce
     {
         //---* Get the names and the maximum wind speeds *---------------------
         final var names = new String [13];
-        final var speeds = new SpeedValue [13];
+        final var speeds = new Speed[13];
         for( final var v : values() )
         {
             if( v == BFT13 ) continue;

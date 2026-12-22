@@ -18,19 +18,6 @@
 
 package org.tquadrat.foundation.value;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.exception.EmptyArgumentException;
-import org.tquadrat.foundation.exception.NullArgumentException;
-import org.tquadrat.foundation.util.stringconverter.DimensionedValueStringConverter;
-
-import java.math.BigDecimal;
-import java.util.Collection;
-import java.util.List;
-import java.util.stream.Stream;
-import java.util.stream.Stream.Builder;
-
 import static java.lang.String.format;
 import static java.lang.System.out;
 import static java.util.Arrays.asList;
@@ -38,19 +25,34 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+import static org.tquadrat.foundation.value.Pressure.Unit.PASCAL;
+
+import java.math.BigDecimal;
+import java.util.Collection;
+import java.util.List;
+import java.util.stream.Stream;
+import java.util.stream.Stream.Builder;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.EmptyArgumentException;
+import org.tquadrat.foundation.exception.NullArgumentException;
+import org.tquadrat.foundation.util.stringconverter.DimensionedValueStringConverter;
+import org.tquadrat.foundation.value.Pressure.Unit;
 
 /**
  *  Tests for the classes
- *  {@link Pressure}
+ *  {@link Pressure.Unit}
  *  and
- *  {@link PressureValue}.
+ *  {@link Pressure}.
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestPressure.java 1195 2026-04-15 21:33:40Z tquadrat $
+ *  @version $Id: TestPressure.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestPressure.java 1195 2026-04-15 21:33:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestPressure.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestPressure" )
-public class TestPressure extends DimensionedValueTestBase<Pressure,PressureValue>
+public class TestPressure extends DimensionedValueTestBase<Unit,Pressure>
 {
         /*---------*\
     ====** Methods **==========================================================
@@ -59,18 +61,18 @@ public class TestPressure extends DimensionedValueTestBase<Pressure,PressureValu
      *  {@inheritDoc}
      */
     @Override
-    protected final Collection<Pressure> getDimensions()
+    protected final Collection<Unit> getDimensions()
     {
-        return asList( Pressure.values() );
+        return asList( Unit.values() );
     }   //  getDimensions()
 
     /**
      *  {@inheritDoc}
      */
     @Override
-    protected final DimensionedValueStringConverter<Pressure,PressureValue> getStringConverter()
+    protected final DimensionedValueStringConverter<Unit,Pressure> getStringConverter()
     {
-        return PressureValueStringConverter.INSTANCE;
+        return PressureStringConverter.INSTANCE;
     }   //  getStringConverter()
 
     /**
@@ -87,7 +89,7 @@ public class TestPressure extends DimensionedValueTestBase<Pressure,PressureValu
 
             try
             {
-                final var candidate = new PressureValue( null, BigDecimal.ONE );
+                final var candidate = new Pressure( null, BigDecimal.ONE );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -103,7 +105,7 @@ public class TestPressure extends DimensionedValueTestBase<Pressure,PressureValu
             }
             try
             {
-                final var candidate = new PressureValue( null, 1.0 );
+                final var candidate = new Pressure( null, 1.0 );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -119,7 +121,7 @@ public class TestPressure extends DimensionedValueTestBase<Pressure,PressureValu
             }
             try
             {
-                final var candidate = new PressureValue( null, "1.0" );
+                final var candidate = new Pressure( null, "1.0" );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -136,7 +138,7 @@ public class TestPressure extends DimensionedValueTestBase<Pressure,PressureValu
 
             try
             {
-                final var candidate = new PressureValue( Pressure.PASCAL, (BigDecimal) null );
+                final var candidate = new Pressure( PASCAL, (BigDecimal) null );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -152,7 +154,7 @@ public class TestPressure extends DimensionedValueTestBase<Pressure,PressureValu
             }
             try
             {
-                final var candidate = new PressureValue( Pressure.PASCAL, (String) null );
+                final var candidate = new Pressure( PASCAL, (String) null );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -173,7 +175,7 @@ public class TestPressure extends DimensionedValueTestBase<Pressure,PressureValu
 
             try
             {
-                final var candidate = new PressureValue( Pressure.PASCAL, EMPTY_STRING );
+                final var candidate = new Pressure( PASCAL, EMPTY_STRING );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -198,22 +200,22 @@ public class TestPressure extends DimensionedValueTestBase<Pressure,PressureValu
      *  @throws Exception   Something unexpected went wrong.
      */
     @SuppressWarnings( "unused" )
-    static final Stream<PressureValue> valueProvider() throws Exception
+    static final Stream<Pressure> valueProvider() throws Exception
     {
-        final Builder<PressureValue> builder = Stream.builder();
-        for( final var u : Pressure.values() )
+        final Builder<Pressure> builder = Stream.builder();
+        for( final var u : Unit.values() )
         {
             for( final var v : List.of( "0.0", "1", "3.1415", "23456789", "1024" ) )
             {
-                builder.add( new PressureValue( u, v ) );
+                builder.add( new Pressure( u, v ) );
             }
             for( final var v : List.of( BigDecimal.ZERO, BigDecimal.ONE, BigDecimal.TEN ) )
             {
-                builder.add( new PressureValue( u, v ) );
+                builder.add( new Pressure( u, v ) );
             }
             for( final var v : List.of( 0.0, 0.1, 0.2, 0.25, 0.5, 1, 2, 3.1415, 1e10 ) )
             {
-                builder.add( new PressureValue( u, v ) );
+                builder.add( new Pressure( u, v ) );
             }
         }
         builder.add( null );

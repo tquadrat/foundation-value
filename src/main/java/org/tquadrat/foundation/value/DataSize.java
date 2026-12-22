@@ -22,91 +22,184 @@ import static java.util.Arrays.stream;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
+import java.io.Serial;
 import java.math.BigDecimal;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.lang.value.DimensionWithLinearConversion;
+import org.tquadrat.foundation.lang.value.ValueBase;
+import org.tquadrat.foundation.value.DataSize.Unit;
 
 /**
- *  <p>{@summary The various instances of data sizes (for files or free disk
- *  space or capacities of memory sticks …).}</p>
+ *  <p>{@summary A value class for byte values, as for file sizes, disk
+ *  capacities or alike.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DataSize.java 1331 2026-12-09 00:44:03Z tquadrat $
- *  @since 0.1.0
+ *  @version $Id: DataSize.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: DataSize.java 1331 2026-12-09 00:44:03Z tquadrat $" )
-@API( status = STABLE, since = "0.1.0" )
-public enum DataSize implements DimensionWithLinearConversion
+@ClassVersion( sourceVersion = "$Id: DataSize.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@API( status = STABLE, since = "0.25.17" )
+public final class DataSize extends ValueBase<Unit,DataSize>
 {
-        /*------------------*\
-    ====** Enum Declaration **=================================================
-        \*------------------*/
+        /*---------------*\
+    ====** Inner Classes **====================================================
+        \*---------------*/
     /**
-     *  <p>{@summary A single byte.}</p>
+     *  <p>{@summary The various instances of data sizes (for files or free disk
+     *  space or capacities of memory sticks …).}</p>
+     *
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: DataSize.java 1354 2026-12-20 16:10:30Z tquadrat $
+     *  @since 0.25.17
+     *
+     *  @UMLGraph.link
      */
-    BYTE( BigDecimal.ONE, "Byte" ),
+    @SuppressWarnings( "NewClassNamingConvention" )
+    @ClassVersion( sourceVersion = "$Id: DataSize.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+    @API( status = STABLE, since = "0.25.17" )
+    public enum Unit implements DimensionWithLinearConversion
+    {
+            /*------------------*\
+        ====** Enum Declaration **=============================================
+            \*------------------*/
+        /**
+         *  <p>{@summary A single byte.}</p>
+         */
+        @SuppressWarnings( "FieldNamingConvention" )
+        BYTE( BigDecimal.ONE, "Byte" ),
 
-    /**
-     *  <p>{@summary A Kilobyte (with 1000 bytes).}</p>
-     */
-    KILOBYTE( new BigDecimal( "1000.0" ), "kB" ),
+        /**
+         *  <p>{@summary A Kilobyte (with 1000 bytes).}</p>
+         */
+        KILOBYTE( BigDecimal.valueOf( 1_000L ), "kB" ),
 
-    /**
-     *  <p>{@summary A Kilobyte with 1024 bytes.}</p>
-     */
-    KIBIBYTE( new BigDecimal( "1024.0" ), "KiB" ),
+        /**
+         *  <p>{@summary A Kilobyte with 1024 bytes.}</p>
+         */
+        KIBIBYTE( BigDecimal.valueOf( 1_024L ), "KiB" ),
 
-    /**
-     *  <p>{@summary A megabyte (the decimal form).}</p>
-     */
-    MEGABYTE( new BigDecimal( "1000000.0" ), "MB" ),
+        /**
+         *  <p>{@summary A megabyte (the decimal form).}</p>
+         */
+        MEGABYTE( BigDecimal.valueOf( 1_000_000L ), "MB" ),
 
-    /**
-     *  <p>{@summary A megabyte in the binary form.}</p>
-     */
-    MEBIBYTE( new BigDecimal( "1048576.0" ), "MiB" ),
+        /**
+         *  <p>{@summary A megabyte in the binary form.}</p>
+         */
+        MEBIBYTE( KIBIBYTE.factor().multiply( BigDecimal.valueOf( 1_024L ) ), "MiB" ),
 
-    /**
-     *  <p>{@summary A gigabyte (the decimal form).}</p>
-     */
-    GIGABYTE( new BigDecimal( "1000000000.0" ), "GB" ),
+        /**
+         *  <p>{@summary A gigabyte (the decimal form).}</p>
+         */
+        GIGABYTE( BigDecimal.valueOf( 1_000_000_000L ), "GB" ),
 
-    /**
-     *  <p>{@summary A gigabyte in the binary form.}</p>
-     */
-    GIBIBYTE( new BigDecimal( "1073741824.0" ), "GiB" ),
+        /**
+         *  <p>{@summary A gigabyte in the binary form.}</p>
+         */
+        GIBIBYTE( MEBIBYTE.factor().multiply( BigDecimal.valueOf( 1_024L ) ), "GiB" ),
 
-    /**
-     *  <p>{@summary A terabyte (the decimal form).}</p>
-     */
-    TERABYTE( new BigDecimal( "1000000000000.0" ), "TB" ),
+        /**
+         *  <p>{@summary A terabyte (the decimal form).}</p>
+         */
+        TERABYTE( BigDecimal.valueOf( 1_000_000_000_000L ), "TB" ),
 
-    /**
-     *  <p>{@summary A terabyte in the binary form.}</p>
-     */
-    TEBIBYTE( new BigDecimal( "1099511627776.0" ), "TiB" );
+        /**
+         *  <p>{@summary A terabyte in the binary form.}</p>
+         */
+        TEBIBYTE( GIBIBYTE.factor().multiply( BigDecimal.valueOf( 1_024L ) ), "TiB" );
 
-        /*------------*\
-    ====** Attributes **=======================================================
-        \*------------*/
-    /**
-     *  <p>{@summary The factor.}</p>
-     */
-    private final BigDecimal m_Factor;
+            /*------------*\
+        ====** Attributes **===================================================
+            \*------------*/
+        /**
+         *  <p>{@summary The factor.}</p>
+         */
+        private final BigDecimal m_Factor;
 
-    /**
-     *  <p>{@summary The default precision.}</p>
-     */
-    private final int m_Precision;
+        /**
+         *  <p>{@summary The unit string.}</p>
+         */
+        private final String m_UnitSymbol;
 
+            /*--------------*\
+        ====** Constructors **=================================================
+            \*--------------*/
+        /**
+         *  <p>{@summary {@constructor}}</p>
+         *
+         *  @param  factor  The factor.
+         *  @param  unitSymbol    The unit string.
+         */
+        private Unit( final BigDecimal factor, final String unitSymbol )
+        {
+            m_Factor = factor.stripTrailingZeros();
+            m_UnitSymbol = unitSymbol;
+        }   //  Unit()
+
+            /*---------*\
+        ====** Methods **======================================================
+            \*---------*/
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        @SuppressWarnings( "unchecked" )
+        public final Unit baseUnit() { return BYTE; }
+
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        public final BigDecimal factor() { return m_Factor; }
+
+        /**
+         *  <p>{@summary Returns the {@class} instance for the given unit.}</p>
+         *
+         *  @param  unit    The unit.
+         *  @return The respective instance.
+         *  @throws IllegalArgumentException    The given unit is unknown.
+         */
+        public static final Unit forUnit( final String unit ) throws IllegalArgumentException
+        {
+            requireNotEmptyArgument( unit, "unit" );
+
+            final var retValue = stream( values() )
+                .filter( v -> v.unitSymbol().equals( unit ) )
+                .findFirst()
+                .orElseThrow( () -> new IllegalArgumentException( format( MSG_UnknownUnit, unit ) ) );
+
+            //---* Done *----------------------------------------------------------
+            return retValue;
+        }   //  forUnit()
+
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        public final int getPrecision() { return 0; }
+
+        /**
+         *  {@inheritDoc}
+         */
+        @Override
+        public final String unitSymbol() { return m_UnitSymbol; }
+    }
+    //  enum Unit
+
+        /*------------------------*\
+    ====** Static Initialisations **===========================================
+        \*------------------------*/
     /**
-     *  <p>{@summary The unit string.}</p>
+     *  <p>{@summary The serial version UID for objects of this class: {@value}.}</p>
+     *
+     * @hidden
      */
-    private final String m_UnitSymbol;
+    @Serial
+    private static final long serialVersionUID = 1729884766468723788L;
 
         /*--------------*\
     ====** Constructors **=====================================================
@@ -114,27 +207,42 @@ public enum DataSize implements DimensionWithLinearConversion
     /**
      *  <p>{@summary {@constructor}}</p>
      *
-     *  @param  factor  The factor.
-     *  @param  unitSymbol    The unit string.
-     *  @param  precision   The default precision.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value.
      */
-    private DataSize( final BigDecimal factor, final String unitSymbol, final int precision )
+    public DataSize( final Unit dimension, final BigDecimal value )
     {
-        m_Factor = factor.stripTrailingZeros();
-        m_UnitSymbol = unitSymbol;
-        m_Precision = precision;
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
     }   //  DataSize()
 
     /**
-     *  <p>{@summary Creates a new {@class} instance, with a default precision
-     *  of zero mantissa digits.}</p>
+     *  <p>{@summary {@constructor}}</p>
      *
-     *  @param  factor  The factor.
-     *  @param  unitSymbol    The unit string.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value; it must be possible to parse the given
+     *      String into a
+     *      {@link BigDecimal}.
+     *  @throws NumberFormatException   The provided value cannot be converted
+     *      into a {@code BigDecimal}.
      */
-    private DataSize( final BigDecimal factor, final String unitSymbol )
+    public DataSize( final Unit dimension, final String value ) throws NumberFormatException
     {
-        this( factor, unitSymbol, 0 );
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
+    }   //  DataSize()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  <N> The type of {@code value}.
+     *  @param  dimension   The dimension.
+     *  @param  value   The value.
+     */
+    public <N extends Number> DataSize( final Unit dimension, final N value )
+    {
+        //noinspection unchecked
+        super( dimension, value, DEFAULT_VALIDATOR );
     }   //  DataSize()
 
         /*---------*\
@@ -144,48 +252,16 @@ public enum DataSize implements DimensionWithLinearConversion
      *  {@inheritDoc}
      */
     @Override
-    @SuppressWarnings( "unchecked" )
-    public final DataSize baseUnit() { return BYTE; }
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final BigDecimal factor() { return m_Factor; }
-
-    /**
-     *  <p>{@summary Returns the {@class} instance for the given unit.}</p>
-     *
-     *  @param  unit    The unit.
-     *  @return The respective instance.
-     *  @throws IllegalArgumentException    The given unit is unknown.
-     */
-    public static final DataSize forUnit( final String unit ) throws IllegalArgumentException
+    public final DataSize clone()
     {
-        requireNotEmptyArgument( unit, "unit" );
-
-        final var retValue = stream( values() )
-            .filter( v -> v.unitSymbol().equals( unit ) )
-            .findFirst()
-            .orElseThrow( () -> new IllegalArgumentException( format( MSG_UnknownUnit, unit ) ) );
+        @SuppressWarnings( "cast" )
+        final var retValue = super.clone();
 
         //---* Done *----------------------------------------------------------
         return retValue;
-    }   //  forUnit()
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final int getPrecision() { return m_Precision; }
-
-    /**
-     *  {@inheritDoc}
-     */
-    @Override
-    public final String unitSymbol() { return m_UnitSymbol; }
+    }   //  clone()
 }
-//  enum DataSize
+//  class DataSize
 
 /*
  *  End of File

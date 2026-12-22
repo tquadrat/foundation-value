@@ -18,17 +18,16 @@
 
 package org.tquadrat.foundation.value;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
 import static java.util.Arrays.asList;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+import static org.tquadrat.foundation.value.Temperature.Unit.KELVIN;
+import static org.tquadrat.foundation.value.Temperature.Unit.RANKINE;
 
 import java.math.BigDecimal;
 import java.util.Collection;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
@@ -38,23 +37,25 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.lang.StringConverter;
+import org.tquadrat.foundation.value.Temperature.Unit;
 
 /**
  *  Tests for the classes
+ *  {@link Unit},
  *  {@link Temperature},
- *  {@link TemperatureValue},
  *  and
- *  {@link TemperatureValueStringConverter}.
+ *  {@link TemperatureStringConverter}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestTemperature.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @version $Id: TestTemperature.java 1355 2026-12-21 23:51:14Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestTemperature.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestTemperature.java 1355 2026-12-21 23:51:14Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestTemperature" )
-public class TestTemperature extends DimensionedValueTestBase<Temperature,TemperatureValue>
+public class TestTemperature extends DimensionedValueTestBase<Unit,Temperature>
 {
         /*---------*\
     ====** Methods **==========================================================
@@ -63,18 +64,18 @@ public class TestTemperature extends DimensionedValueTestBase<Temperature,Temper
      *  {@inheritDoc}
      */
     @Override
-    protected final Collection<Temperature> getDimensions()
+    protected final Collection<Unit> getDimensions()
     {
-        return asList( Temperature.values() );
+        return asList( Unit.values() );
     }   //  getDimensions()
 
     /**
      *  {@inheritDoc}
      */
     @Override
-    protected final StringConverter<TemperatureValue> getStringConverter()
+    protected final StringConverter<Temperature> getStringConverter()
     {
-        final var converter = StringConverter.forClass( TemperatureValue.class );
+        final var converter = StringConverter.forClass( Temperature.class );
         assertTrue( converter.isPresent() );
         final var retValue = converter.get();
 
@@ -91,112 +92,14 @@ public class TestTemperature extends DimensionedValueTestBase<Temperature,Temper
     {
         skipThreadTest();
 
-        {
-            final Class<? extends Throwable> expectedException = NullArgumentException.class;
+        assertThrows( NullArgumentException.class, () -> new Temperature( null, BigDecimal.ONE ) );
+        assertThrows( NullArgumentException.class, () -> new Temperature( null, 1.0 ) );
+        assertThrows( NullArgumentException.class, () -> new Temperature( null, "1.0" ) );
+        assertThrows( NullArgumentException.class, () -> new Temperature( Unit.RØMER, (String) null ) );
 
-            try
-            {
-                final var candidate = new TemperatureValue( null, BigDecimal.ONE );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new TemperatureValue( null, 1.0 );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new TemperatureValue( null, "1.0" );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
+        assertThrows( EmptyArgumentException.class, () -> new Temperature( Unit.RØMER, EMPTY_STRING ) );
 
-            try
-            {
-                final var candidate = new TemperatureValue( Temperature.RØMER, (BigDecimal) null );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new TemperatureValue( Temperature.RØMER, (String) null );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-        }
-
-        {
-            final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-
-            try
-            {
-                final var candidate = new TemperatureValue( Temperature.RØMER, EMPTY_STRING );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-        }
+        assertThrows( BlankArgumentException.class, () -> new Temperature( Unit.RØMER, " " ) );
     }   //  testValueTypeConstructor()
 
     /**
@@ -206,37 +109,46 @@ public class TestTemperature extends DimensionedValueTestBase<Temperature,Temper
      *  @throws Exception   Something unexpected went wrong.
      */
     @ParameterizedTest
-    @EnumSource( Temperature.class )
-    final void testValidation( final Temperature dimension )
+    @EnumSource( Unit.class )
+    final void testValidation( final Unit dimension ) throws Exception
     {
         final var value = new BigDecimal( "-1234.5678" );
-        assertThrows( IllegalArgumentException.class, () -> new TemperatureValue( dimension, value ) );
+        assertThrows( IllegalArgumentException.class, () -> new Temperature( dimension, value ) );
     }   //  testValidation()
 
     /**
      *  Provides test values for
-     *  {@link #testValueConversion(TemperatureValue)}.
+     *  {@link #testValueConversion(Temperature)}.
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.
      */
     @SuppressWarnings( "unused" )
-    static final Stream<TemperatureValue> valueProvider() throws Exception
+    static final Stream<Temperature> valueProvider() throws Exception
     {
-        final Builder<TemperatureValue> builder = Stream.builder();
-        for( final var u : Temperature.values() )
+        final Builder<Temperature> builder = Stream.builder();
+        for( final var u : Unit.values() )
         {
-            for( final var v : List.of( "0.0", "1", "3.1415", "23456789", "1024" ) )
-            {
-                builder.add( new TemperatureValue( u, v ) );
-            }
             for( final var v : List.of( BigDecimal.ZERO, BigDecimal.ONE, BigDecimal.TEN ) )
             {
-                builder.add( new TemperatureValue( u, v ) );
+                builder.add( new Temperature( u, v ) );
             }
-            for( final var v : List.of( 0.0, 0.1, 0.2, 0.25, 0.5, 1, 2, 3.1415, 1e10 ) )
+            for( final var v : List.of( "0.0", "1", "3.1415", "23456789", "1024" ) )
             {
-                builder.add( new TemperatureValue( u, v ) );
+                builder.add( new Temperature( u, v ) );
+            }
+            for( final var v : List.of( 0.0, 0.1, 0.2, 0.25, 0.5, 1, 2, 3.1415, 1.0E+10 ) )
+            {
+                builder.add( new Temperature( u, v ) );
+            }
+            if( EnumSet.of( KELVIN, RANKINE ).contains( u ) ) continue;
+            for( final var v : List.of( "-1", "-3.1415", "-10.24" ) )
+            {
+                builder.add( new Temperature( u, v ) );
+            }
+            for( final var v : List.of( -0.1, -0.2, -0.25, -0.5, -1, -2, -3.1415 ) )
+            {
+                builder.add( new Temperature( u, v ) );
             }
         }
         builder.add( null );
@@ -245,7 +157,7 @@ public class TestTemperature extends DimensionedValueTestBase<Temperature,Temper
 
         //---* Done *----------------------------------------------------------
         return retValue;
-    }   //  valueProviderBigDecimal()
+    }   //  valueProvider()
 }
 //  class TestTemperature
 

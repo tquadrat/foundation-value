@@ -18,19 +18,6 @@
 
 package org.tquadrat.foundation.value;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.exception.EmptyArgumentException;
-import org.tquadrat.foundation.exception.NullArgumentException;
-import org.tquadrat.foundation.util.stringconverter.DimensionedValueStringConverter;
-
-import java.math.BigDecimal;
-import java.util.Collection;
-import java.util.List;
-import java.util.stream.Stream;
-import java.util.stream.Stream.Builder;
-
 import static java.lang.String.format;
 import static java.lang.System.out;
 import static java.util.Arrays.asList;
@@ -39,18 +26,32 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 
+import java.math.BigDecimal;
+import java.util.Collection;
+import java.util.List;
+import java.util.stream.Stream;
+import java.util.stream.Stream.Builder;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.EmptyArgumentException;
+import org.tquadrat.foundation.exception.NullArgumentException;
+import org.tquadrat.foundation.util.stringconverter.DimensionedValueStringConverter;
+import org.tquadrat.foundation.value.Speed.Unit;
+
 /**
  *  Tests for the classes
- *  {@link Speed},
+ *  {@link Unit},
  *  and
- *  {@link SpeedValue}.
+ *  {@link Speed}.
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestSpeed.java 1195 2026-04-15 21:33:40Z tquadrat $
+ *  @version $Id: TestSpeed.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestSpeed.java 1195 2026-04-15 21:33:40Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestSpeed.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestSpeed" )
-public class TestSpeed extends DimensionedValueTestBase<Speed,SpeedValue>
+public class TestSpeed extends DimensionedValueTestBase<Unit,Speed>
 {
         /*---------*\
     ====** Methods **==========================================================
@@ -59,18 +60,18 @@ public class TestSpeed extends DimensionedValueTestBase<Speed,SpeedValue>
      *  {@inheritDoc}
      */
     @Override
-    protected final Collection<Speed> getDimensions()
+    protected final Collection<Unit> getDimensions()
     {
-        return asList( Speed.values() );
+        return asList( Unit.values() );
     }   //  getDimensions()
 
     /**
      *  {@inheritDoc}
      */
     @Override
-    protected final DimensionedValueStringConverter<Speed,SpeedValue> getStringConverter()
+    protected final DimensionedValueStringConverter<Unit,Speed> getStringConverter()
     {
-        return SpeedValueStringConverter.INSTANCE;
+        return SpeedStringConverter.INSTANCE;
     }   //  getStringConverter()
 
     /**
@@ -87,7 +88,7 @@ public class TestSpeed extends DimensionedValueTestBase<Speed,SpeedValue>
 
             try
             {
-                final var candidate = new SpeedValue( null, BigDecimal.ONE );
+                final var candidate = new Speed( null, BigDecimal.ONE );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -103,7 +104,7 @@ public class TestSpeed extends DimensionedValueTestBase<Speed,SpeedValue>
             }
             try
             {
-                final var candidate = new SpeedValue( null, 1.0 );
+                final var candidate = new Speed( null, 1.0 );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -119,7 +120,7 @@ public class TestSpeed extends DimensionedValueTestBase<Speed,SpeedValue>
             }
             try
             {
-                final var candidate = new SpeedValue( null, "1.0" );
+                final var candidate = new Speed( null, "1.0" );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -136,7 +137,7 @@ public class TestSpeed extends DimensionedValueTestBase<Speed,SpeedValue>
 
             try
             {
-                final var candidate = new SpeedValue( Speed.KNOT, (BigDecimal) null );
+                final var candidate = new Speed( Unit.KNOT, (BigDecimal) null );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -152,7 +153,7 @@ public class TestSpeed extends DimensionedValueTestBase<Speed,SpeedValue>
             }
             try
             {
-                final var candidate = new SpeedValue( Speed.KNOT, (String) null );
+                final var candidate = new Speed( Unit.KNOT, (String) null );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -173,7 +174,7 @@ public class TestSpeed extends DimensionedValueTestBase<Speed,SpeedValue>
 
             try
             {
-                final var candidate = new SpeedValue( Speed.KNOT, EMPTY_STRING );
+                final var candidate = new Speed( Unit.KNOT, EMPTY_STRING );
                 assertNotNull( candidate );
                 fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
             }
@@ -198,22 +199,22 @@ public class TestSpeed extends DimensionedValueTestBase<Speed,SpeedValue>
      *  @throws Exception   Something unexpected went wrong.
      */
     @SuppressWarnings( "unused" )
-    static final Stream<SpeedValue> valueProvider() throws Exception
+    static final Stream<Speed> valueProvider() throws Exception
     {
-        final Builder<SpeedValue> builder = Stream.builder();
-        for( final var u : Speed.values() )
+        final Builder<Speed> builder = Stream.builder();
+        for( final var u : Unit.values() )
         {
             for( final var v : List.of( "0.0", "1", "3.1415", "23456789", "1024" ) )
             {
-                builder.add( new SpeedValue( u, v ) );
+                builder.add( new Speed( u, v ) );
             }
             for( final var v : List.of( BigDecimal.ZERO, BigDecimal.ONE, BigDecimal.TEN ) )
             {
-                builder.add( new SpeedValue( u, v ) );
+                builder.add( new Speed( u, v ) );
             }
             for( final var v : List.of( 0.0, 0.1, 0.2, 0.25, 0.5, 1, 2, 3.1415, 1e10 ) )
             {
-                builder.add( new SpeedValue( u, v ) );
+                builder.add( new Speed( u, v ) );
             }
         }
         builder.add( null );

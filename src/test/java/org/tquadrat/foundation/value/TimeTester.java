@@ -21,11 +21,11 @@ import static java.lang.System.currentTimeMillis;
 import static java.lang.System.err;
 import static java.lang.System.out;
 import static java.lang.Thread.sleep;
-import static org.tquadrat.foundation.value.Time.HOUR;
-import static org.tquadrat.foundation.value.Time.MILLISECOND;
-import static org.tquadrat.foundation.value.Time.MINUTE;
-import static org.tquadrat.foundation.value.Time.SECOND;
-import static org.tquadrat.foundation.value.Time.WEEK;
+import static org.tquadrat.foundation.value.Time.Unit.HOUR;
+import static org.tquadrat.foundation.value.Time.Unit.MILLISECOND;
+import static org.tquadrat.foundation.value.Time.Unit.MINUTE;
+import static org.tquadrat.foundation.value.Time.Unit.SECOND;
+import static org.tquadrat.foundation.value.Time.Unit.WEEK;
 
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.annotation.PlaygroundClass;
@@ -33,13 +33,13 @@ import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledE
 
 /**
  *  Some playing around with
- *  {@link TimeValue}.
+ *  {@link Time}.
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TimeTester.java 827 2021-01-04 17:01:34Z tquadrat $
+ *  @version $Id: TimeTester.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
 @PlaygroundClass
-@ClassVersion( sourceVersion = "$Id: TimeTester.java 827 2021-01-04 17:01:34Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TimeTester.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 public final class TimeTester
 {
         /*--------------*\
@@ -62,7 +62,7 @@ public final class TimeTester
     {
         try
         {
-            final var v1 = new TimeValue( SECOND, 1 );
+            final var v1 = new Time( SECOND, 1 );
             out.println( v1 );
             out.printf( "%s%n", v1 );
             out.printf( "%1s%n", v1 );
@@ -85,24 +85,24 @@ public final class TimeTester
 
             out.printf( "%.0s%n", v2 );
 
-            final var v3 = new TimeValue( MINUTE, 35 );
+            final var v3 = new Time( MINUTE, 35 );
             v3.setUnit( HOUR );
             out.printf( "%.0s%n", v3 );
 
-            final var v4 = new TimeValue( MILLISECOND, currentTimeMillis() );
+            final var v4 = new Time( MILLISECOND, currentTimeMillis() );
             out.printf( "%30s%n", v4 );
             out.printf( "%#30s%n", v4 );
             out.printf( "%-30s%n", v4 );
             out.printf( "%-#30s%n", v4 );
 
-            for( final var t : Time.values() )
+            for( final var t : Time.Unit.values() )
             {
                 out.printf( "%s: %f%n", t.name(), t.factor() );
             }
 
             for( var i = 0; i < 180; ++i )
             {
-                out.printf( "%#s%n", new TimeValue( MILLISECOND, currentTimeMillis() ) );
+                out.printf( "%#s%n", new Time( MILLISECOND, currentTimeMillis() ) );
                 sleep( 1000 );
             }
         }
