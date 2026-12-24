@@ -24,6 +24,7 @@ import static java.util.Arrays.asList;
 import static java.util.Locale.GERMANY;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
@@ -39,6 +40,7 @@ import java.util.stream.Stream.Builder;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.lang.StringConverter;
@@ -51,9 +53,9 @@ import org.tquadrat.foundation.lang.StringConverter;
  *  {@link LengthStringConverter}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestLength.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @version $Id: TestLength.java 1358 2026-12-24 16:44:14Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestLength.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestLength.java 1358 2026-12-24 16:44:14Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestLength" )
 public class TestLength extends DimensionedValueTestBase<Length.Unit,Length>
 {
@@ -218,6 +220,8 @@ public class TestLength extends DimensionedValueTestBase<Length.Unit,Length>
                 assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
             }
         }
+
+        assertThrows( BlankArgumentException.class, () -> new Length( Length.Unit.INCH, " " ) );
     }   //  testValueTypeConstructor()
 
     /**

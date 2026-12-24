@@ -1,5 +1,7 @@
 org.tquadrat.foundation.value.AreaStringConverter
 org.tquadrat.foundation.value.DataSizeStringConverter
+org.tquadrat.foundation.value.ElectricalCurrentStringConverter
+org.tquadrat.foundation.value.ElectricChargeStringConverter
 org.tquadrat.foundation.value.EnergyStringConverter
 org.tquadrat.foundation.value.ForceStringConverter
 org.tquadrat.foundation.value.FrequencyStringConverter
@@ -14,4 +16,5 @@ org.tquadrat.foundation.value.SpeedStringConverter
 org.tquadrat.foundation.value.TaxIDGermanStringConverter
 org.tquadrat.foundation.value.TemperatureStringConverter
 org.tquadrat.foundation.value.TimeStringConverter
+org.tquadrat.foundation.value.VoltageStringConverter
 org.tquadrat.foundation.value.VolumeStringConverter

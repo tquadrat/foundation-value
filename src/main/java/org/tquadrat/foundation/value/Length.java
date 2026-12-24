@@ -35,13 +35,13 @@ import org.tquadrat.foundation.value.Length.Unit;
  *  <p>{@summary A value class for lengths.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Length.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @version $Id: Length.java 1358 2026-12-24 16:44:14Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Length.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Length.java 1358 2026-12-24 16:44:14Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class Length extends ValueBase<Unit,Length>
 {
@@ -52,13 +52,13 @@ public final class Length extends ValueBase<Unit,Length>
      *  <p>{@summary The various instances of length units &hellip;}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Length.java 1354 2026-12-20 16:10:30Z tquadrat $
+     *  @version $Id: Length.java 1358 2026-12-24 16:44:14Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: Length.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Length.java 1358 2026-12-24 16:44:14Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements DimensionWithLinearConversion
     {
@@ -143,12 +143,12 @@ public final class Length extends ValueBase<Unit,Length>
          *  or 100
          *  {@linkplain #FATHOM fathom}).}</p>
          */
-        CABLE( FATHOM.factor().multiply( new BigDecimal( "1E+2" ) ), "cbl." ),
+        CABLE( FATHOM.factor().multiply( BigDecimal.valueOf( 100 ) ), "cbl." ),
 
         /**
          *  <p>{@summary A kilometer.}</p>
          */
-        KILOMETER( new BigDecimal( "1000.0" ), "km", 1 ),
+        KILOMETER( BigDecimal.valueOf( 1_000 ), "km", 1 ),
 
         /**
          *  <p>{@summary A mile (1760 yard).}</p>
@@ -193,8 +193,8 @@ public final class Length extends ValueBase<Unit,Length>
         ====** Constructors **=================================================
             \*--------------*/
         /**
-         *  <p>{@summary Creates a new {@class} instance, with a default precision
-         *  of zero mantissa digits.}</p>
+         *  <p>{@summary Creates a new {@class} instance, with a default
+         *  precision of zero mantissa digits.}</p>
          *
          *  @param  factor  The factor.
          *  @param  unitSymbol    The unit symbol String.
@@ -235,7 +235,7 @@ public final class Length extends ValueBase<Unit,Length>
         public final BigDecimal factor() { return m_Factor; }
 
         /**
-         *  <p>{@summary Returns the {@code Length} instance for the given unit
+         *  <p>{@summary Returns the {@class} instance for the given unit
          *  symbol.}</p>
          *
          *  @param  unitSymbol  The unit symbol.

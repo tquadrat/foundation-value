@@ -36,13 +36,13 @@ import org.tquadrat.foundation.value.Frequency.Unit;
  *  <p>{@summary A value class for frequencies.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Frequency.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @version $Id: Frequency.java 1358 2026-12-24 16:44:14Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Frequency.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Frequency.java 1358 2026-12-24 16:44:14Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class Frequency extends ValueBase<Unit,Frequency>
 {
@@ -53,13 +53,13 @@ public final class Frequency extends ValueBase<Unit,Frequency>
      *  <p>{@summary The various instances of frequency units &hellip;}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Frequency.java 1354 2026-12-20 16:10:30Z tquadrat $
+     *  @version $Id: Frequency.java 1358 2026-12-24 16:44:14Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: Frequency.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Frequency.java 1358 2026-12-24 16:44:14Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements DimensionWithLinearConversion
     {
@@ -171,7 +171,7 @@ public final class Frequency extends ValueBase<Unit,Frequency>
         public final BigDecimal factor() { return m_Factor; }
 
         /**
-         *  <p>{@summary Returns the {@code Length} instance for the given unit
+         *  <p>{@summary Returns the {@class} instance for the given unit
          *  symbol.}</p>
          *
          *  @param  unitSymbol  The unit symbol.

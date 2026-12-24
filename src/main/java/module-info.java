@@ -18,6 +18,8 @@
 
 import org.tquadrat.foundation.value.AreaStringConverter;
 import org.tquadrat.foundation.value.DataSizeStringConverter;
+import org.tquadrat.foundation.value.ElectricChargeStringConverter;
+import org.tquadrat.foundation.value.ElectricalCurrentStringConverter;
 import org.tquadrat.foundation.value.EnergyStringConverter;
 import org.tquadrat.foundation.value.ForceStringConverter;
 import org.tquadrat.foundation.value.FrequencyStringConverter;
@@ -32,6 +34,7 @@ import org.tquadrat.foundation.value.SpeedStringConverter;
 import org.tquadrat.foundation.value.TaxIDGermanStringConverter;
 import org.tquadrat.foundation.value.TemperatureStringConverter;
 import org.tquadrat.foundation.value.TimeStringConverter;
+import org.tquadrat.foundation.value.VoltageStringConverter;
 import org.tquadrat.foundation.value.VolumeStringConverter;
 
 /**
@@ -56,6 +59,8 @@ module org.tquadrat.foundation.value
     provides org.tquadrat.foundation.lang.StringConverter with
         AreaStringConverter,
         DataSizeStringConverter,
+        ElectricalCurrentStringConverter,
+        ElectricChargeStringConverter,
         EnergyStringConverter,
         ForceStringConverter,
         FrequencyStringConverter,
@@ -70,6 +75,7 @@ module org.tquadrat.foundation.value
         TaxIDGermanStringConverter,
         TemperatureStringConverter,
         TimeStringConverter,
+        VoltageStringConverter,
         VolumeStringConverter;
 }
 
