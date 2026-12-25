@@ -143,7 +143,7 @@
 <span class="source-line-no">130</span><span id="line-130">        /**</span>
 <span class="source-line-no">131</span><span id="line-131">         *  &lt;p&gt;{@summary A nautical or sea mile.}&lt;/p&gt;</span>
 <span class="source-line-no">132</span><span id="line-132">         */</span>
-<span class="source-line-no">133</span><span id="line-133">        NAUTICAL_MILE( new BigDecimal( "1852.0" ), "NM" ),</span>
+<span class="source-line-no">133</span><span id="line-133">        NAUTICAL_MILE( BigDecimal.valueOf( 1852L ), "NM" ),</span>
 <span class="source-line-no">134</span><span id="line-134"></span>
 <span class="source-line-no">135</span><span id="line-135">        /**</span>
 <span class="source-line-no">136</span><span id="line-136">         *  &lt;p&gt;{@summary A fathom.}&lt;/p&gt;</span>
@@ -156,7 +156,7 @@
 <span class="source-line-no">143</span><span id="line-143">         *  or 100</span>
 <span class="source-line-no">144</span><span id="line-144">         *  {@linkplain #FATHOM fathom}).}&lt;/p&gt;</span>
 <span class="source-line-no">145</span><span id="line-145">         */</span>
-<span class="source-line-no">146</span><span id="line-146">        CABLE( FATHOM.factor().multiply( BigDecimal.valueOf( 100 ) ), "cbl." ),</span>
+<span class="source-line-no">146</span><span id="line-146">        CABLE( FATHOM.factor().multiply( BigDecimal.valueOf( 100L ) ), "cbl." ),</span>
 <span class="source-line-no">147</span><span id="line-147"></span>
 <span class="source-line-no">148</span><span id="line-148">        /**</span>
 <span class="source-line-no">149</span><span id="line-149">         *  &lt;p&gt;{@summary A kilometer.}&lt;/p&gt;</span>

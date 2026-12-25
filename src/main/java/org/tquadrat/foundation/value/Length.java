@@ -130,7 +130,7 @@ public final class Length extends ValueBase<Unit,Length>
         /**
          *  <p>{@summary A nautical or sea mile.}</p>
          */
-        NAUTICAL_MILE( new BigDecimal( "1852.0" ), "NM" ),
+        NAUTICAL_MILE( BigDecimal.valueOf( 1852L ), "NM" ),
 
         /**
          *  <p>{@summary A fathom.}</p>
@@ -143,7 +143,7 @@ public final class Length extends ValueBase<Unit,Length>
          *  or 100
          *  {@linkplain #FATHOM fathom}).}</p>
          */
-        CABLE( FATHOM.factor().multiply( BigDecimal.valueOf( 100 ) ), "cbl." ),
+        CABLE( FATHOM.factor().multiply( BigDecimal.valueOf( 100L ) ), "cbl." ),
 
         /**
          *  <p>{@summary A kilometer.}</p>
