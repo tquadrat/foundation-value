@@ -184,38 +184,38 @@ public final class Time extends ValueBase<Unit,Time>
         /**
          *  <p>{@summary A nanosecond.}</p>
          */
-        NANOSECOND( new BigDecimal( "1E-9" ), "ns", TimeUnit.NANOSECONDS, ChronoUnit.NANOS ),
+        NANOSECOND( new BigDecimal( "1E-9" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "ns", TimeUnit.NANOSECONDS, ChronoUnit.NANOS ),
 
         /**
          *  <p>{@summary A microsecond.}</p>
          */
-        MICROSECOND( new BigDecimal( "1E-6" ), "µs", TimeUnit.MICROSECONDS, ChronoUnit.MICROS ),
+        MICROSECOND( new BigDecimal( "1E-6" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "µs", TimeUnit.MICROSECONDS, ChronoUnit.MICROS ),
 
         /**
          *  <p>{@summary A millisecond.}</p>
          */
-        MILLISECOND( new BigDecimal( "0.001" ), "ms", TimeUnit.MILLISECONDS, ChronoUnit.MILLIS ),
+        MILLISECOND( new BigDecimal( "0.001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "ms", TimeUnit.MILLISECONDS, ChronoUnit.MILLIS ),
 
         /**
          *  <p>{@summary A second.}</p>
          */
-        SECOND( BigDecimal.ONE, "s", TimeUnit.SECONDS, ChronoUnit.SECONDS ),
+        SECOND( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "s", TimeUnit.SECONDS, ChronoUnit.SECONDS ),
 
         /**
          *  <p>{@summary A minute.}</p>
          */
-        MINUTE( new BigDecimal( "60" ), "min", TimeUnit.MINUTES, ChronoUnit.MINUTES ),
+        MINUTE( BigDecimal.valueOf( 60L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "min", TimeUnit.MINUTES, ChronoUnit.MINUTES ),
 
         /**
          *  <p>{@summary An hour.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        HOUR( new BigDecimal( "3600.0" ), "h", TimeUnit.HOURS, ChronoUnit.HOURS ),
+        HOUR( BigDecimal.valueOf( 3_600L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "h", TimeUnit.HOURS, ChronoUnit.HOURS ),
 
         /**
          *  <p>{@summary Half a day.}</p>
          */
-        HALF_DAY( new BigDecimal( "43200.0" ), "d/2", null, ChronoUnit.HALF_DAYS )
+        HALF_DAY( BigDecimal.valueOf( 43_200L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "d/2", null, ChronoUnit.HALF_DAYS )
         {
             /**
              *  {@inheritDoc}
@@ -228,18 +228,18 @@ public final class Time extends ValueBase<Unit,Time>
          *  <p>{@summary A day.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        DAY( new BigDecimal( "86400.0" ), "d", TimeUnit.DAYS, ChronoUnit.DAYS ),
+        DAY( BigDecimal.valueOf( 86_400L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "d", TimeUnit.DAYS, ChronoUnit.DAYS ),
 
         /**
          *  <p>{@summary A week (7 days).}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        WEEK( new BigDecimal( "604800.0" ), "w", null, ChronoUnit.WEEKS ),
+        WEEK( BigDecimal.valueOf( 604800L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "w", null, ChronoUnit.WEEKS ),
 
         /**
          *  <p>{@summary A fortnight (2 weeks or 14 days).}</p>
          */
-        FORTNIGHT( new BigDecimal( "1209600.0" ), "fortnight", null, null )
+        FORTNIGHT( BigDecimal.valueOf( 1209600L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "fortnight", null, null )
         {
             /**
              *  {@inheritDoc}
@@ -258,7 +258,7 @@ public final class Time extends ValueBase<Unit,Time>
          *  <p>{@summary A bank month.}</p>
          *  <p>This has a fixed length of exact 30 days.</p>
          */
-        BANK_MONTH( new BigDecimal( "2592000.0" ), "month30", null, null )
+        BANK_MONTH( BigDecimal.valueOf( 2592000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "month30", null, null )
         {
             /**
              *  {@inheritDoc}
@@ -278,13 +278,14 @@ public final class Time extends ValueBase<Unit,Time>
          *  <p>This is the average month, calculated using the average year
          *  with 365.2425 days divided by 12.</p>
          */
-        MONTH( new BigDecimal( "2629746.0" ), "month", null, ChronoUnit.MONTHS ),
+        @SuppressWarnings( "FieldNamingConvention" )
+        MONTH( BigDecimal.valueOf( 2629746L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "month", null, ChronoUnit.MONTHS ),
 
         /**
          *  <p>{@summary A bank year.}</p>
          *  <p>This has a fixed length of exact 360 days.</p>
          */
-        BANK_YEAR( new BigDecimal( "31104000.0" ), "yr360", null, null )
+        BANK_YEAR( BigDecimal.valueOf( 31104000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "yr360", null, null )
         {
             /**
              *  {@inheritDoc}
@@ -305,7 +306,7 @@ public final class Time extends ValueBase<Unit,Time>
          *  @see CommonConstants#TROPICAL_YEAR
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        YEAR( new BigDecimal( "86400.0" ).multiply( TROPICAL_YEAR ), "yr", null, null )
+        YEAR( DAY.factor().multiply( TROPICAL_YEAR ).setScale( VALUE_SCALE, ROUNDING_MODE ), "yr", null, null )
         {
             /**
              *  {@inheritDoc}
@@ -326,7 +327,7 @@ public final class Time extends ValueBase<Unit,Time>
          *
          * @see ChronoUnit#YEARS
          */
-        SIMPLE_YEAR( new BigDecimal( ChronoUnit.YEARS.getDuration().get( ChronoUnit.SECONDS ) ), "yrs", null, ChronoUnit.YEARS ),
+        SIMPLE_YEAR( BigDecimal.valueOf( ChronoUnit.YEARS.getDuration().get( ChronoUnit.SECONDS ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "yrs", null, ChronoUnit.YEARS ),
 
         /**
          *  <p>{@summary A decade.}</p>
@@ -335,7 +336,7 @@ public final class Time extends ValueBase<Unit,Time>
          *
          * @see ChronoUnit#DECADES
          */
-        DECADE( new BigDecimal( ChronoUnit.DECADES.getDuration().get( ChronoUnit.SECONDS ) ), "decade", null, ChronoUnit.DECADES ),
+        DECADE( BigDecimal.valueOf( ChronoUnit.DECADES.getDuration().get( ChronoUnit.SECONDS ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "decade", null, ChronoUnit.DECADES ),
 
         /**
          *  <p>{@summary A century.}</p>
@@ -344,7 +345,7 @@ public final class Time extends ValueBase<Unit,Time>
          *
          * @see ChronoUnit#CENTURIES
          */
-        CENTURY( new BigDecimal( ChronoUnit.CENTURIES.getDuration().get( ChronoUnit.SECONDS ) ).multiply( TEN ), "century", null, ChronoUnit.CENTURIES );
+        CENTURY( BigDecimal.valueOf( ChronoUnit.CENTURIES.getDuration().get( ChronoUnit.SECONDS ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "century", null, ChronoUnit.CENTURIES );
 
             /*------------*\
         ====** Attributes **===================================================
@@ -556,6 +557,18 @@ public final class Time extends ValueBase<Unit,Time>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Time( final Time other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Time()
+
+    /**
      *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  dimension   The dimension.
@@ -563,9 +576,8 @@ public final class Time extends ValueBase<Unit,Time>
      */
     public Time( final Unit dimension, final BigDecimal value )
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
-    }   //  TimeValue()
+        super( dimension, value, null );
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -578,9 +590,8 @@ public final class Time extends ValueBase<Unit,Time>
     @API( status = STABLE, since = "0.25.17" )
     public Time( final TimeUnit dimension, final BigDecimal value )
     {
-        //noinspection unchecked
-        super( Unit.forUnit( dimension ), value, DEFAULT_VALIDATOR );
-    }   //  TimeValue()
+        this( Unit.forUnit( dimension ), value );
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -593,9 +604,8 @@ public final class Time extends ValueBase<Unit,Time>
     @API( status = STABLE, since = "0.25.17" )
     public Time( final ChronoUnit dimension, final BigDecimal value )
     {
-        //noinspection unchecked
-        super( Unit.forUnit( dimension ), value, DEFAULT_VALIDATOR );
-    }   //  TimeValue()
+        this( Unit.forUnit( dimension ), value );
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -609,9 +619,8 @@ public final class Time extends ValueBase<Unit,Time>
      */
     public Time( final Unit dimension, final String value ) throws NumberFormatException
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
-    }   //  TimeValue()
+        super( dimension, value, null );
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -628,9 +637,8 @@ public final class Time extends ValueBase<Unit,Time>
     @API( status = STABLE, since = "0.25.17" )
     public Time( final TimeUnit dimension, final String value ) throws NumberFormatException
     {
-        //noinspection unchecked
-        super( Unit.forUnit( dimension ), value, DEFAULT_VALIDATOR );
-    }   //  TimeValue()
+        this( Unit.forUnit( dimension ), value );
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -647,9 +655,8 @@ public final class Time extends ValueBase<Unit,Time>
     @API( status = STABLE, since = "0.25.17" )
     public Time( final ChronoUnit dimension, final String value ) throws NumberFormatException
     {
-        //noinspection unchecked
-        super( Unit.forUnit( dimension ), value, DEFAULT_VALIDATOR );
-    }   //  TimeValue()
+        this( Unit.forUnit( dimension ), value );
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -660,9 +667,8 @@ public final class Time extends ValueBase<Unit,Time>
      */
     public <N extends Number> Time( final Unit dimension, final N value )
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
-    }   //  TimeValue()
+        super( dimension, value, null );
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -676,9 +682,8 @@ public final class Time extends ValueBase<Unit,Time>
     @API( status = STABLE, since = "0.25.17" )
     public <N extends Number> Time( final TimeUnit dimension, final N value )
     {
-        //noinspection unchecked
-        super( Unit.forUnit( dimension ), value, DEFAULT_VALIDATOR );
-    }   //  TimeValue()
+        this( Unit.forUnit( dimension ), value );
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -692,9 +697,8 @@ public final class Time extends ValueBase<Unit,Time>
     @API( status = STABLE, since = "0.25.17" )
     public <N extends Number> Time( final ChronoUnit dimension, final N value )
     {
-        //noinspection unchecked
-        super( Unit.forUnit( dimension ), value, DEFAULT_VALIDATOR );
-    }   //  TimeValue()
+        this( Unit.forUnit( dimension ), value );
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -706,9 +710,8 @@ public final class Time extends ValueBase<Unit,Time>
     @API( status = STABLE, since = "0.25.17" )
     public Time( final Duration value )
     {
-        //noinspection unchecked
-        super( Unit.NANOSECOND, convertDurationToNanos( value ), DEFAULT_VALIDATOR );
-    }   //  TimeValue()
+        this( Unit.NANOSECOND, convertDurationToNanos( value ) );
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -718,10 +721,8 @@ public final class Time extends ValueBase<Unit,Time>
      */
     public Time( final Unit dimension, final Duration value )
     {
-        //noinspection unchecked
-        super( Unit.NANOSECOND, convertDurationToNanos( value ), DEFAULT_VALIDATOR );
-        setUnit( dimension );
-    }   //  TimeValue()
+        this( requireNonNullArgument( dimension, "dimension" ), dimension.fromBase().apply( convertDurationToNanos( value ) ) );
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -735,7 +736,7 @@ public final class Time extends ValueBase<Unit,Time>
     public Time( final TimeUnit dimension, final Duration value )
     {
         this( Unit.forUnit( dimension ), value );
-    }   //  TimeValue()
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -749,7 +750,7 @@ public final class Time extends ValueBase<Unit,Time>
     public Time( final ChronoUnit dimension, final Duration value )
     {
         this( Unit.forUnit( dimension ), value );
-    }   //  TimeValue()
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -762,7 +763,7 @@ public final class Time extends ValueBase<Unit,Time>
     public Time( final Period value )
     {
         this( translatePeriodToDuration( value ) );
-    }   //  TimeValue()
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -773,7 +774,7 @@ public final class Time extends ValueBase<Unit,Time>
     public Time( final Unit dimension, final Period value )
     {
         this( dimension, translatePeriodToDuration( value ) );
-    }   //  TimeValue()
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -787,7 +788,7 @@ public final class Time extends ValueBase<Unit,Time>
     public Time( final TimeUnit dimension, final Period value )
     {
         this( dimension, translatePeriodToDuration( value ) );
-    }   //  TimeValue()
+    }   //  Time()
 
     /**
      *  <p>{@summary {@constructor}}</p>>
@@ -801,7 +802,7 @@ public final class Time extends ValueBase<Unit,Time>
     public Time( final ChronoUnit dimension, final Period value )
     {
         this( dimension, translatePeriodToDuration( value ) );
-    }   //  TimeValue()
+    }   //  Time()
 
         /*---------*\
     ====** Methods **==========================================================
@@ -919,7 +920,7 @@ public final class Time extends ValueBase<Unit,Time>
             result [1] = baseValue();
             for( final var t : times )
             {
-                result = result [1].divideAndRemainder( t.factor(), VALUE_MATH_CONTEXT );
+                result = result [1].divideAndRemainder( t.factor(), CALCULATION_MATH_CONTEXT );
                 if( result [0].longValue() > 0 )
                 {
                     buffer.append( result [0].longValue() ).append( t.unitSymbol() ).append( ' ' );

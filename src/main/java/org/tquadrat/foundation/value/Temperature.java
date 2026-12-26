@@ -18,23 +18,24 @@
 package org.tquadrat.foundation.value;
 
 import static java.lang.String.format;
+import static java.math.RoundingMode.HALF_DOWN;
+import static java.math.RoundingMode.HALF_EVEN;
+import static java.math.RoundingMode.UP;
 import static java.util.Arrays.stream;
+import static java.util.function.UnaryOperator.identity;
 import static org.apiguardian.api.API.Status.STABLE;
+import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
+import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
-import static org.tquadrat.foundation.value.internal.Tools.V0p8;
-import static org.tquadrat.foundation.value.internal.Tools.V0t525;
-import static org.tquadrat.foundation.value.internal.Tools.V100;
-import static org.tquadrat.foundation.value.internal.Tools.V1p5;
-import static org.tquadrat.foundation.value.internal.Tools.V1t3;
-import static org.tquadrat.foundation.value.internal.Tools.V273;
-import static org.tquadrat.foundation.value.internal.Tools.V32;
-import static org.tquadrat.foundation.value.internal.Tools.V5t9;
-import static org.tquadrat.foundation.value.internal.Tools.V7p5;
+import static org.tquadrat.foundation.lang.Objects.requireValidArgument;
 import static org.tquadrat.foundation.value.internal.Tools.retrieveName;
 
 import java.io.Serial;
 import java.math.BigDecimal;
+import java.math.MathContext;
 import java.util.function.BiPredicate;
+import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 
 import org.apiguardian.api.API;
@@ -49,12 +50,12 @@ import org.tquadrat.foundation.value.Temperature.Unit;
  *  <p>{@summary A value class for temperatures.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Temperature.java 1355 2026-12-21 23:51:14Z tquadrat $
+ *  @version $Id: Temperature.java 1360 2026-12-25 17:23:50Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: Temperature.java 1355 2026-12-21 23:51:14Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Temperature.java 1360 2026-12-25 17:23:50Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class Temperature extends ValueBase<Unit,Temperature>
 {
@@ -65,13 +66,13 @@ public final class Temperature extends ValueBase<Unit,Temperature>
      *  <p>{@summary The various instances of temperature units &hellip;}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Temperature.java 1355 2026-12-21 23:51:14Z tquadrat $
+     *  @version $Id: Temperature.java 1360 2026-12-25 17:23:50Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: Temperature.java 1355 2026-12-21 23:51:14Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Temperature.java 1360 2026-12-25 17:23:50Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements Dimension
     {
@@ -90,7 +91,7 @@ public final class Temperature extends ValueBase<Unit,Temperature>
                 @Translation( language = "en", text = "Kelvin" )
             }
         )
-        KELVIN( kelvinValue -> kelvinValue, kelvinValue -> kelvinValue, "K", 2 ),
+        KELVIN( identity(), identity(), "K", 2, v -> v.signum() >= 0 ),
 
         /**
          *  <p>{@summary Celsius.}</p>
@@ -104,7 +105,12 @@ public final class Temperature extends ValueBase<Unit,Temperature>
                 @Translation( language = "en", text = "Celsius" )
             }
         )
-        CELSIUS( kelvinValue -> kelvinValue.subtract( V273 ), celsiusValue -> celsiusValue.add( V273 ), "C", 1 )
+        CELSIUS(
+            kelvinValue -> kelvinValue.subtract( new BigDecimal( "273.15" ) ),
+            celsiusValue -> celsiusValue.add( new BigDecimal( "273.15" ) ),
+            "C",
+            1,
+            v -> v.compareTo( new BigDecimal( "-273.15" ) ) >= 0 )
         {
             /**
              *  {@inheritDoc}
@@ -125,7 +131,12 @@ public final class Temperature extends ValueBase<Unit,Temperature>
                 @Translation( language = "en", text = "Fahrenheit" )
             }
         )
-        FAHRENHEIT( kelvinValue -> kelvinValue.subtract( V273 ).divide( V5t9, VALUE_MATH_CONTEXT ).add( V32 ), fahrenheitValue -> fahrenheitValue.subtract( V32 ).multiply( V5t9 ).add( V273 ), "F" )
+        FAHRENHEIT(
+            kelvinValue -> kelvinValue.multiply( BigDecimal.valueOf( 9 ) ).divide( BigDecimal.valueOf( 5 ), CALCULATION_MATH_CONTEXT ).subtract( new BigDecimal( "459.67") ),
+            fahrenheitValue -> fahrenheitValue.add( new BigDecimal( "459.67" ) ).multiply( BigDecimal.valueOf( 5 ) ).divide( BigDecimal.valueOf( 9 ), CALCULATION_MATH_CONTEXT ),
+            "F",
+            1,
+            v -> v.compareTo( new BigDecimal( "-459.67" ) ) >= 0 )
         {
             /**
              *  {@inheritDoc}
@@ -146,7 +157,12 @@ public final class Temperature extends ValueBase<Unit,Temperature>
                 @Translation( language = "en", text = "Rankine" )
             }
         )
-        RANKINE( kelvinValue -> kelvinValue.multiply( BigDecimal.valueOf( 9 ) ).divide( BigDecimal.valueOf( 5 ), VALUE_MATH_CONTEXT ), rankineValue -> rankineValue.multiply( BigDecimal.valueOf( 5 ) ).divide( BigDecimal.valueOf( 9 ), VALUE_MATH_CONTEXT ), "Ra", 1 )
+        RANKINE(
+            kelvinValue -> kelvinValue.multiply( BigDecimal.valueOf( 9 ) ).divide( BigDecimal.valueOf( 5 ), CALCULATION_MATH_CONTEXT ),
+            rankineValue -> rankineValue.multiply( BigDecimal.valueOf( 5 ) ).divide( BigDecimal.valueOf( 9 ), CALCULATION_MATH_CONTEXT ),
+            "Ra",
+            1,
+            v -> v.signum() >= 0 )
         {
             /**
              *  {@inheritDoc}
@@ -167,7 +183,12 @@ public final class Temperature extends ValueBase<Unit,Temperature>
                 @Translation( language = "en", text = "Delisle" )
             }
         )
-        DELISLE( kelvinValue -> kelvinValue.subtract( V273 ).multiply( V1p5 ).subtract( V100 ), delisleValue -> delisleValue.add( V100 ).divide( V1p5, VALUE_MATH_CONTEXT ).add( V273 ) ,"De", 1 )
+        DELISLE(
+            kelvinValue -> new BigDecimal( "373.15" ).subtract( kelvinValue ).multiply( BigDecimal.valueOf( 3L ) ).divide( BigDecimal.TWO, CALCULATION_MATH_CONTEXT ),
+            delisleValue -> new BigDecimal( "373.15" ).subtract( delisleValue.multiply( BigDecimal.TWO ).divide( BigDecimal.valueOf( 3 ), CALCULATION_MATH_CONTEXT ) ),
+            "De",
+            1,
+            v -> v.compareTo( new BigDecimal( "559.725" ) ) <= 0 )
         {
             /**
              *  {@inheritDoc}
@@ -188,7 +209,12 @@ public final class Temperature extends ValueBase<Unit,Temperature>
                 @Translation( language = "en", text = "Réaumur" )
             }
         )
-        REAUMUR( kelvinValue -> kelvinValue.subtract( V273 ).multiply( V0p8 ), reaumurValue -> reaumurValue.divide( V0p8, VALUE_MATH_CONTEXT ).add( V273 ),"Re" )
+        REAUMUR(
+            kelvinValue -> kelvinValue.subtract( new BigDecimal( "273.15" ) ).multiply( BigDecimal.valueOf( 4 ) ).divide( BigDecimal.valueOf( 5 ), CALCULATION_MATH_CONTEXT ),
+            reaumurValue -> reaumurValue.multiply( BigDecimal.valueOf( 5 ) ).divide( BigDecimal.valueOf( 4 ), CALCULATION_MATH_CONTEXT ).add( new BigDecimal( "273.15" ) ),
+            "Re",
+            1,
+            v -> v.compareTo( new BigDecimal( "-218.52" ) ) >= 0 )
         {
             /**
              *  {@inheritDoc}
@@ -212,7 +238,12 @@ public final class Temperature extends ValueBase<Unit,Temperature>
                 @Translation( language = "en", text = "Newton" )
             }
         )
-        NEWTON( kelvinValue -> kelvinValue.subtract( V273 ).multiply( V1t3 ), newtonValue -> newtonValue.divide( V1t3, VALUE_MATH_CONTEXT ).add( V273 ),"N" )
+        NEWTON(
+            kelvinValue -> kelvinValue.subtract( new BigDecimal( "273.15" ) ).multiply( BigDecimal.valueOf( 33 ).divide( BigDecimal.valueOf( 100 ), CALCULATION_MATH_CONTEXT ) ),
+            newtonValue -> newtonValue.multiply( BigDecimal.valueOf( 100 ) ).divide( BigDecimal.valueOf( 33 ), CALCULATION_MATH_CONTEXT ).add( new BigDecimal( "273.15" ) ),
+            "N",
+            1,
+            v -> v.compareTo( new BigDecimal( "-90.1395" ) ) >= 0 )
         {
             /**
              *  {@inheritDoc}
@@ -234,7 +265,12 @@ public final class Temperature extends ValueBase<Unit,Temperature>
                 @Translation( language = "en", text = "Rømer" )
             }
         )
-        RØMER( kelvinValue -> kelvinValue.subtract( V273 ).multiply( V0t525 ).add( V7p5 ), romerValue -> romerValue.subtract( V7p5 ).divide( V0t525, VALUE_MATH_CONTEXT ).add( V273 ), "Ro" )
+        RØMER(
+            kelvinValue -> kelvinValue.subtract( new BigDecimal( "273.15" ) ).multiply( BigDecimal.valueOf( 21 ) ).divide( BigDecimal.valueOf( 40 ), CALCULATION_MATH_CONTEXT ).add( new BigDecimal( "7.5" ) ),
+            romerValue -> romerValue.subtract( new BigDecimal( "7.5" ) ).multiply( BigDecimal.valueOf( 40 ) ).divide( BigDecimal.valueOf( 21 ), CALCULATION_MATH_CONTEXT ).add( new BigDecimal( "273.15" ) ),
+            "Ro",
+            1,
+            v -> v.compareTo( new BigDecimal( "-135.90375" ) ) >= 0 )
         {
             /**
              *  {@inheritDoc}
@@ -250,13 +286,13 @@ public final class Temperature extends ValueBase<Unit,Temperature>
          *  <p>{@summary The conversion for the given value from Kelvin to this
          *  unit.}</p>
          */
-        private final UnaryOperator<BigDecimal> m_FromKelvin;
+        private final Function<BigDecimal,BigDecimal> m_FromKelvin;
 
         /**
          *  <p>{@summary The conversion for the given value from this unit to
          *  Kelvin.}</p>
          */
-        private final UnaryOperator<BigDecimal> m_ToKelvin;
+        private final Function<BigDecimal,BigDecimal> m_ToKelvin;
 
         /**
          *  <p>{@summary The default precision.}</p>
@@ -268,22 +304,17 @@ public final class Temperature extends ValueBase<Unit,Temperature>
          */
         private final String m_UnitSymbol;
 
+        /**
+         *  <p>The unit specific validation.</p>
+         */
+        private final Predicate<BigDecimal> m_Validation;
+
+            /*------------------------*\
+        ====** Static Initialisations **=======================================
+            \*------------------------*/
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
-        /**
-         *  <p>{@summary Creates a new {@class} instance, with a default
-         *  precision of zero mantissa digits.}</p>
-         *
-         *  @param  fromKelvin  The conversion from Kelvin.
-         *  @param  toKelvin    The conversion to Kelvin.
-         *  @param  unitSymbol    The unit symbol String.
-         */
-        private Unit( final UnaryOperator<BigDecimal> fromKelvin, final UnaryOperator<BigDecimal> toKelvin, final String unitSymbol )
-        {
-            this( fromKelvin, toKelvin, unitSymbol, 0 );
-        }   //  Temperature()
-
         /**
          *  <p>{@summary {@constructor}}</p>
          *
@@ -291,13 +322,15 @@ public final class Temperature extends ValueBase<Unit,Temperature>
          *  @param  toKelvin    The conversion to Kelvin.
          *  @param  unitSymbol    The unit symbol String.
          *  @param  precision   The default precision.
+         *  @param  validation  The unit specific validation.
          */
-        private Unit( final UnaryOperator<BigDecimal> fromKelvin, final UnaryOperator<BigDecimal> toKelvin, final String unitSymbol, final int precision )
+        private Unit( final UnaryOperator<BigDecimal> fromKelvin, final UnaryOperator<BigDecimal> toKelvin, final String unitSymbol, final int precision, final Predicate<BigDecimal> validation )
         {
-            m_FromKelvin = fromKelvin;
-            m_ToKelvin = toKelvin;
+            m_FromKelvin = fromKelvin.andThen( v -> v.round( TEMPERATURE_MATH_CONTEXT ) );
+            m_ToKelvin = toKelvin.andThen( v -> v.round( TEMPERATURE_MATH_CONTEXT ) );
             m_UnitSymbol = unitSymbol;
             m_Precision = precision;
+            m_Validation = validation;
         }   //  Temperature()
 
             /*---------*\
@@ -314,9 +347,9 @@ public final class Temperature extends ValueBase<Unit,Temperature>
          *  {@inheritDoc}
          */
         @Override
-        public final UnaryOperator<BigDecimal> fromBase() { return m_FromKelvin; }
-
-        /**
+//        public final UnaryOperator<BigDecimal> fromBase() { return m_FromKelvin.andThen( v -> v.setScale( VALUE_SCALE, ROUNDING_MODE ) )::apply; }
+        public final UnaryOperator<BigDecimal> fromBase() { return m_FromKelvin::apply; }
+       /**
          *  {@inheritDoc}
          */
         @Override
@@ -326,7 +359,8 @@ public final class Temperature extends ValueBase<Unit,Temperature>
          *  {@inheritDoc}
          */
         @Override
-        public final UnaryOperator<BigDecimal> toBase() { return m_ToKelvin; }
+//        public final UnaryOperator<BigDecimal> toBase() { return m_ToKelvin.andThen( v -> v.setScale( VALUE_SCALE, ROUNDING_MODE ) )::apply; }
+        public final UnaryOperator<BigDecimal> toBase() { return m_ToKelvin::apply; }
 
         /**
          *  {@inheritDoc}
@@ -366,6 +400,23 @@ public final class Temperature extends ValueBase<Unit,Temperature>
             //---* Done *------------------------------------------------------
             return retValue;
         }   //  forUnit()
+
+        /**
+         *  <p>{@summary Validates whether the given value is above absolute
+         *  0.}</p>
+         *
+         *  @param  value   The value to test.
+         *  @return {@true} if the temperature value is above or at least equal
+         *      to absolute 0, {@false} otherwise.
+         */
+        @SuppressWarnings( {"BooleanMethodNameMustStartWithQuestion", "BooleanMethodIsAlwaysInverted"} )
+        public final boolean validateAbsoluteZero( final BigDecimal value )
+        {
+            final var retValue = m_Validation.test( requireNonNullArgument( value, "value" ) );
+
+            //---* Done *------------------------------------------------------
+            return retValue;
+        }   //  validateAbsoluteZero()
     }
     //  enum Unit
 
@@ -390,9 +441,33 @@ public final class Temperature extends ValueBase<Unit,Temperature>
     @Serial
     private static final long serialVersionUID = 1729884766468723788L;
 
+    /**
+     *  The
+     *  {@link java.math.MathContext}
+     *  used by this class.
+     */
+    private static final MathContext TEMPERATURE_MATH_CONTEXT;
+
+    static
+    {
+        TEMPERATURE_MATH_CONTEXT = new MathContext( 34, HALF_EVEN );
+    }
+
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Temperature( final Temperature other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Temperature()
+
     /**
      *  <p>{@summary {@constructor}}</p>
      *
@@ -401,8 +476,13 @@ public final class Temperature extends ValueBase<Unit,Temperature>
      */
     public Temperature( final Unit dimension, final BigDecimal value )
     {
-        //---* Daddy's performing the null check ... *-------------------------
-        super( dimension, value, TEMPERATURE_VALIDATOR );
+        super(
+            requireNonNullArgument( dimension, "dimension" ),
+            requireValidArgument( value, "value", dimension.m_Validation, (_,v) -> """
+                %1$s: The value "%2$.5f" indicates a temperature below absolute 0\
+                """.formatted( dimension.name(), v.doubleValue() ) ),
+            TEMPERATURE_VALIDATOR
+        );
     }   //  TemperatureValue()
 
     /**
@@ -417,8 +497,7 @@ public final class Temperature extends ValueBase<Unit,Temperature>
      */
     public Temperature( final Unit dimension, final String value ) throws NumberFormatException
     {
-        //---* Daddy's performing the null check ... *-------------------------
-        super( dimension, value, TEMPERATURE_VALIDATOR );
+        this( dimension, new BigDecimal( requireNotBlankArgument( value, "value" ) ) );
     }   //  TemperatureValue()
 
     /**
@@ -430,8 +509,7 @@ public final class Temperature extends ValueBase<Unit,Temperature>
      */
     public <N extends Number> Temperature( final Unit dimension, final N value )
     {
-        //---* Daddy's performing the null check ... *-------------------------
-        super( dimension, value, TEMPERATURE_VALIDATOR );
+        this( dimension, BigDecimal.valueOf( requireNonNullArgument( value, "value" ).doubleValue() ) );
     }   //  TemperatureValue()
 
         /*---------*\

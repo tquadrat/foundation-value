@@ -81,44 +81,44 @@
 <span class="source-line-no">068</span><span id="line-68">        /**</span>
 <span class="source-line-no">069</span><span id="line-69">         *  &lt;p&gt;{@summary A nano volt.}&lt;/p&gt;</span>
 <span class="source-line-no">070</span><span id="line-70">         */</span>
-<span class="source-line-no">071</span><span id="line-71">        NANOVOLT( new BigDecimal( "0.000000001" ), "nV" ),</span>
+<span class="source-line-no">071</span><span id="line-71">        NANOVOLT( new BigDecimal( "0.000000001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "nV" ),</span>
 <span class="source-line-no">072</span><span id="line-72"></span>
 <span class="source-line-no">073</span><span id="line-73">        /**</span>
 <span class="source-line-no">074</span><span id="line-74">         *  &lt;p&gt;{@summary A mikro volt.}&lt;/p&gt;</span>
 <span class="source-line-no">075</span><span id="line-75">         */</span>
-<span class="source-line-no">076</span><span id="line-76">        MICROVOLT( new BigDecimal( "0.000001" ), "µV" ),</span>
+<span class="source-line-no">076</span><span id="line-76">        MICROVOLT( new BigDecimal( "0.000001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "µV" ),</span>
 <span class="source-line-no">077</span><span id="line-77"></span>
 <span class="source-line-no">078</span><span id="line-78">        /**</span>
 <span class="source-line-no">079</span><span id="line-79">         *  &lt;p&gt;{@summary A milli volt.}&lt;/p&gt;</span>
 <span class="source-line-no">080</span><span id="line-80">         */</span>
-<span class="source-line-no">081</span><span id="line-81">        MILLIVOLT( new BigDecimal( "0.001" ), "mV" ),</span>
+<span class="source-line-no">081</span><span id="line-81">        MILLIVOLT( new BigDecimal( "0.001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mV" ),</span>
 <span class="source-line-no">082</span><span id="line-82"></span>
 <span class="source-line-no">083</span><span id="line-83">        /**</span>
 <span class="source-line-no">084</span><span id="line-84">         *  &lt;p&gt;{@summary A volt.}&lt;/p&gt;</span>
 <span class="source-line-no">085</span><span id="line-85">         */</span>
 <span class="source-line-no">086</span><span id="line-86">        @SuppressWarnings( "FieldNamingConvention" )</span>
-<span class="source-line-no">087</span><span id="line-87">        VOLT( BigDecimal.ONE, "V", 1 ),</span>
+<span class="source-line-no">087</span><span id="line-87">        VOLT( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "V", 1 ),</span>
 <span class="source-line-no">088</span><span id="line-88"></span>
 <span class="source-line-no">089</span><span id="line-89">        /**</span>
 <span class="source-line-no">090</span><span id="line-90">         *  &lt;p&gt;{@summary A statvolt.} The dimension for electrical voltage from</span>
 <span class="source-line-no">091</span><span id="line-91">         *  the CGS or Gauß system.&lt;/p&gt;</span>
 <span class="source-line-no">092</span><span id="line-92">         */</span>
-<span class="source-line-no">093</span><span id="line-93">        STAT_VOLT( new BigDecimal( "299.792458" ), "statV", 1 ),</span>
+<span class="source-line-no">093</span><span id="line-93">        STAT_VOLT( new BigDecimal( "299.792458" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "statV", 1 ),</span>
 <span class="source-line-no">094</span><span id="line-94"></span>
 <span class="source-line-no">095</span><span id="line-95">        /**</span>
 <span class="source-line-no">096</span><span id="line-96">         *  &lt;p&gt;{@summary A kilo volt.}&lt;/p&gt;</span>
 <span class="source-line-no">097</span><span id="line-97">         */</span>
-<span class="source-line-no">098</span><span id="line-98">        KILOVOLT( BigDecimal.valueOf( 1_000 ), "kV", 1 ),</span>
+<span class="source-line-no">098</span><span id="line-98">        KILOVOLT( BigDecimal.valueOf( 1_000 ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kV", 1 ),</span>
 <span class="source-line-no">099</span><span id="line-99"></span>
 <span class="source-line-no">100</span><span id="line-100">        /**</span>
 <span class="source-line-no">101</span><span id="line-101">         *  &lt;p&gt;{@summary A mega volt.}&lt;/p&gt;</span>
 <span class="source-line-no">102</span><span id="line-102">         */</span>
-<span class="source-line-no">103</span><span id="line-103">        MEGAVOLT( BigDecimal.valueOf( 1_000_000 ), "MV", 1 ),</span>
+<span class="source-line-no">103</span><span id="line-103">        MEGAVOLT( BigDecimal.valueOf( 1_000_000 ).setScale( VALUE_SCALE, ROUNDING_MODE ), "MV", 1 ),</span>
 <span class="source-line-no">104</span><span id="line-104"></span>
 <span class="source-line-no">105</span><span id="line-105">        /**</span>
 <span class="source-line-no">106</span><span id="line-106">         *  &lt;p&gt;{@summary The Planck Voltage.}&lt;/p&gt;</span>
 <span class="source-line-no">107</span><span id="line-107">         */</span>
-<span class="source-line-no">108</span><span id="line-108">        PLANCK_VOLTAGE( new BigDecimal( "1.0429E27" ), "PlanckVoltage", 1 );</span>
+<span class="source-line-no">108</span><span id="line-108">        PLANCK_VOLTAGE( new BigDecimal( "1.0429E27" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "PlanckVoltage", 1 );</span>
 <span class="source-line-no">109</span><span id="line-109"></span>
 <span class="source-line-no">110</span><span id="line-110">            /*------------*\</span>
 <span class="source-line-no">111</span><span id="line-111">        ====** Attributes **===================================================</span>
@@ -234,70 +234,79 @@
 <span class="source-line-no">221</span><span id="line-221">    ====** Constructors **=====================================================</span>
 <span class="source-line-no">222</span><span id="line-222">        \*--------------*/</span>
 <span class="source-line-no">223</span><span id="line-223">    /**</span>
-<span class="source-line-no">224</span><span id="line-224">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;&gt;</span>
+<span class="source-line-no">224</span><span id="line-224">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
 <span class="source-line-no">225</span><span id="line-225">     *</span>
-<span class="source-line-no">226</span><span id="line-226">     *  @param  dimension   The dimension.</span>
-<span class="source-line-no">227</span><span id="line-227">     *  @param  value   The value.</span>
+<span class="source-line-no">226</span><span id="line-226">     *  @param  other   The other instance that will be copied.</span>
+<span class="source-line-no">227</span><span id="line-227">     *  @param  dimension   The dimension.</span>
 <span class="source-line-no">228</span><span id="line-228">     */</span>
-<span class="source-line-no">229</span><span id="line-229">    public Voltage( final Unit dimension, final BigDecimal value )</span>
-<span class="source-line-no">230</span><span id="line-230">    {</span>
-<span class="source-line-no">231</span><span id="line-231">        //---* Daddy's performing the null check ... *-------------------------</span>
-<span class="source-line-no">232</span><span id="line-232">        //noinspection unchecked</span>
-<span class="source-line-no">233</span><span id="line-233">        super( dimension, value, DEFAULT_VALIDATOR );</span>
-<span class="source-line-no">234</span><span id="line-234">    }   //  Voltage()</span>
-<span class="source-line-no">235</span><span id="line-235"></span>
-<span class="source-line-no">236</span><span id="line-236">    /**</span>
-<span class="source-line-no">237</span><span id="line-237">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;&gt;</span>
-<span class="source-line-no">238</span><span id="line-238">     *</span>
-<span class="source-line-no">239</span><span id="line-239">     *  @param  dimension   The dimension.</span>
-<span class="source-line-no">240</span><span id="line-240">     *  @param  value   The value; it must be possible to parse the given</span>
-<span class="source-line-no">241</span><span id="line-241">     *      String into a</span>
-<span class="source-line-no">242</span><span id="line-242">     *      {@link BigDecimal}.</span>
-<span class="source-line-no">243</span><span id="line-243">     *  @throws NumberFormatException   The provided value cannot be converted</span>
-<span class="source-line-no">244</span><span id="line-244">     *      into a {@code BigDecimal}.</span>
-<span class="source-line-no">245</span><span id="line-245">     */</span>
-<span class="source-line-no">246</span><span id="line-246">    public Voltage( final Unit dimension, final String value ) throws NumberFormatException</span>
-<span class="source-line-no">247</span><span id="line-247">    {</span>
-<span class="source-line-no">248</span><span id="line-248">        //---* Daddy's performing the null check ... *-------------------------</span>
-<span class="source-line-no">249</span><span id="line-249">        //noinspection unchecked</span>
-<span class="source-line-no">250</span><span id="line-250">        super( dimension, value, DEFAULT_VALIDATOR );</span>
-<span class="source-line-no">251</span><span id="line-251">    }   //  Voltage()</span>
-<span class="source-line-no">252</span><span id="line-252"></span>
-<span class="source-line-no">253</span><span id="line-253">    /**</span>
-<span class="source-line-no">254</span><span id="line-254">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;&gt;</span>
-<span class="source-line-no">255</span><span id="line-255">     *</span>
-<span class="source-line-no">256</span><span id="line-256">     *  @param  &lt;N&gt; The type of {@code value}.</span>
-<span class="source-line-no">257</span><span id="line-257">     *  @param  dimension   The dimension.</span>
-<span class="source-line-no">258</span><span id="line-258">     *  @param  value   The value.</span>
-<span class="source-line-no">259</span><span id="line-259">     */</span>
-<span class="source-line-no">260</span><span id="line-260">    public &lt;N extends Number&gt; Voltage( final Unit dimension, final N value )</span>
-<span class="source-line-no">261</span><span id="line-261">    {</span>
-<span class="source-line-no">262</span><span id="line-262">        //---* Daddy's performing the null check ... *-------------------------</span>
-<span class="source-line-no">263</span><span id="line-263">        //noinspection unchecked</span>
-<span class="source-line-no">264</span><span id="line-264">        super( dimension, value, DEFAULT_VALIDATOR );</span>
-<span class="source-line-no">265</span><span id="line-265">    }   //  Voltage()</span>
-<span class="source-line-no">266</span><span id="line-266"></span>
-<span class="source-line-no">267</span><span id="line-267">        /*---------*\</span>
-<span class="source-line-no">268</span><span id="line-268">    ====** Methods **==========================================================</span>
-<span class="source-line-no">269</span><span id="line-269">        \*---------*/</span>
-<span class="source-line-no">270</span><span id="line-270">    /**</span>
-<span class="source-line-no">271</span><span id="line-271">     *  {@inheritDoc}</span>
-<span class="source-line-no">272</span><span id="line-272">     */</span>
-<span class="source-line-no">273</span><span id="line-273">    @Override</span>
-<span class="source-line-no">274</span><span id="line-274">    public final Voltage clone()</span>
-<span class="source-line-no">275</span><span id="line-275">    {</span>
-<span class="source-line-no">276</span><span id="line-276">        @SuppressWarnings( "cast" )</span>
-<span class="source-line-no">277</span><span id="line-277">        final var retValue = super.clone();</span>
-<span class="source-line-no">278</span><span id="line-278"></span>
-<span class="source-line-no">279</span><span id="line-279">        //---* Done *----------------------------------------------------------</span>
-<span class="source-line-no">280</span><span id="line-280">        return retValue;</span>
-<span class="source-line-no">281</span><span id="line-281">    }   //  clone()</span>
-<span class="source-line-no">282</span><span id="line-282">}</span>
-<span class="source-line-no">283</span><span id="line-283">//  class Voltage</span>
-<span class="source-line-no">284</span><span id="line-284"></span>
-<span class="source-line-no">285</span><span id="line-285">/*</span>
-<span class="source-line-no">286</span><span id="line-286"> *  End of File</span>
-<span class="source-line-no">287</span><span id="line-287"> */</span>
+<span class="source-line-no">229</span><span id="line-229">    @SuppressWarnings( "unused" )</span>
+<span class="source-line-no">230</span><span id="line-230">    private Voltage( final Voltage other, final Unit dimension )</span>
+<span class="source-line-no">231</span><span id="line-231">    {</span>
+<span class="source-line-no">232</span><span id="line-232">        super( other, dimension );</span>
+<span class="source-line-no">233</span><span id="line-233">    }   //  Voltage()</span>
+<span class="source-line-no">234</span><span id="line-234"></span>
+<span class="source-line-no">235</span><span id="line-235">    /**</span>
+<span class="source-line-no">236</span><span id="line-236">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;&gt;</span>
+<span class="source-line-no">237</span><span id="line-237">     *</span>
+<span class="source-line-no">238</span><span id="line-238">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">239</span><span id="line-239">     *  @param  value   The value.</span>
+<span class="source-line-no">240</span><span id="line-240">     */</span>
+<span class="source-line-no">241</span><span id="line-241">    public Voltage( final Unit dimension, final BigDecimal value )</span>
+<span class="source-line-no">242</span><span id="line-242">    {</span>
+<span class="source-line-no">243</span><span id="line-243">        //---* Daddy's performing the null check ... *-------------------------</span>
+<span class="source-line-no">244</span><span id="line-244">        super( dimension, value, null );</span>
+<span class="source-line-no">245</span><span id="line-245">    }   //  Voltage()</span>
+<span class="source-line-no">246</span><span id="line-246"></span>
+<span class="source-line-no">247</span><span id="line-247">    /**</span>
+<span class="source-line-no">248</span><span id="line-248">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;&gt;</span>
+<span class="source-line-no">249</span><span id="line-249">     *</span>
+<span class="source-line-no">250</span><span id="line-250">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">251</span><span id="line-251">     *  @param  value   The value; it must be possible to parse the given</span>
+<span class="source-line-no">252</span><span id="line-252">     *      String into a</span>
+<span class="source-line-no">253</span><span id="line-253">     *      {@link BigDecimal}.</span>
+<span class="source-line-no">254</span><span id="line-254">     *  @throws NumberFormatException   The provided value cannot be converted</span>
+<span class="source-line-no">255</span><span id="line-255">     *      into a {@code BigDecimal}.</span>
+<span class="source-line-no">256</span><span id="line-256">     */</span>
+<span class="source-line-no">257</span><span id="line-257">    public Voltage( final Unit dimension, final String value ) throws NumberFormatException</span>
+<span class="source-line-no">258</span><span id="line-258">    {</span>
+<span class="source-line-no">259</span><span id="line-259">        //---* Daddy's performing the null check ... *-------------------------</span>
+<span class="source-line-no">260</span><span id="line-260">        super( dimension, value, null );</span>
+<span class="source-line-no">261</span><span id="line-261">    }   //  Voltage()</span>
+<span class="source-line-no">262</span><span id="line-262"></span>
+<span class="source-line-no">263</span><span id="line-263">    /**</span>
+<span class="source-line-no">264</span><span id="line-264">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;&gt;</span>
+<span class="source-line-no">265</span><span id="line-265">     *</span>
+<span class="source-line-no">266</span><span id="line-266">     *  @param  &lt;N&gt; The type of {@code value}.</span>
+<span class="source-line-no">267</span><span id="line-267">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">268</span><span id="line-268">     *  @param  value   The value.</span>
+<span class="source-line-no">269</span><span id="line-269">     */</span>
+<span class="source-line-no">270</span><span id="line-270">    public &lt;N extends Number&gt; Voltage( final Unit dimension, final N value )</span>
+<span class="source-line-no">271</span><span id="line-271">    {</span>
+<span class="source-line-no">272</span><span id="line-272">        //---* Daddy's performing the null check ... *-------------------------</span>
+<span class="source-line-no">273</span><span id="line-273">        super( dimension, value, null );</span>
+<span class="source-line-no">274</span><span id="line-274">    }   //  Voltage()</span>
+<span class="source-line-no">275</span><span id="line-275"></span>
+<span class="source-line-no">276</span><span id="line-276">        /*---------*\</span>
+<span class="source-line-no">277</span><span id="line-277">    ====** Methods **==========================================================</span>
+<span class="source-line-no">278</span><span id="line-278">        \*---------*/</span>
+<span class="source-line-no">279</span><span id="line-279">    /**</span>
+<span class="source-line-no">280</span><span id="line-280">     *  {@inheritDoc}</span>
+<span class="source-line-no">281</span><span id="line-281">     */</span>
+<span class="source-line-no">282</span><span id="line-282">    @Override</span>
+<span class="source-line-no">283</span><span id="line-283">    public final Voltage clone()</span>
+<span class="source-line-no">284</span><span id="line-284">    {</span>
+<span class="source-line-no">285</span><span id="line-285">        @SuppressWarnings( "cast" )</span>
+<span class="source-line-no">286</span><span id="line-286">        final var retValue = super.clone();</span>
+<span class="source-line-no">287</span><span id="line-287"></span>
+<span class="source-line-no">288</span><span id="line-288">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">289</span><span id="line-289">        return retValue;</span>
+<span class="source-line-no">290</span><span id="line-290">    }   //  clone()</span>
+<span class="source-line-no">291</span><span id="line-291">}</span>
+<span class="source-line-no">292</span><span id="line-292">//  class Voltage</span>
+<span class="source-line-no">293</span><span id="line-293"></span>
+<span class="source-line-no">294</span><span id="line-294">/*</span>
+<span class="source-line-no">295</span><span id="line-295"> *  End of File</span>
+<span class="source-line-no">296</span><span id="line-296"> */</span>
 
 
 

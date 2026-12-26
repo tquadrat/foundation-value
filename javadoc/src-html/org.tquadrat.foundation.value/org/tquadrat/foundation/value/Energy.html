@@ -84,317 +84,318 @@
 <span class="source-line-no">071</span><span id="line-71">        /**</span>
 <span class="source-line-no">072</span><span id="line-72">         *  &lt;p&gt;{@summary An electron volt.}&lt;/p&gt;</span>
 <span class="source-line-no">073</span><span id="line-73">         */</span>
-<span class="source-line-no">074</span><span id="line-74">        ELECTRONVOLT( new BigDecimal( "1.602176634E-19"), "eV" ),</span>
+<span class="source-line-no">074</span><span id="line-74">        ELECTRONVOLT( new BigDecimal( "1.602176634E-19" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "eV", 0 ),</span>
 <span class="source-line-no">075</span><span id="line-75"></span>
 <span class="source-line-no">076</span><span id="line-76">        /**</span>
 <span class="source-line-no">077</span><span id="line-77">         *  &lt;p&gt;{@summary An erg.}&lt;/p&gt;</span>
 <span class="source-line-no">078</span><span id="line-78">         */</span>
 <span class="source-line-no">079</span><span id="line-79">        @SuppressWarnings( "FieldNamingConvention" )</span>
-<span class="source-line-no">080</span><span id="line-80">        ERG( new BigDecimal( "1E-7"), "erg" ),</span>
+<span class="source-line-no">080</span><span id="line-80">        ERG( new BigDecimal( "1E-7").setScale( VALUE_SCALE, ROUNDING_MODE ), "erg", 0 ),</span>
 <span class="source-line-no">081</span><span id="line-81"></span>
 <span class="source-line-no">082</span><span id="line-82">        /**</span>
 <span class="source-line-no">083</span><span id="line-83">         *  &lt;p&gt;{@summary A Joule.}&lt;/p&gt;</span>
 <span class="source-line-no">084</span><span id="line-84">         */</span>
 <span class="source-line-no">085</span><span id="line-85">        @SuppressWarnings( "FieldNamingConvention" )</span>
-<span class="source-line-no">086</span><span id="line-86">        JOULE( BigDecimal.ONE, "J", 1 ),</span>
+<span class="source-line-no">086</span><span id="line-86">        JOULE( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "J", 1 ),</span>
 <span class="source-line-no">087</span><span id="line-87"></span>
 <span class="source-line-no">088</span><span id="line-88">        /**</span>
 <span class="source-line-no">089</span><span id="line-89">         *  &lt;p&gt;{@summary A calorie.}&lt;/p&gt;</span>
 <span class="source-line-no">090</span><span id="line-90">         */</span>
-<span class="source-line-no">091</span><span id="line-91">        CALORIE( new BigDecimal( "4.1868" ), "cal" ),</span>
+<span class="source-line-no">091</span><span id="line-91">        CALORIE( new BigDecimal( "4.1868" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "cal", 0 ),</span>
 <span class="source-line-no">092</span><span id="line-92"></span>
 <span class="source-line-no">093</span><span id="line-93">        /**</span>
 <span class="source-line-no">094</span><span id="line-94">         *  &lt;p&gt;{@summary A kilo Joule.}&lt;/p&gt;</span>
 <span class="source-line-no">095</span><span id="line-95">         */</span>
-<span class="source-line-no">096</span><span id="line-96">        KILOJOULE( BigDecimal.valueOf( 1_000L ), "kJ", 1 ),</span>
+<span class="source-line-no">096</span><span id="line-96">        KILOJOULE( BigDecimal.valueOf( 1_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kJ", 3 ),</span>
 <span class="source-line-no">097</span><span id="line-97"></span>
 <span class="source-line-no">098</span><span id="line-98">        /**</span>
 <span class="source-line-no">099</span><span id="line-99">         *  &lt;p&gt;{@summary A British Thermal Unit (BTU).}&lt;/p&gt;</span>
 <span class="source-line-no">100</span><span id="line-100">         */</span>
 <span class="source-line-no">101</span><span id="line-101">        @SuppressWarnings( "FieldNamingConvention" )</span>
-<span class="source-line-no">102</span><span id="line-102">        BTU( new BigDecimal( "1055.05585262" ), "BTU" ),</span>
+<span class="source-line-no">102</span><span id="line-102">        BTU( new BigDecimal( "1055.05585262" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "BTU", 2 ),</span>
 <span class="source-line-no">103</span><span id="line-103"></span>
 <span class="source-line-no">104</span><span id="line-104">        /**</span>
 <span class="source-line-no">105</span><span id="line-105">         *  &lt;p&gt;{@summary A kilo calorie.}&lt;/p&gt;</span>
 <span class="source-line-no">106</span><span id="line-106">         */</span>
-<span class="source-line-no">107</span><span id="line-107">        KILOCALORIE( CALORIE.factor().multiply( BigDecimal.valueOf( 1_000L ) ), "kcal" ),</span>
+<span class="source-line-no">107</span><span id="line-107">        KILOCALORIE( CALORIE.factor().multiply( BigDecimal.valueOf( 1_000L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kcal", 3 ),</span>
 <span class="source-line-no">108</span><span id="line-108"></span>
 <span class="source-line-no">109</span><span id="line-109">        /**</span>
 <span class="source-line-no">110</span><span id="line-110">         *  &lt;p&gt;{@summary A kilopond meter.}&lt;/p&gt;</span>
 <span class="source-line-no">111</span><span id="line-111">         */</span>
-<span class="source-line-no">112</span><span id="line-112">        KILOPONDMETER( new BigDecimal( "9.80665" ), "kpm" ),</span>
+<span class="source-line-no">112</span><span id="line-112">        KILOPONDMETER( new BigDecimal( "9.80665" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kpm", 1 ),</span>
 <span class="source-line-no">113</span><span id="line-113"></span>
 <span class="source-line-no">114</span><span id="line-114">        /**</span>
 <span class="source-line-no">115</span><span id="line-115">         *  &lt;p&gt;{@summary A Mega Joule.}&lt;/p&gt;</span>
 <span class="source-line-no">116</span><span id="line-116">         */</span>
-<span class="source-line-no">117</span><span id="line-117">        MEGAJOULE( BigDecimal.valueOf( 1_000_000L ), "MJ" ),</span>
+<span class="source-line-no">117</span><span id="line-117">        MEGAJOULE( BigDecimal.valueOf( 1_000_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "MJ", 3 ),</span>
 <span class="source-line-no">118</span><span id="line-118"></span>
 <span class="source-line-no">119</span><span id="line-119">        /**</span>
 <span class="source-line-no">120</span><span id="line-120">         *  &lt;p&gt;{@summary A Watt per hour.}&lt;/p&gt;</span>
 <span class="source-line-no">121</span><span id="line-121">         */</span>
-<span class="source-line-no">122</span><span id="line-122">        WATT_HOUR( JOULE.factor().multiply( HOUR.factor() ), "Wh" ),</span>
+<span class="source-line-no">122</span><span id="line-122">        WATT_HOUR( JOULE.factor().multiply( HOUR.factor() ).setScale( VALUE_SCALE, ROUNDING_MODE ), "Wh", 1 ),</span>
 <span class="source-line-no">123</span><span id="line-123"></span>
 <span class="source-line-no">124</span><span id="line-124">        /**</span>
 <span class="source-line-no">125</span><span id="line-125">         *  &lt;p&gt;{@summary A kilo Watt per hour.}&lt;/p&gt;</span>
 <span class="source-line-no">126</span><span id="line-126">         */</span>
-<span class="source-line-no">127</span><span id="line-127">        KILOWATT_HOUR( WATT_HOUR.factor().multiply( BigDecimal.valueOf( 1_000 ) ), "kWh" ),</span>
+<span class="source-line-no">127</span><span id="line-127">        KILOWATT_HOUR( WATT_HOUR.factor().multiply( BigDecimal.valueOf( 1_000 ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kWh", 1 ),</span>
 <span class="source-line-no">128</span><span id="line-128"></span>
 <span class="source-line-no">129</span><span id="line-129">        /**</span>
-<span class="source-line-no">130</span><span id="line-130">         *  &lt;p&gt;{@summary The energy equivalent of one kg TNT}. This is usually</span>
-<span class="source-line-no">131</span><span id="line-131">         *  used to rate the power of (nuclear) bombs or other explosives.&lt;/p&gt;</span>
-<span class="source-line-no">132</span><span id="line-132">         */</span>
-<span class="source-line-no">133</span><span id="line-133">        KILOGRAM_TNT( new BigDecimal( "4.184E+6" ), "kg(TNT)" ),</span>
-<span class="source-line-no">134</span><span id="line-134"></span>
-<span class="source-line-no">135</span><span id="line-135">        /**</span>
-<span class="source-line-no">136</span><span id="line-136">         *  &lt;p&gt;{@summary A Giga Joule.}&lt;/p&gt;</span>
+<span class="source-line-no">130</span><span id="line-130">         *  &lt;p&gt;{@summary A Mega Watt per hour.}&lt;/p&gt;</span>
+<span class="source-line-no">131</span><span id="line-131">         */</span>
+<span class="source-line-no">132</span><span id="line-132">        MEGAWATT_HOUR( KILOWATT_HOUR.factor().multiply( BigDecimal.valueOf( 1_000 ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "MWh", 3 ),</span>
+<span class="source-line-no">133</span><span id="line-133"></span>
+<span class="source-line-no">134</span><span id="line-134">        /**</span>
+<span class="source-line-no">135</span><span id="line-135">         *  &lt;p&gt;{@summary The energy equivalent of one kg TNT}. This is usually</span>
+<span class="source-line-no">136</span><span id="line-136">         *  used to rate the power of (nuclear) bombs or other explosives.&lt;/p&gt;</span>
 <span class="source-line-no">137</span><span id="line-137">         */</span>
-<span class="source-line-no">138</span><span id="line-138">        GIGAJOULE( BigDecimal.valueOf( 1_000_000_000L ), "GJ" ),</span>
+<span class="source-line-no">138</span><span id="line-138">        KILOGRAM_TNT( new BigDecimal( "4.184E+6" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kg(TNT)", 0 ),</span>
 <span class="source-line-no">139</span><span id="line-139"></span>
 <span class="source-line-no">140</span><span id="line-140">        /**</span>
-<span class="source-line-no">141</span><span id="line-141">         *  &lt;p&gt;{@summary A Tera Joule.}&lt;/p&gt;</span>
+<span class="source-line-no">141</span><span id="line-141">         *  &lt;p&gt;{@summary A Giga Joule.}&lt;/p&gt;</span>
 <span class="source-line-no">142</span><span id="line-142">         */</span>
-<span class="source-line-no">143</span><span id="line-143">        TERAJOULE( BigDecimal.valueOf( 1_000_000_000_000L ), "TJ" ),</span>
+<span class="source-line-no">143</span><span id="line-143">        GIGAJOULE( BigDecimal.valueOf( 1_000_000_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "GJ", 3 ),</span>
 <span class="source-line-no">144</span><span id="line-144"></span>
 <span class="source-line-no">145</span><span id="line-145">        /**</span>
-<span class="source-line-no">146</span><span id="line-146">         *  &lt;p&gt;{@summary The energy equivalent of one thousand tons of TNT}.</span>
-<span class="source-line-no">147</span><span id="line-147">         *  This is usually used to rate the power of (nuclear) bombs or other</span>
-<span class="source-line-no">148</span><span id="line-148">         *  explosives.&lt;/p&gt;</span>
-<span class="source-line-no">149</span><span id="line-149">         */</span>
-<span class="source-line-no">150</span><span id="line-150">        KILOTON_TNT( KILOGRAM_TNT.factor().multiply( KILOTON.factor() ), "kT(TNT)" ),</span>
-<span class="source-line-no">151</span><span id="line-151"></span>
-<span class="source-line-no">152</span><span id="line-152">        /**</span>
-<span class="source-line-no">153</span><span id="line-153">         *  &lt;p&gt;{@summary The energy equivalent of one million tons of TNT}.</span>
-<span class="source-line-no">154</span><span id="line-154">         *  This is usually used to rate the power of (nuclear) bombs or other</span>
-<span class="source-line-no">155</span><span id="line-155">         *  explosives.&lt;/p&gt;</span>
-<span class="source-line-no">156</span><span id="line-156">         */</span>
-<span class="source-line-no">157</span><span id="line-157">        MEGATON_TNT( KILOTON_TNT.factor().multiply( MEGATON.factor() ), "MT(TNT)" ),</span>
-<span class="source-line-no">158</span><span id="line-158"></span>
-<span class="source-line-no">159</span><span id="line-159">        /**</span>
-<span class="source-line-no">160</span><span id="line-160">         *  &lt;p&gt;{@summary A quad.}&lt;/p&gt;</span>
+<span class="source-line-no">146</span><span id="line-146">         *  &lt;p&gt;{@summary A Tera Joule.}&lt;/p&gt;</span>
+<span class="source-line-no">147</span><span id="line-147">         */</span>
+<span class="source-line-no">148</span><span id="line-148">        TERAJOULE( BigDecimal.valueOf( 1_000_000_000_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "TJ", 3 ),</span>
+<span class="source-line-no">149</span><span id="line-149"></span>
+<span class="source-line-no">150</span><span id="line-150">        /**</span>
+<span class="source-line-no">151</span><span id="line-151">         *  &lt;p&gt;{@summary The energy equivalent of one thousand tons of TNT}.</span>
+<span class="source-line-no">152</span><span id="line-152">         *  This is usually used to rate the power of (nuclear) bombs or other</span>
+<span class="source-line-no">153</span><span id="line-153">         *  explosives.&lt;/p&gt;</span>
+<span class="source-line-no">154</span><span id="line-154">         */</span>
+<span class="source-line-no">155</span><span id="line-155">        KILOTON_TNT( KILOGRAM_TNT.factor().multiply( KILOTON.factor() ), "kT(TNT)", 1 ),</span>
+<span class="source-line-no">156</span><span id="line-156"></span>
+<span class="source-line-no">157</span><span id="line-157">        /**</span>
+<span class="source-line-no">158</span><span id="line-158">         *  &lt;p&gt;{@summary The energy equivalent of one million tons of TNT}.</span>
+<span class="source-line-no">159</span><span id="line-159">         *  This is usually used to rate the power of (nuclear) bombs or other</span>
+<span class="source-line-no">160</span><span id="line-160">         *  explosives.&lt;/p&gt;</span>
 <span class="source-line-no">161</span><span id="line-161">         */</span>
-<span class="source-line-no">162</span><span id="line-162">        @SuppressWarnings( "FieldNamingConvention" )</span>
-<span class="source-line-no">163</span><span id="line-163">        QUAD( new BigDecimal( "1055.05585262E+15" ), "quad" ),</span>
-<span class="source-line-no">164</span><span id="line-164"></span>
-<span class="source-line-no">165</span><span id="line-165">        /**</span>
-<span class="source-line-no">166</span><span id="line-166">         *  &lt;p&gt;{@summary A foe (or a 'bethe').}&lt;/p&gt;</span>
-<span class="source-line-no">167</span><span id="line-167">         *  &lt;p&gt;A {@code foe} is used to express the large amount of energy</span>
-<span class="source-line-no">168</span><span id="line-168">         *  released by a supernova. An acronym for &amp;quot;[ten to the power of]</span>
-<span class="source-line-no">169</span><span id="line-169">         *  fifty-one ergs&amp;quot;, the term was introduced by Gerald E. Brown of</span>
-<span class="source-line-no">170</span><span id="line-170">         *  Stony Brook University in his work with Hans Bethe, because</span>
-<span class="source-line-no">171</span><span id="line-171">         *  &lt;cite&gt;&amp;quot;it came up often enough in our work&amp;quot;&lt;/cite&gt;.&lt;/p&gt;</span>
-<span class="source-line-no">172</span><span id="line-172">         *  &lt;p&gt;Without mentioning the foe, Steven Weinberg proposed in 2006</span>
-<span class="source-line-no">173</span><span id="line-173">         *  &amp;quot;a new unit called the bethe ({@code B})&amp;quot; with the same</span>
-<span class="source-line-no">174</span><span id="line-174">         *  value, to &amp;quot;&lt;i&gt;replace&lt;/i&gt;&amp;quot; it.&lt;/p&gt;</span>
-<span class="source-line-no">175</span><span id="line-175">         *  &lt;p&gt;This unit of measure is convenient because a supernova typically</span>
-<span class="source-line-no">176</span><span id="line-176">         *  releases about one {@code foe} of observable energy in a very short</span>
-<span class="source-line-no">177</span><span id="line-177">         *  period (which can be measured in seconds).&lt;/p&gt;</span>
-<span class="source-line-no">178</span><span id="line-178">         */</span>
-<span class="source-line-no">179</span><span id="line-179">        @SuppressWarnings( "FieldNamingConvention" )</span>
-<span class="source-line-no">180</span><span id="line-180">        FOE( new BigDecimal( "1E+44" ), "foe" ),</span>
-<span class="source-line-no">181</span><span id="line-181"></span>
-<span class="source-line-no">182</span><span id="line-182">        /**</span>
-<span class="source-line-no">183</span><span id="line-183">         *  &lt;p&gt;{@summary A bethe.}&lt;/p&gt;</span>
-<span class="source-line-no">184</span><span id="line-184">         *  &lt;p&gt;This is the same as</span>
-<span class="source-line-no">185</span><span id="line-185">         *  {@link #FOE foe}.&lt;/p&gt;</span>
-<span class="source-line-no">186</span><span id="line-186">         */</span>
-<span class="source-line-no">187</span><span id="line-187">        @SuppressWarnings( "FieldNamingConvention" )</span>
-<span class="source-line-no">188</span><span id="line-188">        BETHE( FOE.factor(), "B" );</span>
-<span class="source-line-no">189</span><span id="line-189"></span>
-<span class="source-line-no">190</span><span id="line-190">            /*------------------------*\</span>
-<span class="source-line-no">191</span><span id="line-191">        ====** Static Initialisations **=======================================</span>
-<span class="source-line-no">192</span><span id="line-192">            \*------------------------*/</span>
-<span class="source-line-no">193</span><span id="line-193">        static</span>
-<span class="source-line-no">194</span><span id="line-194">        {</span>
-<span class="source-line-no">195</span><span id="line-195">            for( final var unit : values() )</span>
-<span class="source-line-no">196</span><span id="line-196">            {</span>
-<span class="source-line-no">197</span><span id="line-197">                if( isNull( unit ) )</span>
-<span class="source-line-no">198</span><span id="line-198">                {</span>
-<span class="source-line-no">199</span><span id="line-199">                    //noinspection ProhibitedExceptionThrown</span>
-<span class="source-line-no">200</span><span id="line-200">                    throw new NullPointerException( """</span>
-<span class="source-line-no">201</span><span id="line-201">                    Unit "%s" is null!\</span>
-<span class="source-line-no">202</span><span id="line-202">                    """.formatted( unit.name() ) );</span>
-<span class="source-line-no">203</span><span id="line-203">                }</span>
-<span class="source-line-no">204</span><span id="line-204">            }</span>
-<span class="source-line-no">205</span><span id="line-205">        }</span>
-<span class="source-line-no">206</span><span id="line-206"></span>
-<span class="source-line-no">207</span><span id="line-207">            /*------------*\</span>
-<span class="source-line-no">208</span><span id="line-208">        ====** Attributes **===================================================</span>
-<span class="source-line-no">209</span><span id="line-209">            \*------------*/</span>
-<span class="source-line-no">210</span><span id="line-210">        /**</span>
-<span class="source-line-no">211</span><span id="line-211">         *  &lt;p&gt;{@summary The factor.}&lt;/p&gt;</span>
-<span class="source-line-no">212</span><span id="line-212">         */</span>
-<span class="source-line-no">213</span><span id="line-213">        private final BigDecimal m_Factor;</span>
-<span class="source-line-no">214</span><span id="line-214"></span>
-<span class="source-line-no">215</span><span id="line-215">        /**</span>
-<span class="source-line-no">216</span><span id="line-216">         *  &lt;p&gt;{@summary The default precision.}&lt;/p&gt;</span>
-<span class="source-line-no">217</span><span id="line-217">         */</span>
-<span class="source-line-no">218</span><span id="line-218">        private final int m_Precision;</span>
-<span class="source-line-no">219</span><span id="line-219"></span>
-<span class="source-line-no">220</span><span id="line-220">        /**</span>
-<span class="source-line-no">221</span><span id="line-221">         *  &lt;p&gt;{@summary The unit string.}&lt;/p&gt;</span>
-<span class="source-line-no">222</span><span id="line-222">         */</span>
-<span class="source-line-no">223</span><span id="line-223">        private final String m_UnitSymbol;</span>
-<span class="source-line-no">224</span><span id="line-224"></span>
-<span class="source-line-no">225</span><span id="line-225">            /*--------------*\</span>
-<span class="source-line-no">226</span><span id="line-226">        ====** Constructors **=================================================</span>
-<span class="source-line-no">227</span><span id="line-227">            \*--------------*/</span>
-<span class="source-line-no">228</span><span id="line-228">        /**</span>
-<span class="source-line-no">229</span><span id="line-229">         *  &lt;p&gt;{@summary Creates a new {@class} instance, with a default</span>
-<span class="source-line-no">230</span><span id="line-230">         *  precision of zero mantissa digits.}&lt;/p&gt;</span>
-<span class="source-line-no">231</span><span id="line-231">         *</span>
-<span class="source-line-no">232</span><span id="line-232">         *  @param  factor  The factor.</span>
-<span class="source-line-no">233</span><span id="line-233">         *  @param  unitSymbol    The unit symbol String.</span>
-<span class="source-line-no">234</span><span id="line-234">         */</span>
-<span class="source-line-no">235</span><span id="line-235">        private Unit( final BigDecimal factor, final String unitSymbol )</span>
-<span class="source-line-no">236</span><span id="line-236">        {</span>
-<span class="source-line-no">237</span><span id="line-237">            this( factor, unitSymbol, 0 );</span>
-<span class="source-line-no">238</span><span id="line-238">        }   //  Unit()</span>
-<span class="source-line-no">239</span><span id="line-239"></span>
-<span class="source-line-no">240</span><span id="line-240">        /**</span>
-<span class="source-line-no">241</span><span id="line-241">         *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
-<span class="source-line-no">242</span><span id="line-242">         *</span>
-<span class="source-line-no">243</span><span id="line-243">         *  @param  factor  The factor.</span>
-<span class="source-line-no">244</span><span id="line-244">         *  @param  unitSymbol    The unit symbol String.</span>
-<span class="source-line-no">245</span><span id="line-245">         *  @param  precision   The default precision.</span>
-<span class="source-line-no">246</span><span id="line-246">         */</span>
-<span class="source-line-no">247</span><span id="line-247">        private Unit( final BigDecimal factor, final String unitSymbol, final int precision )</span>
-<span class="source-line-no">248</span><span id="line-248">        {</span>
-<span class="source-line-no">249</span><span id="line-249">            m_Factor = factor.stripTrailingZeros();</span>
-<span class="source-line-no">250</span><span id="line-250">            m_UnitSymbol = unitSymbol;</span>
-<span class="source-line-no">251</span><span id="line-251">            m_Precision = precision;</span>
-<span class="source-line-no">252</span><span id="line-252">        }   //  Unit()</span>
-<span class="source-line-no">253</span><span id="line-253"></span>
-<span class="source-line-no">254</span><span id="line-254">            /*---------*\</span>
-<span class="source-line-no">255</span><span id="line-255">        ====** Methods **======================================================</span>
-<span class="source-line-no">256</span><span id="line-256">            \*---------*/</span>
-<span class="source-line-no">257</span><span id="line-257">        /**</span>
-<span class="source-line-no">258</span><span id="line-258">         *  {@inheritDoc}</span>
-<span class="source-line-no">259</span><span id="line-259">         */</span>
-<span class="source-line-no">260</span><span id="line-260">        @Override</span>
-<span class="source-line-no">261</span><span id="line-261">        @SuppressWarnings( "unchecked" )</span>
-<span class="source-line-no">262</span><span id="line-262">        public final Unit baseUnit() { return JOULE; }</span>
-<span class="source-line-no">263</span><span id="line-263"></span>
-<span class="source-line-no">264</span><span id="line-264">        /**</span>
-<span class="source-line-no">265</span><span id="line-265">         *  {@inheritDoc}</span>
-<span class="source-line-no">266</span><span id="line-266">         */</span>
-<span class="source-line-no">267</span><span id="line-267">        @Override</span>
-<span class="source-line-no">268</span><span id="line-268">        public final BigDecimal factor() { return m_Factor; }</span>
-<span class="source-line-no">269</span><span id="line-269"></span>
-<span class="source-line-no">270</span><span id="line-270">        /**</span>
-<span class="source-line-no">271</span><span id="line-271">         *  &lt;p&gt;{@summary Returns the {@code Energy} instance for the given unit</span>
-<span class="source-line-no">272</span><span id="line-272">         *  symbol.}&lt;/p&gt;</span>
-<span class="source-line-no">273</span><span id="line-273">         *</span>
-<span class="source-line-no">274</span><span id="line-274">         *  @param  unitSymbol  The unit symbol.</span>
-<span class="source-line-no">275</span><span id="line-275">         *  @return The respective instance.</span>
-<span class="source-line-no">276</span><span id="line-276">         *  @throws IllegalArgumentException    The given unit is unknown.</span>
-<span class="source-line-no">277</span><span id="line-277">         */</span>
-<span class="source-line-no">278</span><span id="line-278">        public static final Unit forUnit( final String unitSymbol ) throws IllegalArgumentException</span>
-<span class="source-line-no">279</span><span id="line-279">        {</span>
-<span class="source-line-no">280</span><span id="line-280">            requireNotEmptyArgument( unitSymbol, "unitSymbol" );</span>
-<span class="source-line-no">281</span><span id="line-281"></span>
-<span class="source-line-no">282</span><span id="line-282">            final var retValue = stream( values() )</span>
-<span class="source-line-no">283</span><span id="line-283">                .filter( v -&gt; v.unitSymbol().equals( unitSymbol ) )</span>
-<span class="source-line-no">284</span><span id="line-284">                .findFirst()</span>
-<span class="source-line-no">285</span><span id="line-285">                .orElseThrow( () -&gt; new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );</span>
-<span class="source-line-no">286</span><span id="line-286"></span>
-<span class="source-line-no">287</span><span id="line-287">            //---* Done *------------------------------------------------------</span>
-<span class="source-line-no">288</span><span id="line-288">            return retValue;</span>
-<span class="source-line-no">289</span><span id="line-289">        }   //  forUnit()</span>
-<span class="source-line-no">290</span><span id="line-290"></span>
-<span class="source-line-no">291</span><span id="line-291">        /**</span>
-<span class="source-line-no">292</span><span id="line-292">         *  {@inheritDoc}</span>
-<span class="source-line-no">293</span><span id="line-293">         */</span>
-<span class="source-line-no">294</span><span id="line-294">        @Override</span>
-<span class="source-line-no">295</span><span id="line-295">        public final int getPrecision() { return m_Precision; }</span>
+<span class="source-line-no">162</span><span id="line-162">        MEGATON_TNT( KILOTON_TNT.factor().multiply( MEGATON.factor() ), "MT(TNT)", 1 ),</span>
+<span class="source-line-no">163</span><span id="line-163"></span>
+<span class="source-line-no">164</span><span id="line-164">        /**</span>
+<span class="source-line-no">165</span><span id="line-165">         *  &lt;p&gt;{@summary A quad.}&lt;/p&gt;</span>
+<span class="source-line-no">166</span><span id="line-166">         */</span>
+<span class="source-line-no">167</span><span id="line-167">        @SuppressWarnings( "FieldNamingConvention" )</span>
+<span class="source-line-no">168</span><span id="line-168">        QUAD( new BigDecimal( "1055.05585262E+15" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "quad", 0 ),</span>
+<span class="source-line-no">169</span><span id="line-169"></span>
+<span class="source-line-no">170</span><span id="line-170">        /**</span>
+<span class="source-line-no">171</span><span id="line-171">         *  &lt;p&gt;{@summary A foe (or a 'bethe').}&lt;/p&gt;</span>
+<span class="source-line-no">172</span><span id="line-172">         *  &lt;p&gt;A {@code foe} is used to express the large amount of energy</span>
+<span class="source-line-no">173</span><span id="line-173">         *  released by a supernova. An acronym for &amp;quot;[ten to the power of]</span>
+<span class="source-line-no">174</span><span id="line-174">         *  fifty-one ergs&amp;quot;, the term was introduced by Gerald E. Brown of</span>
+<span class="source-line-no">175</span><span id="line-175">         *  Stony Brook University in his work with Hans Bethe, because</span>
+<span class="source-line-no">176</span><span id="line-176">         *  &lt;cite&gt;&amp;quot;it came up often enough in our work&amp;quot;&lt;/cite&gt;.&lt;/p&gt;</span>
+<span class="source-line-no">177</span><span id="line-177">         *  &lt;p&gt;Without mentioning the foe, Steven Weinberg proposed in 2006</span>
+<span class="source-line-no">178</span><span id="line-178">         *  &amp;quot;a new unit called the bethe ({@code B})&amp;quot; with the same</span>
+<span class="source-line-no">179</span><span id="line-179">         *  value, to &amp;quot;&lt;i&gt;replace&lt;/i&gt;&amp;quot; it.&lt;/p&gt;</span>
+<span class="source-line-no">180</span><span id="line-180">         *  &lt;p&gt;This unit of measure is convenient because a supernova typically</span>
+<span class="source-line-no">181</span><span id="line-181">         *  releases about one {@code foe} of observable energy in a very short</span>
+<span class="source-line-no">182</span><span id="line-182">         *  period (which can be measured in seconds).&lt;/p&gt;</span>
+<span class="source-line-no">183</span><span id="line-183">         */</span>
+<span class="source-line-no">184</span><span id="line-184">        @SuppressWarnings( "FieldNamingConvention" )</span>
+<span class="source-line-no">185</span><span id="line-185">        FOE( new BigDecimal( "1E+44" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "foe", 0 ),</span>
+<span class="source-line-no">186</span><span id="line-186"></span>
+<span class="source-line-no">187</span><span id="line-187">        /**</span>
+<span class="source-line-no">188</span><span id="line-188">         *  &lt;p&gt;{@summary A bethe.}&lt;/p&gt;</span>
+<span class="source-line-no">189</span><span id="line-189">         *  &lt;p&gt;This is the same as</span>
+<span class="source-line-no">190</span><span id="line-190">         *  {@link #FOE foe}.&lt;/p&gt;</span>
+<span class="source-line-no">191</span><span id="line-191">         */</span>
+<span class="source-line-no">192</span><span id="line-192">        @SuppressWarnings( "FieldNamingConvention" ) BETHE( FOE.factor(), "B", 0 );</span>
+<span class="source-line-no">193</span><span id="line-193"></span>
+<span class="source-line-no">194</span><span id="line-194">            /*------------------------*\</span>
+<span class="source-line-no">195</span><span id="line-195">        ====** Static Initialisations **=======================================</span>
+<span class="source-line-no">196</span><span id="line-196">            \*------------------------*/</span>
+<span class="source-line-no">197</span><span id="line-197">        static</span>
+<span class="source-line-no">198</span><span id="line-198">        {</span>
+<span class="source-line-no">199</span><span id="line-199">            for( final var unit : values() )</span>
+<span class="source-line-no">200</span><span id="line-200">            {</span>
+<span class="source-line-no">201</span><span id="line-201">                if( isNull( unit ) )</span>
+<span class="source-line-no">202</span><span id="line-202">                {</span>
+<span class="source-line-no">203</span><span id="line-203">                    //noinspection ProhibitedExceptionThrown</span>
+<span class="source-line-no">204</span><span id="line-204">                    throw new NullPointerException( """</span>
+<span class="source-line-no">205</span><span id="line-205">                    Unit "%s" is null!\</span>
+<span class="source-line-no">206</span><span id="line-206">                    """.formatted( unit.name() ) );</span>
+<span class="source-line-no">207</span><span id="line-207">                }</span>
+<span class="source-line-no">208</span><span id="line-208">            }</span>
+<span class="source-line-no">209</span><span id="line-209">        }</span>
+<span class="source-line-no">210</span><span id="line-210"></span>
+<span class="source-line-no">211</span><span id="line-211">            /*------------*\</span>
+<span class="source-line-no">212</span><span id="line-212">        ====** Attributes **===================================================</span>
+<span class="source-line-no">213</span><span id="line-213">            \*------------*/</span>
+<span class="source-line-no">214</span><span id="line-214">        /**</span>
+<span class="source-line-no">215</span><span id="line-215">         *  &lt;p&gt;{@summary The factor.}&lt;/p&gt;</span>
+<span class="source-line-no">216</span><span id="line-216">         */</span>
+<span class="source-line-no">217</span><span id="line-217">        private final BigDecimal m_Factor;</span>
+<span class="source-line-no">218</span><span id="line-218"></span>
+<span class="source-line-no">219</span><span id="line-219">        /**</span>
+<span class="source-line-no">220</span><span id="line-220">         *  &lt;p&gt;{@summary The default precision.}&lt;/p&gt;</span>
+<span class="source-line-no">221</span><span id="line-221">         */</span>
+<span class="source-line-no">222</span><span id="line-222">        private final int m_Precision;</span>
+<span class="source-line-no">223</span><span id="line-223"></span>
+<span class="source-line-no">224</span><span id="line-224">        /**</span>
+<span class="source-line-no">225</span><span id="line-225">         *  &lt;p&gt;{@summary The unit string.}&lt;/p&gt;</span>
+<span class="source-line-no">226</span><span id="line-226">         */</span>
+<span class="source-line-no">227</span><span id="line-227">        private final String m_UnitSymbol;</span>
+<span class="source-line-no">228</span><span id="line-228"></span>
+<span class="source-line-no">229</span><span id="line-229">            /*--------------*\</span>
+<span class="source-line-no">230</span><span id="line-230">        ====** Constructors **=================================================</span>
+<span class="source-line-no">231</span><span id="line-231">            \*--------------*/</span>
+<span class="source-line-no">232</span><span id="line-232">        /**</span>
+<span class="source-line-no">233</span><span id="line-233">         *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
+<span class="source-line-no">234</span><span id="line-234">         *</span>
+<span class="source-line-no">235</span><span id="line-235">         *  @param  factor  The factor.</span>
+<span class="source-line-no">236</span><span id="line-236">         *  @param  unitSymbol    The unit symbol String.</span>
+<span class="source-line-no">237</span><span id="line-237">         *  @param  precision   The default precision.</span>
+<span class="source-line-no">238</span><span id="line-238">         */</span>
+<span class="source-line-no">239</span><span id="line-239">        private Unit( final BigDecimal factor, final String unitSymbol, final int precision )</span>
+<span class="source-line-no">240</span><span id="line-240">        {</span>
+<span class="source-line-no">241</span><span id="line-241">            m_Factor = factor.stripTrailingZeros();</span>
+<span class="source-line-no">242</span><span id="line-242">            m_UnitSymbol = unitSymbol;</span>
+<span class="source-line-no">243</span><span id="line-243">            m_Precision = precision;</span>
+<span class="source-line-no">244</span><span id="line-244">        }   //  Unit()</span>
+<span class="source-line-no">245</span><span id="line-245"></span>
+<span class="source-line-no">246</span><span id="line-246">            /*---------*\</span>
+<span class="source-line-no">247</span><span id="line-247">        ====** Methods **======================================================</span>
+<span class="source-line-no">248</span><span id="line-248">            \*---------*/</span>
+<span class="source-line-no">249</span><span id="line-249">        /**</span>
+<span class="source-line-no">250</span><span id="line-250">         *  {@inheritDoc}</span>
+<span class="source-line-no">251</span><span id="line-251">         */</span>
+<span class="source-line-no">252</span><span id="line-252">        @Override</span>
+<span class="source-line-no">253</span><span id="line-253">        @SuppressWarnings( "unchecked" )</span>
+<span class="source-line-no">254</span><span id="line-254">        public final Unit baseUnit() { return JOULE; }</span>
+<span class="source-line-no">255</span><span id="line-255"></span>
+<span class="source-line-no">256</span><span id="line-256">        /**</span>
+<span class="source-line-no">257</span><span id="line-257">         *  {@inheritDoc}</span>
+<span class="source-line-no">258</span><span id="line-258">         */</span>
+<span class="source-line-no">259</span><span id="line-259">        @Override</span>
+<span class="source-line-no">260</span><span id="line-260">        public final BigDecimal factor() { return m_Factor; }</span>
+<span class="source-line-no">261</span><span id="line-261"></span>
+<span class="source-line-no">262</span><span id="line-262">        /**</span>
+<span class="source-line-no">263</span><span id="line-263">         *  &lt;p&gt;{@summary Returns the {@code Energy} instance for the given unit</span>
+<span class="source-line-no">264</span><span id="line-264">         *  symbol.}&lt;/p&gt;</span>
+<span class="source-line-no">265</span><span id="line-265">         *</span>
+<span class="source-line-no">266</span><span id="line-266">         *  @param  unitSymbol  The unit symbol.</span>
+<span class="source-line-no">267</span><span id="line-267">         *  @return The respective instance.</span>
+<span class="source-line-no">268</span><span id="line-268">         *  @throws IllegalArgumentException    The given unit is unknown.</span>
+<span class="source-line-no">269</span><span id="line-269">         */</span>
+<span class="source-line-no">270</span><span id="line-270">        public static final Unit forUnit( final String unitSymbol ) throws IllegalArgumentException</span>
+<span class="source-line-no">271</span><span id="line-271">        {</span>
+<span class="source-line-no">272</span><span id="line-272">            requireNotEmptyArgument( unitSymbol, "unitSymbol" );</span>
+<span class="source-line-no">273</span><span id="line-273"></span>
+<span class="source-line-no">274</span><span id="line-274">            final var retValue = stream( values() )</span>
+<span class="source-line-no">275</span><span id="line-275">                .filter( v -&gt; v.unitSymbol().equals( unitSymbol ) )</span>
+<span class="source-line-no">276</span><span id="line-276">                .findFirst()</span>
+<span class="source-line-no">277</span><span id="line-277">                .orElseThrow( () -&gt; new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );</span>
+<span class="source-line-no">278</span><span id="line-278"></span>
+<span class="source-line-no">279</span><span id="line-279">            //---* Done *------------------------------------------------------</span>
+<span class="source-line-no">280</span><span id="line-280">            return retValue;</span>
+<span class="source-line-no">281</span><span id="line-281">        }   //  forUnit()</span>
+<span class="source-line-no">282</span><span id="line-282"></span>
+<span class="source-line-no">283</span><span id="line-283">        /**</span>
+<span class="source-line-no">284</span><span id="line-284">         *  {@inheritDoc}</span>
+<span class="source-line-no">285</span><span id="line-285">         */</span>
+<span class="source-line-no">286</span><span id="line-286">        @Override</span>
+<span class="source-line-no">287</span><span id="line-287">        public final int getPrecision() { return m_Precision; }</span>
+<span class="source-line-no">288</span><span id="line-288"></span>
+<span class="source-line-no">289</span><span id="line-289">        /**</span>
+<span class="source-line-no">290</span><span id="line-290">         *  {@inheritDoc}</span>
+<span class="source-line-no">291</span><span id="line-291">         */</span>
+<span class="source-line-no">292</span><span id="line-292">        @Override</span>
+<span class="source-line-no">293</span><span id="line-293">        public final String unitSymbol() { return m_UnitSymbol; }</span>
+<span class="source-line-no">294</span><span id="line-294">    }</span>
+<span class="source-line-no">295</span><span id="line-295">    //  enum Unit</span>
 <span class="source-line-no">296</span><span id="line-296"></span>
-<span class="source-line-no">297</span><span id="line-297">        /**</span>
-<span class="source-line-no">298</span><span id="line-298">         *  {@inheritDoc}</span>
-<span class="source-line-no">299</span><span id="line-299">         */</span>
-<span class="source-line-no">300</span><span id="line-300">        @Override</span>
-<span class="source-line-no">301</span><span id="line-301">        public final String unitSymbol() { return m_UnitSymbol; }</span>
-<span class="source-line-no">302</span><span id="line-302">    }</span>
-<span class="source-line-no">303</span><span id="line-303">    //  enum Unit</span>
-<span class="source-line-no">304</span><span id="line-304"></span>
-<span class="source-line-no">305</span><span id="line-305">        /*------------------------*\</span>
-<span class="source-line-no">306</span><span id="line-306">    ====** Static Initialisations **===========================================</span>
-<span class="source-line-no">307</span><span id="line-307">        \*------------------------*/</span>
-<span class="source-line-no">308</span><span id="line-308">    /**</span>
-<span class="source-line-no">309</span><span id="line-309">     *  &lt;p&gt;{@summary The serial version UID for objects of this class:</span>
-<span class="source-line-no">310</span><span id="line-310">     *  {@value}.}&lt;/p&gt;</span>
-<span class="source-line-no">311</span><span id="line-311">     *</span>
-<span class="source-line-no">312</span><span id="line-312">     *  @hidden</span>
-<span class="source-line-no">313</span><span id="line-313">     */</span>
-<span class="source-line-no">314</span><span id="line-314">    @Serial</span>
-<span class="source-line-no">315</span><span id="line-315">    private static final long serialVersionUID = 1729884766468723788L;</span>
-<span class="source-line-no">316</span><span id="line-316"></span>
-<span class="source-line-no">317</span><span id="line-317">        /*--------------*\</span>
-<span class="source-line-no">318</span><span id="line-318">    ====** Constructors **=====================================================</span>
-<span class="source-line-no">319</span><span id="line-319">        \*--------------*/</span>
-<span class="source-line-no">320</span><span id="line-320">    /**</span>
-<span class="source-line-no">321</span><span id="line-321">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;&gt;</span>
-<span class="source-line-no">322</span><span id="line-322">     *</span>
-<span class="source-line-no">323</span><span id="line-323">     *  @param  dimension   The dimension.</span>
-<span class="source-line-no">324</span><span id="line-324">     *  @param  value   The value.</span>
-<span class="source-line-no">325</span><span id="line-325">     */</span>
-<span class="source-line-no">326</span><span id="line-326">    public Energy( final Unit dimension, final BigDecimal value )</span>
-<span class="source-line-no">327</span><span id="line-327">    {</span>
-<span class="source-line-no">328</span><span id="line-328">        //---* Daddy's performing the null check ... *-------------------------</span>
-<span class="source-line-no">329</span><span id="line-329">        //noinspection unchecked</span>
-<span class="source-line-no">330</span><span id="line-330">        super( dimension, value, DEFAULT_VALIDATOR );</span>
-<span class="source-line-no">331</span><span id="line-331">    }   //  Energy()</span>
-<span class="source-line-no">332</span><span id="line-332"></span>
-<span class="source-line-no">333</span><span id="line-333">    /**</span>
-<span class="source-line-no">334</span><span id="line-334">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;&gt;</span>
-<span class="source-line-no">335</span><span id="line-335">     *</span>
-<span class="source-line-no">336</span><span id="line-336">     *  @param  dimension   The dimension.</span>
-<span class="source-line-no">337</span><span id="line-337">     *  @param  value   The value; it must be possible to parse the given</span>
-<span class="source-line-no">338</span><span id="line-338">     *      String into a</span>
-<span class="source-line-no">339</span><span id="line-339">     *      {@link BigDecimal}.</span>
-<span class="source-line-no">340</span><span id="line-340">     *  @throws NumberFormatException   The provided value cannot be converted</span>
-<span class="source-line-no">341</span><span id="line-341">     *      into a {@code BigDecimal}.</span>
-<span class="source-line-no">342</span><span id="line-342">     */</span>
-<span class="source-line-no">343</span><span id="line-343">    public Energy( final Unit dimension, final String value ) throws NumberFormatException</span>
-<span class="source-line-no">344</span><span id="line-344">    {</span>
-<span class="source-line-no">345</span><span id="line-345">        //---* Daddy's performing the null check ... *-------------------------</span>
-<span class="source-line-no">346</span><span id="line-346">        //noinspection unchecked</span>
-<span class="source-line-no">347</span><span id="line-347">        super( dimension, value, DEFAULT_VALIDATOR );</span>
-<span class="source-line-no">348</span><span id="line-348">    }   //  Energy()</span>
-<span class="source-line-no">349</span><span id="line-349"></span>
-<span class="source-line-no">350</span><span id="line-350">    /**</span>
-<span class="source-line-no">351</span><span id="line-351">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;&gt;</span>
-<span class="source-line-no">352</span><span id="line-352">     *</span>
-<span class="source-line-no">353</span><span id="line-353">     *  @param  &lt;N&gt; The type of {@code value}.</span>
-<span class="source-line-no">354</span><span id="line-354">     *  @param  dimension   The dimension.</span>
-<span class="source-line-no">355</span><span id="line-355">     *  @param  value   The value.</span>
-<span class="source-line-no">356</span><span id="line-356">     */</span>
-<span class="source-line-no">357</span><span id="line-357">    public &lt;N extends Number&gt; Energy( final Unit dimension, final N value )</span>
-<span class="source-line-no">358</span><span id="line-358">    {</span>
-<span class="source-line-no">359</span><span id="line-359">        //---* Daddy's performing the null check ... *-------------------------</span>
-<span class="source-line-no">360</span><span id="line-360">        //noinspection unchecked</span>
-<span class="source-line-no">361</span><span id="line-361">        super( dimension, value, DEFAULT_VALIDATOR );</span>
-<span class="source-line-no">362</span><span id="line-362">    }   //  Energy()</span>
-<span class="source-line-no">363</span><span id="line-363"></span>
-<span class="source-line-no">364</span><span id="line-364">        /*---------*\</span>
-<span class="source-line-no">365</span><span id="line-365">    ====** Methods **==========================================================</span>
-<span class="source-line-no">366</span><span id="line-366">        \*---------*/</span>
-<span class="source-line-no">367</span><span id="line-367">    /**</span>
-<span class="source-line-no">368</span><span id="line-368">     *  {@inheritDoc}</span>
-<span class="source-line-no">369</span><span id="line-369">     */</span>
-<span class="source-line-no">370</span><span id="line-370">    @Override</span>
-<span class="source-line-no">371</span><span id="line-371">    public final Energy clone()</span>
-<span class="source-line-no">372</span><span id="line-372">    {</span>
-<span class="source-line-no">373</span><span id="line-373">        @SuppressWarnings( "cast" )</span>
-<span class="source-line-no">374</span><span id="line-374">        final var retValue = super.clone();</span>
-<span class="source-line-no">375</span><span id="line-375"></span>
-<span class="source-line-no">376</span><span id="line-376">        //---* Done *----------------------------------------------------------</span>
-<span class="source-line-no">377</span><span id="line-377">        return retValue;</span>
-<span class="source-line-no">378</span><span id="line-378">    }   //  clone()</span>
-<span class="source-line-no">379</span><span id="line-379">}</span>
-<span class="source-line-no">380</span><span id="line-380">//  class Energy</span>
-<span class="source-line-no">381</span><span id="line-381"></span>
-<span class="source-line-no">382</span><span id="line-382">/*</span>
-<span class="source-line-no">383</span><span id="line-383"> *  End of File</span>
-<span class="source-line-no">384</span><span id="line-384"> */</span>
+<span class="source-line-no">297</span><span id="line-297">        /*------------------------*\</span>
+<span class="source-line-no">298</span><span id="line-298">    ====** Static Initialisations **===========================================</span>
+<span class="source-line-no">299</span><span id="line-299">        \*------------------------*/</span>
+<span class="source-line-no">300</span><span id="line-300">    /**</span>
+<span class="source-line-no">301</span><span id="line-301">     *  &lt;p&gt;{@summary The serial version UID for objects of this class:</span>
+<span class="source-line-no">302</span><span id="line-302">     *  {@value}.}&lt;/p&gt;</span>
+<span class="source-line-no">303</span><span id="line-303">     *</span>
+<span class="source-line-no">304</span><span id="line-304">     *  @hidden</span>
+<span class="source-line-no">305</span><span id="line-305">     */</span>
+<span class="source-line-no">306</span><span id="line-306">    @Serial</span>
+<span class="source-line-no">307</span><span id="line-307">    private static final long serialVersionUID = 1729884766468723788L;</span>
+<span class="source-line-no">308</span><span id="line-308"></span>
+<span class="source-line-no">309</span><span id="line-309">        /*--------------*\</span>
+<span class="source-line-no">310</span><span id="line-310">    ====** Constructors **=====================================================</span>
+<span class="source-line-no">311</span><span id="line-311">        \*--------------*/</span>
+<span class="source-line-no">312</span><span id="line-312">    /**</span>
+<span class="source-line-no">313</span><span id="line-313">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
+<span class="source-line-no">314</span><span id="line-314">     *</span>
+<span class="source-line-no">315</span><span id="line-315">     *  @param  other   The other instance that will be copied.</span>
+<span class="source-line-no">316</span><span id="line-316">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">317</span><span id="line-317">     */</span>
+<span class="source-line-no">318</span><span id="line-318">    @SuppressWarnings( "unused" )</span>
+<span class="source-line-no">319</span><span id="line-319">    private Energy( final Energy other, final Unit dimension )</span>
+<span class="source-line-no">320</span><span id="line-320">    {</span>
+<span class="source-line-no">321</span><span id="line-321">        super( other, dimension );</span>
+<span class="source-line-no">322</span><span id="line-322">    }   //  Energy()</span>
+<span class="source-line-no">323</span><span id="line-323"></span>
+<span class="source-line-no">324</span><span id="line-324">    /**</span>
+<span class="source-line-no">325</span><span id="line-325">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;&gt;</span>
+<span class="source-line-no">326</span><span id="line-326">     *</span>
+<span class="source-line-no">327</span><span id="line-327">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">328</span><span id="line-328">     *  @param  value   The value.</span>
+<span class="source-line-no">329</span><span id="line-329">     */</span>
+<span class="source-line-no">330</span><span id="line-330">    public Energy( final Unit dimension, final BigDecimal value )</span>
+<span class="source-line-no">331</span><span id="line-331">    {</span>
+<span class="source-line-no">332</span><span id="line-332">        //---* Daddy's performing the null check ... *-------------------------</span>
+<span class="source-line-no">333</span><span id="line-333">        super( dimension, value, null );</span>
+<span class="source-line-no">334</span><span id="line-334">    }   //  Energy()</span>
+<span class="source-line-no">335</span><span id="line-335"></span>
+<span class="source-line-no">336</span><span id="line-336">    /**</span>
+<span class="source-line-no">337</span><span id="line-337">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;&gt;</span>
+<span class="source-line-no">338</span><span id="line-338">     *</span>
+<span class="source-line-no">339</span><span id="line-339">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">340</span><span id="line-340">     *  @param  value   The value; it must be possible to parse the given</span>
+<span class="source-line-no">341</span><span id="line-341">     *      String into a</span>
+<span class="source-line-no">342</span><span id="line-342">     *      {@link BigDecimal}.</span>
+<span class="source-line-no">343</span><span id="line-343">     *  @throws NumberFormatException   The provided value cannot be converted</span>
+<span class="source-line-no">344</span><span id="line-344">     *      into a {@code BigDecimal}.</span>
+<span class="source-line-no">345</span><span id="line-345">     */</span>
+<span class="source-line-no">346</span><span id="line-346">    public Energy( final Unit dimension, final String value ) throws NumberFormatException</span>
+<span class="source-line-no">347</span><span id="line-347">    {</span>
+<span class="source-line-no">348</span><span id="line-348">        //---* Daddy's performing the null check ... *-------------------------</span>
+<span class="source-line-no">349</span><span id="line-349">        super( dimension, value, null );</span>
+<span class="source-line-no">350</span><span id="line-350">    }   //  Energy()</span>
+<span class="source-line-no">351</span><span id="line-351"></span>
+<span class="source-line-no">352</span><span id="line-352">    /**</span>
+<span class="source-line-no">353</span><span id="line-353">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;&gt;</span>
+<span class="source-line-no">354</span><span id="line-354">     *</span>
+<span class="source-line-no">355</span><span id="line-355">     *  @param  &lt;N&gt; The type of {@code value}.</span>
+<span class="source-line-no">356</span><span id="line-356">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">357</span><span id="line-357">     *  @param  value   The value.</span>
+<span class="source-line-no">358</span><span id="line-358">     */</span>
+<span class="source-line-no">359</span><span id="line-359">    public &lt;N extends Number&gt; Energy( final Unit dimension, final N value )</span>
+<span class="source-line-no">360</span><span id="line-360">    {</span>
+<span class="source-line-no">361</span><span id="line-361">        //---* Daddy's performing the null check ... *-------------------------</span>
+<span class="source-line-no">362</span><span id="line-362">        super( dimension, value, null );</span>
+<span class="source-line-no">363</span><span id="line-363">    }   //  Energy()</span>
+<span class="source-line-no">364</span><span id="line-364"></span>
+<span class="source-line-no">365</span><span id="line-365">        /*---------*\</span>
+<span class="source-line-no">366</span><span id="line-366">    ====** Methods **==========================================================</span>
+<span class="source-line-no">367</span><span id="line-367">        \*---------*/</span>
+<span class="source-line-no">368</span><span id="line-368">    /**</span>
+<span class="source-line-no">369</span><span id="line-369">     *  {@inheritDoc}</span>
+<span class="source-line-no">370</span><span id="line-370">     */</span>
+<span class="source-line-no">371</span><span id="line-371">    @Override</span>
+<span class="source-line-no">372</span><span id="line-372">    public final Energy clone()</span>
+<span class="source-line-no">373</span><span id="line-373">    {</span>
+<span class="source-line-no">374</span><span id="line-374">        @SuppressWarnings( "cast" )</span>
+<span class="source-line-no">375</span><span id="line-375">        final var retValue = super.clone();</span>
+<span class="source-line-no">376</span><span id="line-376"></span>
+<span class="source-line-no">377</span><span id="line-377">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">378</span><span id="line-378">        return retValue;</span>
+<span class="source-line-no">379</span><span id="line-379">    }   //  clone()</span>
+<span class="source-line-no">380</span><span id="line-380">}</span>
+<span class="source-line-no">381</span><span id="line-381">//  class Energy</span>
+<span class="source-line-no">382</span><span id="line-382"></span>
+<span class="source-line-no">383</span><span id="line-383">/*</span>
+<span class="source-line-no">384</span><span id="line-384"> *  End of File</span>
+<span class="source-line-no">385</span><span id="line-385"> */</span>
 
 
 

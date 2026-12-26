@@ -67,12 +67,12 @@ public final class Pressure extends ValueBase<Unit,Pressure>
         /**
          *  <p>{@summary A milli Pascal.}</p>
          */
-        MILLI_PASCAL( new BigDecimal( "0.001" ), "mPa" ),
+        MILLI_PASCAL( new BigDecimal( "0.001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mPa" ),
 
         /**
          *  <p>{@summary One Pascal.}</p>
          */
-        PASCAL( BigDecimal.ONE, "Pa" ),
+        PASCAL( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "Pa" ),
 
         /**
          *  <p>{@summary Same as
@@ -91,7 +91,7 @@ public final class Pressure extends ValueBase<Unit,Pressure>
         /**
          *  <p>{@summary A hekto Pascal.}</p>
          */
-        HEKTO_PASCAL( BigDecimal.valueOf( 100L ), "hPa" ),
+        HEKTO_PASCAL( BigDecimal.valueOf( 100L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "hPa" ),
 
         /**
          *  <p>{@summary A milli bar; same as
@@ -103,7 +103,7 @@ public final class Pressure extends ValueBase<Unit,Pressure>
          *  <p>{@summary A Torr.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        TORR( new BigDecimal( "133.322368421" ), "Torr" ),
+        TORR( new BigDecimal( "133.322368421" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "Torr" ),
 
         /**
          *  <p>{@summary A mm of Mercury; same as
@@ -114,41 +114,41 @@ public final class Pressure extends ValueBase<Unit,Pressure>
         /**
          *  <p>{@summary An inch of Mercury.}</p>
          */
-        INCH_OF_MERCURY( new BigDecimal( "3386.3881578" ), "inHg" ),
+        INCH_OF_MERCURY( new BigDecimal( "3386.3881578" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "inHg" ),
 
         /**
          *  <p>{@summary A kilo Pascal.}</p>
          */
-        KILO_PASCAL( BigDecimal.valueOf( 1_000L ), "kPa" ),
+        KILO_PASCAL( BigDecimal.valueOf( 1_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kPa" ),
 
         /**
          *  <p>{@summary A psi.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        PSI( new BigDecimal( "6894.757293178" ), "psi" ),
+        PSI( new BigDecimal( "6894.757293178" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "psi" ),
 
         /**
          *  <p>{@summary A technical <i>atmosphere</i> (at).}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        AT( new BigDecimal( "98066.5" ), "at" ),
+        AT( new BigDecimal( "98066.5" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "at" ),
 
         /**
          *  <p>{@summary A <i>bar</i>.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        BAR( BigDecimal.valueOf( 100_000L ), "bar" ),
+        BAR( BigDecimal.valueOf( 100_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "bar" ),
 
         /**
          *  <p>{@summary A physical <i>atmosphere</i> (atm).}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        ATM( new BigDecimal( "101325.2738" ), "atm" ),
+        ATM( new BigDecimal( "101325.2738" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "atm" ),
 
         /**
          *  <p>{@summary A mega Pascal.}</p>
          */
-        MEGA_PASCAL( BigDecimal.valueOf( 1_000_000L ), "MPa" ),
+        MEGA_PASCAL( BigDecimal.valueOf( 1_000_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "MPa" ),
 
         /**
          *  <p>{@summary Same as
@@ -254,13 +254,24 @@ public final class Pressure extends ValueBase<Unit,Pressure>
     /**
      *  <p>{@summary {@constructor}}</p>
      *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Pressure( final Pressure other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Pressure()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
      *  @param  dimension   The dimension.
      *  @param  value   The value.
      */
     public Pressure( final Unit dimension, final BigDecimal value )
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  PressureValue()
 
     /**
@@ -275,8 +286,7 @@ public final class Pressure extends ValueBase<Unit,Pressure>
      */
     public Pressure( final Unit dimension, final String value ) throws NumberFormatException
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  PressureValue()
 
     /**
@@ -288,8 +298,7 @@ public final class Pressure extends ValueBase<Unit,Pressure>
      */
     public <N extends Number> Pressure( final Unit dimension, final N value )
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  PressureValue()
 
         /*---------*\

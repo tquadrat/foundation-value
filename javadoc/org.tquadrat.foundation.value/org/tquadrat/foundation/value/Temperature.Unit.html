@@ -12,6 +12,7 @@
 <meta name="keywords" content="m_ToKelvin">
 <meta name="keywords" content="m_Precision">
 <meta name="keywords" content="m_UnitSymbol">
+<meta name="keywords" content="m_Validation">
 <meta name="keywords" content="values()">
 <meta name="keywords" content="valueOf()">
 <meta name="keywords" content="baseUnit()">
@@ -21,6 +22,7 @@
 <meta name="keywords" content="toString()">
 <meta name="keywords" content="unitSymbol()">
 <meta name="keywords" content="forUnit()">
+<meta name="keywords" content="validateAbsoluteZero()">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/jquery-ui.min.css">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/stylesheet.css">
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
@@ -33,7 +35,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.17 API</p></div>      <p>Build: 2026-12-25T11:53:29.959797487Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.17 API</p></div>      <p>Build: 2026-12-26T16:33:29.129205665Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -93,12 +95,12 @@ loadScripts(document, 'script');</script>
 <li><a href="#m_ToKelvin" tabindex="0">m_ToKelvin</a></li>
 <li><a href="#m_Precision" tabindex="0">m_Precision</a></li>
 <li><a href="#m_UnitSymbol" tabindex="0">m_UnitSymbol</a></li>
+<li><a href="#m_Validation" tabindex="0">m_Validation</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(java.util.function.UnaryOperator,java.util.function.UnaryOperator,java.lang.String)" tabindex="0">Unit(UnaryOperator, UnaryOperator, String)</a></li>
-<li><a href="#%3Cinit%3E(java.util.function.UnaryOperator,java.util.function.UnaryOperator,java.lang.String,int)" tabindex="0">Unit(UnaryOperator, UnaryOperator, String, int)</a></li>
+<li><a href="#%3Cinit%3E(java.util.function.UnaryOperator,java.util.function.UnaryOperator,java.lang.String,int,java.util.function.Predicate)" tabindex="0">Unit(UnaryOperator, UnaryOperator, String, int, Predicate)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -112,6 +114,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 <li><a href="#unitSymbol()" tabindex="0">unitSymbol()</a></li>
 <li><a href="#forUnit(java.lang.String)" tabindex="0">forUnit(String)</a></li>
+<li><a href="#validateAbsoluteZero(java.math.BigDecimal)" tabindex="0">validateAbsoluteZero(BigDecimal)</a></li>
 </ol>
 </li>
 </ol>
@@ -137,10 +140,10 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: Temperature.java 1355 2026-12-21 23:51:14Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: Temperature.java 1360 2026-12-25 17:23:50Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
-</span><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.html#line-73">Temperature.Unit</a></span>
+</span><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.html#line-74">Temperature.Unit</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a>&gt;
 implements <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></span></div>
 <div class="block"><p>The various instances of temperature units &hellip;</p></div>
@@ -148,7 +151,7 @@ implements <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquad
 <dt><span class="simpleTagLabel">Author:</span></dt>
   <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: Temperature.java 1355 2026-12-21 23:51:14Z tquadrat $</dd>
+<dd>$Id: Temperature.java 1360 2026-12-25 17:23:50Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.25.17</dd>
 
@@ -235,7 +238,7 @@ implements <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquad
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</code></div>
+<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#m_FromKelvin" class="member-name-link">m_FromKelvin</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">The conversion for the given value from Kelvin to this
@@ -246,7 +249,7 @@ unit.</div>
 <div class="col-last odd-row-color">
 <div class="block">The default precision.</div>
 </div>
-<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</code></div>
+<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#m_ToKelvin" class="member-name-link">m_ToKelvin</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">The conversion for the given value from this unit to
@@ -256,6 +259,11 @@ Kelvin.</div>
 <div class="col-second odd-row-color"><code><a href="#m_UnitSymbol" class="member-name-link">m_UnitSymbol</a></code></div>
 <div class="col-last odd-row-color">
 <div class="block">The unit string.</div>
+</div>
+<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#m_Validation" class="member-name-link">m_Validation</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The unit specific validation.</div>
 </div>
 </div>
 <div class="inherited-list">
@@ -273,19 +281,12 @@ Kelvin.</div>
 <div class="table-header col-second">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>private </code></div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.function.UnaryOperator,java.util.function.UnaryOperator,java.lang.String)" class="member-name-link">Unit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;fromKelvin,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;toKelvin,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Creates a new <code>Unit</code> instance, with a default
-precision of zero mantissa digits.</div>
-</div>
-<div class="col-first odd-row-color"><code>private </code></div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.util.function.UnaryOperator,java.util.function.UnaryOperator,java.lang.String,int)" class="member-name-link">Unit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;fromKelvin,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.function.UnaryOperator,java.util.function.UnaryOperator,java.lang.String,int,java.util.function.Predicate)" class="member-name-link">Unit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;fromKelvin,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;toKelvin,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol,
- int&nbsp;precision)</code></div>
-<div class="col-last odd-row-color">
+ int&nbsp;precision,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;validation)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Creates a new instance of <code>Unit</code>.</div>
 </div>
 </div>
@@ -326,14 +327,20 @@ symbol.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unitSymbol()" class="member-name-link">unitSymbol</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"></div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#validateAbsoluteZero(java.math.BigDecimal)" class="member-name-link">validateAbsoluteZero</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Validates whether the given value is above absolute
+0.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a>[]</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#values()" class="member-name-link">values</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a>[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#values()" class="member-name-link">values</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </div>
@@ -364,7 +371,7 @@ the order they are declared.</div>
 <section class="detail" id="KELVIN">
 <h3>KELVIN</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-84">KELVIN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-85">KELVIN</a></span></div>
 <div class="block"><p>Kelvin.</p></div>
 </div>
 </section>
@@ -373,7 +380,7 @@ the order they are declared.</div>
 <section class="detail" id="CELSIUS">
 <h3>CELSIUS</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-98">CELSIUS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-99">CELSIUS</a></span></div>
 <div class="block"><p>Celsius.</p></div>
 </div>
 </section>
@@ -382,7 +389,7 @@ the order they are declared.</div>
 <section class="detail" id="FAHRENHEIT">
 <h3>FAHRENHEIT</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-119">FAHRENHEIT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-125">FAHRENHEIT</a></span></div>
 <div class="block"><p>Fahrenheit</p></div>
 </div>
 </section>
@@ -391,7 +398,7 @@ the order they are declared.</div>
 <section class="detail" id="RANKINE">
 <h3>RANKINE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-140">RANKINE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-151">RANKINE</a></span></div>
 <div class="block"><p>Rankine.</p></div>
 </div>
 </section>
@@ -400,7 +407,7 @@ the order they are declared.</div>
 <section class="detail" id="DELISLE">
 <h3>DELISLE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-161">DELISLE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-177">DELISLE</a></span></div>
 <div class="block"><p>Delisle.</p></div>
 </div>
 </section>
@@ -409,7 +416,7 @@ the order they are declared.</div>
 <section class="detail" id="REAUMUR">
 <h3>REAUMUR</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-182">REAUMUR</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-203">REAUMUR</a></span></div>
 <div class="block"><p>Réaumur.</p></div>
 </div>
 </section>
@@ -418,7 +425,7 @@ the order they are declared.</div>
 <section class="detail" id="NEWTON">
 <h3>NEWTON</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-206">NEWTON</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-232">NEWTON</a></span></div>
 <div class="block"><p>Newton.</p>
 <p>Yes, there is really a unit &quot;<i>Newton</i>&quot; for
 temperatures! It was introduced by Isaac Newton at the beginning of
@@ -430,7 +437,7 @@ the 18<sup>th</sup> century, but was not well established.</p></div>
 <section class="detail" id="RØMER">
 <h3>RØMER</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-227">RØMER</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-258">RØMER</a></span></div>
 <div class="block"><p>Rømer.</p></div>
 </div>
 </section>
@@ -447,7 +454,7 @@ the 18<sup>th</sup> century, but was not well established.</p></div>
 <section class="detail" id="m_FromKelvin">
 <h3>m_FromKelvin</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-253">m_FromKelvin</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-289">m_FromKelvin</a></span></div>
 <div class="block"><p>The conversion for the given value from Kelvin to this
 unit.</p></div>
 </div>
@@ -457,7 +464,7 @@ unit.</p></div>
 <section class="detail" id="m_ToKelvin">
 <h3>m_ToKelvin</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-259">m_ToKelvin</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-295">m_ToKelvin</a></span></div>
 <div class="block"><p>The conversion for the given value from this unit to
 Kelvin.</p></div>
 </div>
@@ -467,7 +474,7 @@ Kelvin.</p></div>
 <section class="detail" id="m_Precision">
 <h3>m_Precision</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-264">m_Precision</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-300">m_Precision</a></span></div>
 <div class="block"><p>The default precision.</p></div>
 </div>
 </section>
@@ -476,8 +483,17 @@ Kelvin.</p></div>
 <section class="detail" id="m_UnitSymbol">
 <h3>m_UnitSymbol</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-269">m_UnitSymbol</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-305">m_UnitSymbol</a></span></div>
 <div class="block"><p>The unit string.</p></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="m_Validation">
+<h3>m_Validation</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-310">m_Validation</a></span></div>
+<div class="block"><p>The unit specific validation.</p></div>
 </div>
 </section>
 </li>
@@ -490,31 +506,14 @@ Kelvin.</p></div>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.util.function.UnaryOperator,java.util.function.UnaryOperator,java.lang.String)">
+<section class="detail" id="&lt;init&gt;(java.util.function.UnaryOperator,java.util.function.UnaryOperator,java.lang.String,int,java.util.function.Predicate)">
 <h3>Unit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-282">Unit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;fromKelvin,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;toKelvin,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</span></div>
-<div class="block"><p>Creates a new <code>Unit</code> instance, with a default
-precision of zero mantissa digits.</p></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>fromKelvin</code> - The conversion from Kelvin.</dd>
-<dd><code>toKelvin</code> - The conversion to Kelvin.</dd>
-<dd><code>unitSymbol</code> - The unit symbol String.</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="&lt;init&gt;(java.util.function.UnaryOperator,java.util.function.UnaryOperator,java.lang.String,int)">
-<h3>Unit</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-295">Unit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;fromKelvin,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-327">Unit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;fromKelvin,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;toKelvin,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol,
- int&nbsp;precision)</span></div>
+ int&nbsp;precision,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;validation)</span></div>
 <div class="block"><p>Creates a new instance of <code>Unit</code>.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -522,6 +521,7 @@ precision of zero mantissa digits.</p></div>
 <dd><code>toKelvin</code> - The conversion to Kelvin.</dd>
 <dd><code>unitSymbol</code> - The unit symbol String.</dd>
 <dd><code>precision</code> - The default precision.</dd>
+<dd><code>validation</code> - The unit specific validation.</dd>
 </dl>
 </div>
 </section>
@@ -538,7 +538,7 @@ precision of zero mantissa digits.</p></div>
 <section class="detail" id="values()">
 <h3>values</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-73">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-74">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -552,7 +552,7 @@ the order they are declared.</div>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-73">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-74">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -573,7 +573,7 @@ not permitted.)</div>
 <section class="detail" id="baseUnit()">
 <h3>baseUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-309">baseUnit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-342">baseUnit</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#baseUnit()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">baseUnit</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>
@@ -585,7 +585,7 @@ not permitted.)</div>
 <section class="detail" id="fromBase()">
 <h3>fromBase</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-316">fromBase</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-349">fromBase</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#fromBase()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">fromBase</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>
@@ -597,7 +597,7 @@ not permitted.)</div>
 <section class="detail" id="getPrecision()">
 <h3>getPrecision</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-322">getPrecision</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-355">getPrecision</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#getPrecision()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">getPrecision</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>
@@ -609,7 +609,7 @@ not permitted.)</div>
 <section class="detail" id="toBase()">
 <h3>toBase</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-328">toBase</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-361">toBase</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#toBase()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">toBase</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>
@@ -621,7 +621,7 @@ not permitted.)</div>
 <section class="detail" id="toString()">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-334">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-368">toString</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#toString()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">toString</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>
@@ -635,7 +635,7 @@ not permitted.)</div>
 <section class="detail" id="unitSymbol()">
 <h3>unitSymbol</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-346">unitSymbol</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-380">unitSymbol</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#unitSymbol()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">unitSymbol</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>
@@ -647,7 +647,7 @@ not permitted.)</div>
 <section class="detail" id="forUnit(java.lang.String)">
 <h3>forUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-357">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</span>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Temperature.Unit.html" title="enum class in org.tquadrat.foundation.value">Temperature.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-391">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</span>
                                       throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
 <div class="block"><p>Returns the <code>Unit</code> instance for the given unit
 symbol.</p></div>
@@ -658,6 +658,23 @@ symbol.</p></div>
 <dd>The respective instance.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - The given unit is unknown.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="validateAbsoluteZero(java.math.BigDecimal)">
+<h3>validateAbsoluteZero</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Temperature.Unit.html#line-412">validateAbsoluteZero</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</span></div>
+<div class="block"><p>Validates whether the given value is above absolute
+0.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - The value to test.</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if the temperature value is above or at least equal
+    to absolute 0, <code>false</code> otherwise.</dd>
 </dl>
 </div>
 </section>

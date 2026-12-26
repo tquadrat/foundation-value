@@ -92,7 +92,7 @@
 <span class="source-line-no">079</span><span id="line-79">        /**</span>
 <span class="source-line-no">080</span><span id="line-80">         *  &lt;p&gt;{@summary A cubic millimeter.}&lt;/p&gt;</span>
 <span class="source-line-no">081</span><span id="line-81">         */</span>
-<span class="source-line-no">082</span><span id="line-82">        CUBIC_MILLIMETER( MILLIMETER.factor().pow( 3, VALUE_MATH_CONTEXT ), "mm^3" )</span>
+<span class="source-line-no">082</span><span id="line-82">        CUBIC_MILLIMETER( MILLIMETER.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mm^3", 0 )</span>
 <span class="source-line-no">083</span><span id="line-83">        {</span>
 <span class="source-line-no">084</span><span id="line-84">            /**</span>
 <span class="source-line-no">085</span><span id="line-85">             *  {@inheritDoc}</span>
@@ -104,12 +104,12 @@
 <span class="source-line-no">091</span><span id="line-91">        /**</span>
 <span class="source-line-no">092</span><span id="line-92">         *  &lt;p&gt;{@summary A micro liter.}&lt;/p&gt;</span>
 <span class="source-line-no">093</span><span id="line-93">         */</span>
-<span class="source-line-no">094</span><span id="line-94">        MICRO_LITER( CUBIC_MILLIMETER.factor(), "µl" ),</span>
+<span class="source-line-no">094</span><span id="line-94">        MICRO_LITER( CUBIC_MILLIMETER.factor(), "µl", 0 ),</span>
 <span class="source-line-no">095</span><span id="line-95"></span>
 <span class="source-line-no">096</span><span id="line-96">        /**</span>
 <span class="source-line-no">097</span><span id="line-97">         *  &lt;p&gt;{@summary A cubic centimeter.}&lt;/p&gt;</span>
 <span class="source-line-no">098</span><span id="line-98">         */</span>
-<span class="source-line-no">099</span><span id="line-99">        CUBIC_CENTIMETER( CENTIMETER.factor().pow( 3, VALUE_MATH_CONTEXT ), "cm^3" )</span>
+<span class="source-line-no">099</span><span id="line-99">        CUBIC_CENTIMETER( CENTIMETER.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "cm^3", 0 )</span>
 <span class="source-line-no">100</span><span id="line-100">        {</span>
 <span class="source-line-no">101</span><span id="line-101">            /**</span>
 <span class="source-line-no">102</span><span id="line-102">             *  {@inheritDoc}</span>
@@ -121,17 +121,17 @@
 <span class="source-line-no">108</span><span id="line-108">        /**</span>
 <span class="source-line-no">109</span><span id="line-109">         *  &lt;p&gt;{@summary A milliliter.}&lt;/p&gt;</span>
 <span class="source-line-no">110</span><span id="line-110">         */</span>
-<span class="source-line-no">111</span><span id="line-111">        MILLI_LITER( CUBIC_CENTIMETER.factor(), "ml" ),</span>
+<span class="source-line-no">111</span><span id="line-111">        MILLI_LITER( CUBIC_CENTIMETER.factor(), "ml", 1 ),</span>
 <span class="source-line-no">112</span><span id="line-112"></span>
 <span class="source-line-no">113</span><span id="line-113">        /**</span>
 <span class="source-line-no">114</span><span id="line-114">         *  &lt;p&gt;{@summary A centiliter.}&lt;/p&gt;</span>
 <span class="source-line-no">115</span><span id="line-115">         */</span>
-<span class="source-line-no">116</span><span id="line-116">        CENTI_LITER( new BigDecimal( "0.00001" ), "cl" ),</span>
+<span class="source-line-no">116</span><span id="line-116">        CENTI_LITER( new BigDecimal( "0.00001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "cl", 0 ),</span>
 <span class="source-line-no">117</span><span id="line-117"></span>
 <span class="source-line-no">118</span><span id="line-118">        /**</span>
 <span class="source-line-no">119</span><span id="line-119">         *  &lt;p&gt;{@summary A cubic inch.}&lt;/p&gt;</span>
 <span class="source-line-no">120</span><span id="line-120">         */</span>
-<span class="source-line-no">121</span><span id="line-121">        CUBIC_INCH( INCH.factor().pow( 3, VALUE_MATH_CONTEXT ), "in^3",1 )</span>
+<span class="source-line-no">121</span><span id="line-121">        CUBIC_INCH( INCH.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "in^3",1 )</span>
 <span class="source-line-no">122</span><span id="line-122">        {</span>
 <span class="source-line-no">123</span><span id="line-123">            /**</span>
 <span class="source-line-no">124</span><span id="line-124">             *  {@inheritDoc}</span>
@@ -143,22 +143,22 @@
 <span class="source-line-no">130</span><span id="line-130">        /**</span>
 <span class="source-line-no">131</span><span id="line-131">         *  &lt;p&gt;{@summary An imperial fluid ounce.}&lt;/p&gt;</span>
 <span class="source-line-no">132</span><span id="line-132">         */</span>
-<span class="source-line-no">133</span><span id="line-133">        FLUID_OUNCE_IMPERIAL( new BigDecimal( "0.0000284130625" ), "floz" ),</span>
+<span class="source-line-no">133</span><span id="line-133">        FLUID_OUNCE_IMPERIAL( new BigDecimal( "0.0000284130625" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "floz", 1 ),</span>
 <span class="source-line-no">134</span><span id="line-134"></span>
 <span class="source-line-no">135</span><span id="line-135">        /**</span>
 <span class="source-line-no">136</span><span id="line-136">         *  &lt;p&gt;{@summary A deciliter.}&lt;/p&gt;</span>
 <span class="source-line-no">137</span><span id="line-137">         */</span>
-<span class="source-line-no">138</span><span id="line-138">        DECI_LITER( new BigDecimal( "0.0001" ), "dl" ),</span>
+<span class="source-line-no">138</span><span id="line-138">        DECI_LITER( new BigDecimal( "0.0001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "dl", 0 ),</span>
 <span class="source-line-no">139</span><span id="line-139"></span>
 <span class="source-line-no">140</span><span id="line-140">        /**</span>
 <span class="source-line-no">141</span><span id="line-141">         *  &lt;p&gt;{@summary A pint liquid imperial.}&lt;/p&gt;</span>
 <span class="source-line-no">142</span><span id="line-142">         */</span>
-<span class="source-line-no">143</span><span id="line-143">        PINT_LIQUID_IMPERIAL( new BigDecimal( "0.00056826128524935" ), "pt",1 ),</span>
+<span class="source-line-no">143</span><span id="line-143">        PINT_LIQUID_IMPERIAL( new BigDecimal( "0.00056826128524935" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "pt",1 ),</span>
 <span class="source-line-no">144</span><span id="line-144"></span>
 <span class="source-line-no">145</span><span id="line-145">        /**</span>
 <span class="source-line-no">146</span><span id="line-146">         *  &lt;p&gt;{@summary A cubic decimeter.}&lt;/p&gt;</span>
 <span class="source-line-no">147</span><span id="line-147">         */</span>
-<span class="source-line-no">148</span><span id="line-148">        CUBIC_DECIMETER( DECIMETER.factor().pow( 3, VALUE_MATH_CONTEXT ), "dm^3",1 )</span>
+<span class="source-line-no">148</span><span id="line-148">        CUBIC_DECIMETER( DECIMETER.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "dm^3",1 )</span>
 <span class="source-line-no">149</span><span id="line-149">        {</span>
 <span class="source-line-no">150</span><span id="line-150">            /**</span>
 <span class="source-line-no">151</span><span id="line-151">             *  {@inheritDoc}</span>
@@ -170,375 +170,376 @@
 <span class="source-line-no">157</span><span id="line-157">        /**</span>
 <span class="source-line-no">158</span><span id="line-158">         *  &lt;p&gt;{@summary A litre.}&lt;/p&gt;</span>
 <span class="source-line-no">159</span><span id="line-159">         */</span>
-<span class="source-line-no">160</span><span id="line-160">        LITER( CUBIC_DECIMETER.factor(), "l",1 ),</span>
-<span class="source-line-no">161</span><span id="line-161"></span>
-<span class="source-line-no">162</span><span id="line-162">        /**</span>
-<span class="source-line-no">163</span><span id="line-163">         *  &lt;p&gt;{@summary A bucket (&amp;quot;Eimer&amp;quot; in German).} Obviously,</span>
-<span class="source-line-no">164</span><span id="line-164">         *  this is not an official unit for a volume, but it is used quit</span>
-<span class="source-line-no">165</span><span id="line-165">         *  often on a colloquial basis in Germany and other German-speaking</span>
-<span class="source-line-no">166</span><span id="line-166">         *  countries to describe an amount of about 10&amp;nbsp;litres.&lt;/p&gt;</span>
-<span class="source-line-no">167</span><span id="line-167">         */</span>
-<span class="source-line-no">168</span><span id="line-168">        BUCKET( LITER.factor().multiply( BigDecimal.TEN ), "Eimer" ),</span>
-<span class="source-line-no">169</span><span id="line-169"></span>
-<span class="source-line-no">170</span><span id="line-170">        /**</span>
-<span class="source-line-no">171</span><span id="line-171">         *  &lt;p&gt;{@summary A US (liquid) gallon.}&lt;/p&gt;</span>
-<span class="source-line-no">172</span><span id="line-172">         */</span>
-<span class="source-line-no">173</span><span id="line-173">        US_GALLON( new BigDecimal( "0.003785411784" ), "USGallon",1 )</span>
-<span class="source-line-no">174</span><span id="line-174">        {</span>
-<span class="source-line-no">175</span><span id="line-175">            /**</span>
-<span class="source-line-no">176</span><span id="line-176">             *  {@inheritDoc}</span>
-<span class="source-line-no">177</span><span id="line-177">             */</span>
-<span class="source-line-no">178</span><span id="line-178">            @Override</span>
-<span class="source-line-no">179</span><span id="line-179">            public final String unitSymbolForPrinting() { return "US Gallon"; }</span>
-<span class="source-line-no">180</span><span id="line-180">        },</span>
-<span class="source-line-no">181</span><span id="line-181"></span>
-<span class="source-line-no">182</span><span id="line-182">        /**</span>
-<span class="source-line-no">183</span><span id="line-183">         *  &lt;p&gt;{@summary An imperial gallon.}&lt;/p&gt;</span>
-<span class="source-line-no">184</span><span id="line-184">         */</span>
-<span class="source-line-no">185</span><span id="line-185">        GALLON( new BigDecimal( "0.00454609" ), "gal",1 ),</span>
-<span class="source-line-no">186</span><span id="line-186"></span>
-<span class="source-line-no">187</span><span id="line-187">        /**</span>
-<span class="source-line-no">188</span><span id="line-188">         *  &lt;p&gt;{@summary A cubic foot.}&lt;/p&gt;</span>
-<span class="source-line-no">189</span><span id="line-189">         */</span>
-<span class="source-line-no">190</span><span id="line-190">        CUBIC_FOOT( FOOT.factor().pow( 3, VALUE_MATH_CONTEXT ), "ft^3" )</span>
-<span class="source-line-no">191</span><span id="line-191">        {</span>
-<span class="source-line-no">192</span><span id="line-192">            /**</span>
-<span class="source-line-no">193</span><span id="line-193">             *  {@inheritDoc}</span>
-<span class="source-line-no">194</span><span id="line-194">             */</span>
-<span class="source-line-no">195</span><span id="line-195">            @Override</span>
-<span class="source-line-no">196</span><span id="line-196">            public final String unitSymbolForPrinting() { return "ft³"; }</span>
-<span class="source-line-no">197</span><span id="line-197">        },</span>
-<span class="source-line-no">198</span><span id="line-198"></span>
-<span class="source-line-no">199</span><span id="line-199">        /**</span>
-<span class="source-line-no">200</span><span id="line-200">         *  &lt;p&gt;{@summary A hekto litre.}&lt;/p&gt;</span>
-<span class="source-line-no">201</span><span id="line-201">         */</span>
-<span class="source-line-no">202</span><span id="line-202">        HEKTO_LITER( new BigDecimal( "0.1" ), "hl",1 ),</span>
-<span class="source-line-no">203</span><span id="line-203"></span>
-<span class="source-line-no">204</span><span id="line-204">        /**</span>
-<span class="source-line-no">205</span><span id="line-205">         *  &lt;p&gt;{@summary A barrel as used for mineral oil.}&lt;/p&gt;</span>
-<span class="source-line-no">206</span><span id="line-206">         */</span>
-<span class="source-line-no">207</span><span id="line-207">        BARREL_OIL( new BigDecimal( "0.158987294928" ), "barrel(oil)" )</span>
-<span class="source-line-no">208</span><span id="line-208">        {</span>
-<span class="source-line-no">209</span><span id="line-209">            /**</span>
-<span class="source-line-no">210</span><span id="line-210">             *  {@inheritDoc}</span>
-<span class="source-line-no">211</span><span id="line-211">             */</span>
-<span class="source-line-no">212</span><span id="line-212">            @Override</span>
-<span class="source-line-no">213</span><span id="line-213">            public final String unitSymbolForPrinting() { return "barrel (oil)"; }</span>
-<span class="source-line-no">214</span><span id="line-214">        },</span>
-<span class="source-line-no">215</span><span id="line-215"></span>
-<span class="source-line-no">216</span><span id="line-216">        /**</span>
-<span class="source-line-no">217</span><span id="line-217">         *  &lt;p&gt;{@summary An imperial barrel.}&lt;/p&gt;</span>
-<span class="source-line-no">218</span><span id="line-218">         */</span>
-<span class="source-line-no">219</span><span id="line-219">        IMPERIAL_BARREL( new BigDecimal( "0.16365924" ), "barrel(imperial)",1 )</span>
-<span class="source-line-no">220</span><span id="line-220">        {</span>
-<span class="source-line-no">221</span><span id="line-221">            /**</span>
-<span class="source-line-no">222</span><span id="line-222">             *  {@inheritDoc}</span>
-<span class="source-line-no">223</span><span id="line-223">             */</span>
-<span class="source-line-no">224</span><span id="line-224">            @Override</span>
-<span class="source-line-no">225</span><span id="line-225">            public final String unitSymbolForPrinting() { return "barrel (imperial)"; }</span>
-<span class="source-line-no">226</span><span id="line-226">        },</span>
-<span class="source-line-no">227</span><span id="line-227"></span>
-<span class="source-line-no">228</span><span id="line-228">        /**</span>
-<span class="source-line-no">229</span><span id="line-229">         *  &lt;p&gt;{@summary A cubic yard.}&lt;/p&gt;</span>
-<span class="source-line-no">230</span><span id="line-230">         */</span>
-<span class="source-line-no">231</span><span id="line-231">        CUBIC_YARD( YARD.factor().pow( 3, VALUE_MATH_CONTEXT ), "yd^3" )</span>
-<span class="source-line-no">232</span><span id="line-232">        {</span>
-<span class="source-line-no">233</span><span id="line-233">            /**</span>
-<span class="source-line-no">234</span><span id="line-234">             *  {@inheritDoc}</span>
-<span class="source-line-no">235</span><span id="line-235">             */</span>
-<span class="source-line-no">236</span><span id="line-236">            @Override</span>
-<span class="source-line-no">237</span><span id="line-237">            public final String unitSymbolForPrinting() { return "yd³"; }</span>
-<span class="source-line-no">238</span><span id="line-238">        },</span>
-<span class="source-line-no">239</span><span id="line-239"></span>
-<span class="source-line-no">240</span><span id="line-240">        /**</span>
-<span class="source-line-no">241</span><span id="line-241">         *  &lt;p&gt;{@summary A cubic meter.}&lt;/p&gt;</span>
-<span class="source-line-no">242</span><span id="line-242">         */</span>
-<span class="source-line-no">243</span><span id="line-243">        CUBIC_METER( BigDecimal.ONE, "m^3",3 )</span>
-<span class="source-line-no">244</span><span id="line-244">        {</span>
-<span class="source-line-no">245</span><span id="line-245">            /**</span>
-<span class="source-line-no">246</span><span id="line-246">             *  {@inheritDoc}</span>
-<span class="source-line-no">247</span><span id="line-247">             */</span>
-<span class="source-line-no">248</span><span id="line-248">            @Override</span>
-<span class="source-line-no">249</span><span id="line-249">            public final String unitSymbolForPrinting() { return "m³"; }</span>
-<span class="source-line-no">250</span><span id="line-250">        },</span>
-<span class="source-line-no">251</span><span id="line-251"></span>
-<span class="source-line-no">252</span><span id="line-252">        /**</span>
-<span class="source-line-no">253</span><span id="line-253">         *  &lt;p&gt;{@summary A &amp;quot;Festmeter&amp;quot;; this is used (in Germany) to</span>
-<span class="source-line-no">254</span><span id="line-254">         *  specify an amount of wood.}&lt;/p&gt;</span>
-<span class="source-line-no">255</span><span id="line-255">         */</span>
-<span class="source-line-no">256</span><span id="line-256">        FESTMETER( CUBIC_METER.factor(), "Festmeter",1 ),</span>
-<span class="source-line-no">257</span><span id="line-257"></span>
-<span class="source-line-no">258</span><span id="line-258">        /**</span>
-<span class="source-line-no">259</span><span id="line-259">         *  &lt;p&gt;{@summary A ton as used by &lt;i&gt;Traveller&lt;/i&gt;® to specify the</span>
-<span class="source-line-no">260</span><span id="line-260">         *  volume of a starship or other space going vessels or orbital</span>
-<span class="source-line-no">261</span><span id="line-261">         *  installations.} It is defined as the volume of one metric ton or</span>
-<span class="source-line-no">262</span><span id="line-262">         *  1000&amp;nbsp;kg of liquid hydrogen (H&lt;sub&gt;2&lt;/sub&gt;) with a specific</span>
-<span class="source-line-no">263</span><span id="line-263">         *  density of 71&amp;nbsp;kg/m&lt;sup&gt;3&lt;/sup&gt;.&lt;/p&gt;</span>
-<span class="source-line-no">264</span><span id="line-264">         *  &lt;p&gt;The &lt;i&gt;Traveller&lt;/i&gt;® literature also uses a value of</span>
-<span class="source-line-no">265</span><span id="line-265">         *  13.5&amp;nbsp;m&lt;sup&gt;3&lt;/sup&gt;, based on the dimensions used with ship</span>
-<span class="source-line-no">266</span><span id="line-266">         *  floor plans: a square on such a plan has a side length of</span>
-<span class="source-line-no">267</span><span id="line-267">         *  1.5&amp;nbsp;m and the room height is taken as 3&amp;nbsp;m, with each</span>
-<span class="source-line-no">268</span><span id="line-268">         *  square is the equivalent of half a ton</span>
-<span class="source-line-no">269</span><span id="line-269">         *  (or 6.75&amp;nbsp;m&lt;sup&gt;3&lt;/sup&gt;). For mapping purposes this is a valid</span>
-<span class="source-line-no">270</span><span id="line-270">         *  approximation.&lt;/p&gt;</span>
-<span class="source-line-no">271</span><span id="line-271">         */</span>
-<span class="source-line-no">272</span><span id="line-272">        @SuppressWarnings( "FieldNamingConvention" )</span>
-<span class="source-line-no">273</span><span id="line-273">        TON( new BigDecimal( "14.084507"), "ton" ),</span>
-<span class="source-line-no">274</span><span id="line-274"></span>
-<span class="source-line-no">275</span><span id="line-275">        /**</span>
-<span class="source-line-no">276</span><span id="line-276">         *  &lt;p&gt;{@summary A cubic kilometer.}&lt;/p&gt;</span>
-<span class="source-line-no">277</span><span id="line-277">         */</span>
-<span class="source-line-no">278</span><span id="line-278">        CUBIC_KILO_METER( KILOMETER.factor().pow( 3, VALUE_MATH_CONTEXT ), "km^3",3 )</span>
-<span class="source-line-no">279</span><span id="line-279">        {</span>
-<span class="source-line-no">280</span><span id="line-280">            /**</span>
-<span class="source-line-no">281</span><span id="line-281">             *  {@inheritDoc}</span>
-<span class="source-line-no">282</span><span id="line-282">             */</span>
-<span class="source-line-no">283</span><span id="line-283">            @Override</span>
-<span class="source-line-no">284</span><span id="line-284">            public final String unitSymbolForPrinting() { return "km³"; }</span>
-<span class="source-line-no">285</span><span id="line-285">        },</span>
-<span class="source-line-no">286</span><span id="line-286"></span>
-<span class="source-line-no">287</span><span id="line-287">        /**</span>
-<span class="source-line-no">288</span><span id="line-288">         *  &lt;p&gt;{@summary A cubic mile.}&lt;/p&gt;</span>
-<span class="source-line-no">289</span><span id="line-289">         */</span>
-<span class="source-line-no">290</span><span id="line-290">        CUBIC_MILE( MILE.factor().pow( 3, VALUE_MATH_CONTEXT ), "mi^3" )</span>
-<span class="source-line-no">291</span><span id="line-291">        {</span>
-<span class="source-line-no">292</span><span id="line-292">            /**</span>
-<span class="source-line-no">293</span><span id="line-293">             *  {@inheritDoc}</span>
-<span class="source-line-no">294</span><span id="line-294">             */</span>
-<span class="source-line-no">295</span><span id="line-295">            @Override</span>
-<span class="source-line-no">296</span><span id="line-296">            public final String unitSymbolForPrinting() { return "mi³"; }</span>
-<span class="source-line-no">297</span><span id="line-297">        },</span>
-<span class="source-line-no">298</span><span id="line-298"></span>
-<span class="source-line-no">299</span><span id="line-299">        /**</span>
-<span class="source-line-no">300</span><span id="line-300">         *  &lt;p&gt;{@summary A cubic parsec.}&lt;/p&gt;</span>
-<span class="source-line-no">301</span><span id="line-301">         */</span>
-<span class="source-line-no">302</span><span id="line-302">        CUBIC_PARSEC( PARSEC.factor().pow( 3, VALUE_MATH_CONTEXT ), "pc^3" )</span>
-<span class="source-line-no">303</span><span id="line-303">         {</span>
-<span class="source-line-no">304</span><span id="line-304">            /**</span>
-<span class="source-line-no">305</span><span id="line-305">             *  {@inheritDoc}</span>
-<span class="source-line-no">306</span><span id="line-306">             */</span>
-<span class="source-line-no">307</span><span id="line-307">            @Override</span>
-<span class="source-line-no">308</span><span id="line-308">            public final String unitSymbolForPrinting() { return "pc³"; }</span>
-<span class="source-line-no">309</span><span id="line-309">        };</span>
-<span class="source-line-no">310</span><span id="line-310"></span>
-<span class="source-line-no">311</span><span id="line-311">            /*------------*\</span>
-<span class="source-line-no">312</span><span id="line-312">        ====** Attributes **===================================================</span>
-<span class="source-line-no">313</span><span id="line-313">            \*------------*/</span>
-<span class="source-line-no">314</span><span id="line-314">        /**</span>
-<span class="source-line-no">315</span><span id="line-315">         *  &lt;p&gt;{@summary The factor.}&lt;/p&gt;</span>
-<span class="source-line-no">316</span><span id="line-316">         */</span>
-<span class="source-line-no">317</span><span id="line-317">        private final BigDecimal m_Factor;</span>
-<span class="source-line-no">318</span><span id="line-318"></span>
-<span class="source-line-no">319</span><span id="line-319">        /**</span>
-<span class="source-line-no">320</span><span id="line-320">         *  &lt;p&gt;{@summary The default precision.}&lt;/p&gt;</span>
-<span class="source-line-no">321</span><span id="line-321">         */</span>
-<span class="source-line-no">322</span><span id="line-322">        private final int m_Precision;</span>
-<span class="source-line-no">323</span><span id="line-323"></span>
-<span class="source-line-no">324</span><span id="line-324">        /**</span>
-<span class="source-line-no">325</span><span id="line-325">         *  &lt;p&gt;{@summary The unit string.}&lt;/p&gt;</span>
-<span class="source-line-no">326</span><span id="line-326">         */</span>
-<span class="source-line-no">327</span><span id="line-327">        private final String m_UnitSymbol;</span>
-<span class="source-line-no">328</span><span id="line-328"></span>
-<span class="source-line-no">329</span><span id="line-329">            /*--------------*\</span>
-<span class="source-line-no">330</span><span id="line-330">        ====** Constructors **=================================================</span>
-<span class="source-line-no">331</span><span id="line-331">            \*--------------*/</span>
-<span class="source-line-no">332</span><span id="line-332">        /**</span>
-<span class="source-line-no">333</span><span id="line-333">         *  &lt;p&gt;{@summary Creates a new {@class} instance, with a default</span>
-<span class="source-line-no">334</span><span id="line-334">         *  precision of zero mantissa digits.}&lt;/p&gt;</span>
+<span class="source-line-no">160</span><span id="line-160">        @SuppressWarnings( "FieldNamingConvention" )</span>
+<span class="source-line-no">161</span><span id="line-161">        LITER( CUBIC_DECIMETER.factor(), "l",1 ),</span>
+<span class="source-line-no">162</span><span id="line-162"></span>
+<span class="source-line-no">163</span><span id="line-163">        /**</span>
+<span class="source-line-no">164</span><span id="line-164">         *  &lt;p&gt;{@summary A bucket (&amp;quot;Eimer&amp;quot; in German).} Obviously,</span>
+<span class="source-line-no">165</span><span id="line-165">         *  this is not an official unit for a volume, but it is used quit</span>
+<span class="source-line-no">166</span><span id="line-166">         *  often on a colloquial basis in Germany and other German-speaking</span>
+<span class="source-line-no">167</span><span id="line-167">         *  countries to describe an amount of about 10&amp;nbsp;litres.&lt;/p&gt;</span>
+<span class="source-line-no">168</span><span id="line-168">         */</span>
+<span class="source-line-no">169</span><span id="line-169">        BUCKET( LITER.factor().multiply( BigDecimal.TEN ).setScale( VALUE_SCALE, ROUNDING_MODE ), "Eimer", 0 ),</span>
+<span class="source-line-no">170</span><span id="line-170"></span>
+<span class="source-line-no">171</span><span id="line-171">        /**</span>
+<span class="source-line-no">172</span><span id="line-172">         *  &lt;p&gt;{@summary A US (liquid) gallon.}&lt;/p&gt;</span>
+<span class="source-line-no">173</span><span id="line-173">         */</span>
+<span class="source-line-no">174</span><span id="line-174">        US_GALLON( new BigDecimal( "0.003785411784" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "USGallon",1 )</span>
+<span class="source-line-no">175</span><span id="line-175">        {</span>
+<span class="source-line-no">176</span><span id="line-176">            /**</span>
+<span class="source-line-no">177</span><span id="line-177">             *  {@inheritDoc}</span>
+<span class="source-line-no">178</span><span id="line-178">             */</span>
+<span class="source-line-no">179</span><span id="line-179">            @Override</span>
+<span class="source-line-no">180</span><span id="line-180">            public final String unitSymbolForPrinting() { return "US Gallon"; }</span>
+<span class="source-line-no">181</span><span id="line-181">        },</span>
+<span class="source-line-no">182</span><span id="line-182"></span>
+<span class="source-line-no">183</span><span id="line-183">        /**</span>
+<span class="source-line-no">184</span><span id="line-184">         *  &lt;p&gt;{@summary An imperial gallon.}&lt;/p&gt;</span>
+<span class="source-line-no">185</span><span id="line-185">         */</span>
+<span class="source-line-no">186</span><span id="line-186">        GALLON( new BigDecimal( "0.00454609" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "gal",1 ),</span>
+<span class="source-line-no">187</span><span id="line-187"></span>
+<span class="source-line-no">188</span><span id="line-188">        /**</span>
+<span class="source-line-no">189</span><span id="line-189">         *  &lt;p&gt;{@summary A cubic foot.}&lt;/p&gt;</span>
+<span class="source-line-no">190</span><span id="line-190">         */</span>
+<span class="source-line-no">191</span><span id="line-191">        CUBIC_FOOT( FOOT.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "ft^3", 0 )</span>
+<span class="source-line-no">192</span><span id="line-192">        {</span>
+<span class="source-line-no">193</span><span id="line-193">            /**</span>
+<span class="source-line-no">194</span><span id="line-194">             *  {@inheritDoc}</span>
+<span class="source-line-no">195</span><span id="line-195">             */</span>
+<span class="source-line-no">196</span><span id="line-196">            @Override</span>
+<span class="source-line-no">197</span><span id="line-197">            public final String unitSymbolForPrinting() { return "ft³"; }</span>
+<span class="source-line-no">198</span><span id="line-198">        },</span>
+<span class="source-line-no">199</span><span id="line-199"></span>
+<span class="source-line-no">200</span><span id="line-200">        /**</span>
+<span class="source-line-no">201</span><span id="line-201">         *  &lt;p&gt;{@summary A hekto litre.}&lt;/p&gt;</span>
+<span class="source-line-no">202</span><span id="line-202">         */</span>
+<span class="source-line-no">203</span><span id="line-203">        HEKTO_LITER( new BigDecimal( "0.1" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "hl",1 ),</span>
+<span class="source-line-no">204</span><span id="line-204"></span>
+<span class="source-line-no">205</span><span id="line-205">        /**</span>
+<span class="source-line-no">206</span><span id="line-206">         *  &lt;p&gt;{@summary A barrel as used for mineral oil.}&lt;/p&gt;</span>
+<span class="source-line-no">207</span><span id="line-207">         */</span>
+<span class="source-line-no">208</span><span id="line-208">        BARREL_OIL( new BigDecimal( "0.158987294928" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "barrel(oil)", 0 )</span>
+<span class="source-line-no">209</span><span id="line-209">        {</span>
+<span class="source-line-no">210</span><span id="line-210">            /**</span>
+<span class="source-line-no">211</span><span id="line-211">             *  {@inheritDoc}</span>
+<span class="source-line-no">212</span><span id="line-212">             */</span>
+<span class="source-line-no">213</span><span id="line-213">            @Override</span>
+<span class="source-line-no">214</span><span id="line-214">            public final String unitSymbolForPrinting() { return "barrel (oil)"; }</span>
+<span class="source-line-no">215</span><span id="line-215">        },</span>
+<span class="source-line-no">216</span><span id="line-216"></span>
+<span class="source-line-no">217</span><span id="line-217">        /**</span>
+<span class="source-line-no">218</span><span id="line-218">         *  &lt;p&gt;{@summary An imperial barrel.}&lt;/p&gt;</span>
+<span class="source-line-no">219</span><span id="line-219">         */</span>
+<span class="source-line-no">220</span><span id="line-220">        IMPERIAL_BARREL( new BigDecimal( "0.16365924" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "barrel(imperial)",1 )</span>
+<span class="source-line-no">221</span><span id="line-221">        {</span>
+<span class="source-line-no">222</span><span id="line-222">            /**</span>
+<span class="source-line-no">223</span><span id="line-223">             *  {@inheritDoc}</span>
+<span class="source-line-no">224</span><span id="line-224">             */</span>
+<span class="source-line-no">225</span><span id="line-225">            @Override</span>
+<span class="source-line-no">226</span><span id="line-226">            public final String unitSymbolForPrinting() { return "barrel (imperial)"; }</span>
+<span class="source-line-no">227</span><span id="line-227">        },</span>
+<span class="source-line-no">228</span><span id="line-228"></span>
+<span class="source-line-no">229</span><span id="line-229">        /**</span>
+<span class="source-line-no">230</span><span id="line-230">         *  &lt;p&gt;{@summary A cubic yard.}&lt;/p&gt;</span>
+<span class="source-line-no">231</span><span id="line-231">         */</span>
+<span class="source-line-no">232</span><span id="line-232">        CUBIC_YARD( YARD.factor().pow( 3, CALCULATION_MATH_CONTEXT ), "yd^3", 0 )</span>
+<span class="source-line-no">233</span><span id="line-233">        {</span>
+<span class="source-line-no">234</span><span id="line-234">            /**</span>
+<span class="source-line-no">235</span><span id="line-235">             *  {@inheritDoc}</span>
+<span class="source-line-no">236</span><span id="line-236">             */</span>
+<span class="source-line-no">237</span><span id="line-237">            @Override</span>
+<span class="source-line-no">238</span><span id="line-238">            public final String unitSymbolForPrinting() { return "yd³"; }</span>
+<span class="source-line-no">239</span><span id="line-239">        },</span>
+<span class="source-line-no">240</span><span id="line-240"></span>
+<span class="source-line-no">241</span><span id="line-241">        /**</span>
+<span class="source-line-no">242</span><span id="line-242">         *  &lt;p&gt;{@summary A cubic meter.}&lt;/p&gt;</span>
+<span class="source-line-no">243</span><span id="line-243">         */</span>
+<span class="source-line-no">244</span><span id="line-244">        CUBIC_METER( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "m^3",3 )</span>
+<span class="source-line-no">245</span><span id="line-245">        {</span>
+<span class="source-line-no">246</span><span id="line-246">            /**</span>
+<span class="source-line-no">247</span><span id="line-247">             *  {@inheritDoc}</span>
+<span class="source-line-no">248</span><span id="line-248">             */</span>
+<span class="source-line-no">249</span><span id="line-249">            @Override</span>
+<span class="source-line-no">250</span><span id="line-250">            public final String unitSymbolForPrinting() { return "m³"; }</span>
+<span class="source-line-no">251</span><span id="line-251">        },</span>
+<span class="source-line-no">252</span><span id="line-252"></span>
+<span class="source-line-no">253</span><span id="line-253">        /**</span>
+<span class="source-line-no">254</span><span id="line-254">         *  &lt;p&gt;{@summary A &amp;quot;Festmeter&amp;quot;; this is used (in Germany) to</span>
+<span class="source-line-no">255</span><span id="line-255">         *  specify an amount of wood.}&lt;/p&gt;</span>
+<span class="source-line-no">256</span><span id="line-256">         */</span>
+<span class="source-line-no">257</span><span id="line-257">        FESTMETER( CUBIC_METER.factor(), "Festmeter",1 ),</span>
+<span class="source-line-no">258</span><span id="line-258"></span>
+<span class="source-line-no">259</span><span id="line-259">        /**</span>
+<span class="source-line-no">260</span><span id="line-260">         *  &lt;p&gt;{@summary A ton as used by &lt;i&gt;Traveller&lt;/i&gt;® to specify the</span>
+<span class="source-line-no">261</span><span id="line-261">         *  volume of a starship or other space going vessels or orbital</span>
+<span class="source-line-no">262</span><span id="line-262">         *  installations.} It is defined as the volume of one metric ton or</span>
+<span class="source-line-no">263</span><span id="line-263">         *  1000&amp;nbsp;kg of liquid hydrogen (H&lt;sub&gt;2&lt;/sub&gt;) with a specific</span>
+<span class="source-line-no">264</span><span id="line-264">         *  density of 71&amp;nbsp;kg/m&lt;sup&gt;3&lt;/sup&gt;.&lt;/p&gt;</span>
+<span class="source-line-no">265</span><span id="line-265">         *  &lt;p&gt;The &lt;i&gt;Traveller&lt;/i&gt;® literature also uses a value of</span>
+<span class="source-line-no">266</span><span id="line-266">         *  13.5&amp;nbsp;m&lt;sup&gt;3&lt;/sup&gt;, based on the dimensions used with ship</span>
+<span class="source-line-no">267</span><span id="line-267">         *  floor plans: a square on such a plan has a side length of</span>
+<span class="source-line-no">268</span><span id="line-268">         *  1.5&amp;nbsp;m and the room height is taken as 3&amp;nbsp;m, with each</span>
+<span class="source-line-no">269</span><span id="line-269">         *  square is the equivalent of half a ton</span>
+<span class="source-line-no">270</span><span id="line-270">         *  (or 6.75&amp;nbsp;m&lt;sup&gt;3&lt;/sup&gt;). For mapping purposes this is a valid</span>
+<span class="source-line-no">271</span><span id="line-271">         *  approximation.&lt;/p&gt;</span>
+<span class="source-line-no">272</span><span id="line-272">         */</span>
+<span class="source-line-no">273</span><span id="line-273">        @SuppressWarnings( "FieldNamingConvention" )</span>
+<span class="source-line-no">274</span><span id="line-274">        TON( new BigDecimal( "14.084507").setScale( VALUE_SCALE, ROUNDING_MODE ), "ton", 1 ),</span>
+<span class="source-line-no">275</span><span id="line-275"></span>
+<span class="source-line-no">276</span><span id="line-276">        /**</span>
+<span class="source-line-no">277</span><span id="line-277">         *  &lt;p&gt;{@summary A cubic kilometer.}&lt;/p&gt;</span>
+<span class="source-line-no">278</span><span id="line-278">         */</span>
+<span class="source-line-no">279</span><span id="line-279">        CUBIC_KILO_METER( KILOMETER.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "km^3",3 )</span>
+<span class="source-line-no">280</span><span id="line-280">        {</span>
+<span class="source-line-no">281</span><span id="line-281">            /**</span>
+<span class="source-line-no">282</span><span id="line-282">             *  {@inheritDoc}</span>
+<span class="source-line-no">283</span><span id="line-283">             */</span>
+<span class="source-line-no">284</span><span id="line-284">            @Override</span>
+<span class="source-line-no">285</span><span id="line-285">            public final String unitSymbolForPrinting() { return "km³"; }</span>
+<span class="source-line-no">286</span><span id="line-286">        },</span>
+<span class="source-line-no">287</span><span id="line-287"></span>
+<span class="source-line-no">288</span><span id="line-288">        /**</span>
+<span class="source-line-no">289</span><span id="line-289">         *  &lt;p&gt;{@summary A cubic mile.}&lt;/p&gt;</span>
+<span class="source-line-no">290</span><span id="line-290">         */</span>
+<span class="source-line-no">291</span><span id="line-291">        CUBIC_MILE( MILE.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mi^3", 3 )</span>
+<span class="source-line-no">292</span><span id="line-292">        {</span>
+<span class="source-line-no">293</span><span id="line-293">            /**</span>
+<span class="source-line-no">294</span><span id="line-294">             *  {@inheritDoc}</span>
+<span class="source-line-no">295</span><span id="line-295">             */</span>
+<span class="source-line-no">296</span><span id="line-296">            @Override</span>
+<span class="source-line-no">297</span><span id="line-297">            public final String unitSymbolForPrinting() { return "mi³"; }</span>
+<span class="source-line-no">298</span><span id="line-298">        },</span>
+<span class="source-line-no">299</span><span id="line-299"></span>
+<span class="source-line-no">300</span><span id="line-300">        /**</span>
+<span class="source-line-no">301</span><span id="line-301">         *  &lt;p&gt;{@summary A cubic parsec.}&lt;/p&gt;</span>
+<span class="source-line-no">302</span><span id="line-302">         */</span>
+<span class="source-line-no">303</span><span id="line-303">        CUBIC_PARSEC( PARSEC.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "pc^3", 1 )</span>
+<span class="source-line-no">304</span><span id="line-304">         {</span>
+<span class="source-line-no">305</span><span id="line-305">            /**</span>
+<span class="source-line-no">306</span><span id="line-306">             *  {@inheritDoc}</span>
+<span class="source-line-no">307</span><span id="line-307">             */</span>
+<span class="source-line-no">308</span><span id="line-308">            @Override</span>
+<span class="source-line-no">309</span><span id="line-309">            public final String unitSymbolForPrinting() { return "pc³"; }</span>
+<span class="source-line-no">310</span><span id="line-310">        };</span>
+<span class="source-line-no">311</span><span id="line-311"></span>
+<span class="source-line-no">312</span><span id="line-312">            /*------------*\</span>
+<span class="source-line-no">313</span><span id="line-313">        ====** Attributes **===================================================</span>
+<span class="source-line-no">314</span><span id="line-314">            \*------------*/</span>
+<span class="source-line-no">315</span><span id="line-315">        /**</span>
+<span class="source-line-no">316</span><span id="line-316">         *  &lt;p&gt;{@summary The factor.}&lt;/p&gt;</span>
+<span class="source-line-no">317</span><span id="line-317">         */</span>
+<span class="source-line-no">318</span><span id="line-318">        private final BigDecimal m_Factor;</span>
+<span class="source-line-no">319</span><span id="line-319"></span>
+<span class="source-line-no">320</span><span id="line-320">        /**</span>
+<span class="source-line-no">321</span><span id="line-321">         *  &lt;p&gt;{@summary The default precision.}&lt;/p&gt;</span>
+<span class="source-line-no">322</span><span id="line-322">         */</span>
+<span class="source-line-no">323</span><span id="line-323">        private final int m_Precision;</span>
+<span class="source-line-no">324</span><span id="line-324"></span>
+<span class="source-line-no">325</span><span id="line-325">        /**</span>
+<span class="source-line-no">326</span><span id="line-326">         *  &lt;p&gt;{@summary The unit string.}&lt;/p&gt;</span>
+<span class="source-line-no">327</span><span id="line-327">         */</span>
+<span class="source-line-no">328</span><span id="line-328">        private final String m_UnitSymbol;</span>
+<span class="source-line-no">329</span><span id="line-329"></span>
+<span class="source-line-no">330</span><span id="line-330">            /*--------------*\</span>
+<span class="source-line-no">331</span><span id="line-331">        ====** Constructors **=================================================</span>
+<span class="source-line-no">332</span><span id="line-332">            \*--------------*/</span>
+<span class="source-line-no">333</span><span id="line-333">        /**</span>
+<span class="source-line-no">334</span><span id="line-334">         *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
 <span class="source-line-no">335</span><span id="line-335">         *</span>
 <span class="source-line-no">336</span><span id="line-336">         *  @param  factor  The factor.</span>
 <span class="source-line-no">337</span><span id="line-337">         *  @param  unitSymbol    The unit symbol String.</span>
-<span class="source-line-no">338</span><span id="line-338">         */</span>
-<span class="source-line-no">339</span><span id="line-339">        private Unit( final BigDecimal factor, final String unitSymbol )</span>
-<span class="source-line-no">340</span><span id="line-340">        {</span>
-<span class="source-line-no">341</span><span id="line-341">            this( factor, unitSymbol, 0 );</span>
-<span class="source-line-no">342</span><span id="line-342">        }   //  Unit()</span>
-<span class="source-line-no">343</span><span id="line-343"></span>
-<span class="source-line-no">344</span><span id="line-344">        /**</span>
-<span class="source-line-no">345</span><span id="line-345">         *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
-<span class="source-line-no">346</span><span id="line-346">         *</span>
-<span class="source-line-no">347</span><span id="line-347">         *  @param  factor  The factor.</span>
-<span class="source-line-no">348</span><span id="line-348">         *  @param  unitSymbol    The unit symbol String.</span>
-<span class="source-line-no">349</span><span id="line-349">         *  @param  precision   The default precision.</span>
-<span class="source-line-no">350</span><span id="line-350">         */</span>
-<span class="source-line-no">351</span><span id="line-351">        private Unit( final BigDecimal factor, final String unitSymbol, final int precision )</span>
-<span class="source-line-no">352</span><span id="line-352">        {</span>
-<span class="source-line-no">353</span><span id="line-353">            m_Factor = factor.stripTrailingZeros();</span>
-<span class="source-line-no">354</span><span id="line-354">            m_UnitSymbol = unitSymbol;</span>
-<span class="source-line-no">355</span><span id="line-355">            m_Precision = precision;</span>
-<span class="source-line-no">356</span><span id="line-356">        }   //  Unit()</span>
-<span class="source-line-no">357</span><span id="line-357"></span>
-<span class="source-line-no">358</span><span id="line-358">            /*---------*\</span>
-<span class="source-line-no">359</span><span id="line-359">        ====** Methods **======================================================</span>
-<span class="source-line-no">360</span><span id="line-360">            \*---------*/</span>
-<span class="source-line-no">361</span><span id="line-361">        /**</span>
-<span class="source-line-no">362</span><span id="line-362">         *  {@inheritDoc}</span>
-<span class="source-line-no">363</span><span id="line-363">         */</span>
-<span class="source-line-no">364</span><span id="line-364">        @Override</span>
-<span class="source-line-no">365</span><span id="line-365">        @SuppressWarnings( "unchecked" )</span>
-<span class="source-line-no">366</span><span id="line-366">        public final Unit baseUnit() { return CUBIC_METER; }</span>
-<span class="source-line-no">367</span><span id="line-367"></span>
-<span class="source-line-no">368</span><span id="line-368">        /**</span>
-<span class="source-line-no">369</span><span id="line-369">         *  {@inheritDoc}</span>
+<span class="source-line-no">338</span><span id="line-338">         *  @param  precision   The default precision.</span>
+<span class="source-line-no">339</span><span id="line-339">         */</span>
+<span class="source-line-no">340</span><span id="line-340">        private Unit( final BigDecimal factor, final String unitSymbol, final int precision )</span>
+<span class="source-line-no">341</span><span id="line-341">        {</span>
+<span class="source-line-no">342</span><span id="line-342">            m_Factor = factor.stripTrailingZeros();</span>
+<span class="source-line-no">343</span><span id="line-343">            m_UnitSymbol = unitSymbol;</span>
+<span class="source-line-no">344</span><span id="line-344">            m_Precision = precision;</span>
+<span class="source-line-no">345</span><span id="line-345">        }   //  Unit()</span>
+<span class="source-line-no">346</span><span id="line-346"></span>
+<span class="source-line-no">347</span><span id="line-347">            /*---------*\</span>
+<span class="source-line-no">348</span><span id="line-348">        ====** Methods **======================================================</span>
+<span class="source-line-no">349</span><span id="line-349">            \*---------*/</span>
+<span class="source-line-no">350</span><span id="line-350">        /**</span>
+<span class="source-line-no">351</span><span id="line-351">         *  {@inheritDoc}</span>
+<span class="source-line-no">352</span><span id="line-352">         */</span>
+<span class="source-line-no">353</span><span id="line-353">        @Override</span>
+<span class="source-line-no">354</span><span id="line-354">        @SuppressWarnings( "unchecked" )</span>
+<span class="source-line-no">355</span><span id="line-355">        public final Unit baseUnit() { return CUBIC_METER; }</span>
+<span class="source-line-no">356</span><span id="line-356"></span>
+<span class="source-line-no">357</span><span id="line-357">        /**</span>
+<span class="source-line-no">358</span><span id="line-358">         *  {@inheritDoc}</span>
+<span class="source-line-no">359</span><span id="line-359">         */</span>
+<span class="source-line-no">360</span><span id="line-360">        @Override</span>
+<span class="source-line-no">361</span><span id="line-361">        public final BigDecimal factor() { return m_Factor; }</span>
+<span class="source-line-no">362</span><span id="line-362"></span>
+<span class="source-line-no">363</span><span id="line-363">        /**</span>
+<span class="source-line-no">364</span><span id="line-364">         *  &lt;p&gt;{@summary Returns the {@class} instance for the given unit</span>
+<span class="source-line-no">365</span><span id="line-365">         *  symbol.}&lt;/p&gt;</span>
+<span class="source-line-no">366</span><span id="line-366">         *</span>
+<span class="source-line-no">367</span><span id="line-367">         *  @param  unitSymbol  The unit symbol.</span>
+<span class="source-line-no">368</span><span id="line-368">         *  @return The respective instance.</span>
+<span class="source-line-no">369</span><span id="line-369">         *  @throws IllegalArgumentException    The given unit is unknown.</span>
 <span class="source-line-no">370</span><span id="line-370">         */</span>
-<span class="source-line-no">371</span><span id="line-371">        @Override</span>
-<span class="source-line-no">372</span><span id="line-372">        public final BigDecimal factor() { return m_Factor; }</span>
-<span class="source-line-no">373</span><span id="line-373"></span>
-<span class="source-line-no">374</span><span id="line-374">        /**</span>
-<span class="source-line-no">375</span><span id="line-375">         *  &lt;p&gt;{@summary Returns the {@class} instance for the given unit</span>
-<span class="source-line-no">376</span><span id="line-376">         *  symbol.}&lt;/p&gt;</span>
-<span class="source-line-no">377</span><span id="line-377">         *</span>
-<span class="source-line-no">378</span><span id="line-378">         *  @param  unitSymbol  The unit symbol.</span>
-<span class="source-line-no">379</span><span id="line-379">         *  @return The respective instance.</span>
-<span class="source-line-no">380</span><span id="line-380">         *  @throws IllegalArgumentException    The given unit is unknown.</span>
-<span class="source-line-no">381</span><span id="line-381">         */</span>
-<span class="source-line-no">382</span><span id="line-382">        public static final Unit forUnit( final String unitSymbol ) throws IllegalArgumentException</span>
-<span class="source-line-no">383</span><span id="line-383">        {</span>
-<span class="source-line-no">384</span><span id="line-384">            requireNotEmptyArgument( unitSymbol, "unitSymbol" );</span>
-<span class="source-line-no">385</span><span id="line-385"></span>
-<span class="source-line-no">386</span><span id="line-386">            final var retValue = stream( values() )</span>
-<span class="source-line-no">387</span><span id="line-387">                .filter( v -&gt; v.unitSymbol().equals( unitSymbol ) )</span>
-<span class="source-line-no">388</span><span id="line-388">                .findFirst()</span>
-<span class="source-line-no">389</span><span id="line-389">                .orElseThrow( () -&gt; new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );</span>
-<span class="source-line-no">390</span><span id="line-390"></span>
-<span class="source-line-no">391</span><span id="line-391">            //---* Done *----------------------------------------------------------</span>
-<span class="source-line-no">392</span><span id="line-392">            return retValue;</span>
-<span class="source-line-no">393</span><span id="line-393">        }   //  forUnit()</span>
-<span class="source-line-no">394</span><span id="line-394"></span>
-<span class="source-line-no">395</span><span id="line-395">        /**</span>
-<span class="source-line-no">396</span><span id="line-396">         *  {@inheritDoc}</span>
-<span class="source-line-no">397</span><span id="line-397">         */</span>
-<span class="source-line-no">398</span><span id="line-398">        @Override</span>
-<span class="source-line-no">399</span><span id="line-399">        public final int getPrecision() { return m_Precision; }</span>
-<span class="source-line-no">400</span><span id="line-400"></span>
-<span class="source-line-no">401</span><span id="line-401">        /**</span>
-<span class="source-line-no">402</span><span id="line-402">         *  {@inheritDoc}</span>
-<span class="source-line-no">403</span><span id="line-403">         */</span>
-<span class="source-line-no">404</span><span id="line-404">        @Override</span>
-<span class="source-line-no">405</span><span id="line-405">        public final String unitSymbol() { return m_UnitSymbol; }</span>
-<span class="source-line-no">406</span><span id="line-406">    }</span>
-<span class="source-line-no">407</span><span id="line-407">    //  enum Unit</span>
-<span class="source-line-no">408</span><span id="line-408"></span>
-<span class="source-line-no">409</span><span id="line-409">        /*-----------*\</span>
-<span class="source-line-no">410</span><span id="line-410">    ====** Constants **========================================================</span>
-<span class="source-line-no">411</span><span id="line-411">        \*-----------*/</span>
-<span class="source-line-no">412</span><span id="line-412">    /**</span>
-<span class="source-line-no">413</span><span id="line-413">     *  &lt;p&gt;{@summary The validator for volumes.}&lt;/p&gt;</span>
-<span class="source-line-no">414</span><span id="line-414">     *  &lt;p&gt;A volume may not be less than 0.&lt;/p&gt;</span>
+<span class="source-line-no">371</span><span id="line-371">        public static final Unit forUnit( final String unitSymbol ) throws IllegalArgumentException</span>
+<span class="source-line-no">372</span><span id="line-372">        {</span>
+<span class="source-line-no">373</span><span id="line-373">            requireNotEmptyArgument( unitSymbol, "unitSymbol" );</span>
+<span class="source-line-no">374</span><span id="line-374"></span>
+<span class="source-line-no">375</span><span id="line-375">            final var retValue = stream( values() )</span>
+<span class="source-line-no">376</span><span id="line-376">                .filter( v -&gt; v.unitSymbol().equals( unitSymbol ) )</span>
+<span class="source-line-no">377</span><span id="line-377">                .findFirst()</span>
+<span class="source-line-no">378</span><span id="line-378">                .orElseThrow( () -&gt; new IllegalArgumentException( format( MSG_UnknownUnit, unitSymbol ) ) );</span>
+<span class="source-line-no">379</span><span id="line-379"></span>
+<span class="source-line-no">380</span><span id="line-380">            //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">381</span><span id="line-381">            return retValue;</span>
+<span class="source-line-no">382</span><span id="line-382">        }   //  forUnit()</span>
+<span class="source-line-no">383</span><span id="line-383"></span>
+<span class="source-line-no">384</span><span id="line-384">        /**</span>
+<span class="source-line-no">385</span><span id="line-385">         *  {@inheritDoc}</span>
+<span class="source-line-no">386</span><span id="line-386">         */</span>
+<span class="source-line-no">387</span><span id="line-387">        @Override</span>
+<span class="source-line-no">388</span><span id="line-388">        public final int getPrecision() { return m_Precision; }</span>
+<span class="source-line-no">389</span><span id="line-389"></span>
+<span class="source-line-no">390</span><span id="line-390">        /**</span>
+<span class="source-line-no">391</span><span id="line-391">         *  {@inheritDoc}</span>
+<span class="source-line-no">392</span><span id="line-392">         */</span>
+<span class="source-line-no">393</span><span id="line-393">        @Override</span>
+<span class="source-line-no">394</span><span id="line-394">        public final String unitSymbol() { return m_UnitSymbol; }</span>
+<span class="source-line-no">395</span><span id="line-395">    }</span>
+<span class="source-line-no">396</span><span id="line-396">    //  enum Unit</span>
+<span class="source-line-no">397</span><span id="line-397"></span>
+<span class="source-line-no">398</span><span id="line-398">        /*-----------*\</span>
+<span class="source-line-no">399</span><span id="line-399">    ====** Constants **========================================================</span>
+<span class="source-line-no">400</span><span id="line-400">        \*-----------*/</span>
+<span class="source-line-no">401</span><span id="line-401">    /**</span>
+<span class="source-line-no">402</span><span id="line-402">     *  &lt;p&gt;{@summary The validator for volumes.}&lt;/p&gt;</span>
+<span class="source-line-no">403</span><span id="line-403">     *  &lt;p&gt;A volume may not be less than 0.&lt;/p&gt;</span>
+<span class="source-line-no">404</span><span id="line-404">     */</span>
+<span class="source-line-no">405</span><span id="line-405">    private static final BiPredicate&lt;Unit,BigDecimal&gt; VOLUME_VALIDATOR = ( _, value) -&gt; !(value.signum() &lt; 0);</span>
+<span class="source-line-no">406</span><span id="line-406"></span>
+<span class="source-line-no">407</span><span id="line-407">        /*------------------------*\</span>
+<span class="source-line-no">408</span><span id="line-408">    ====** Static Initialisations **===========================================</span>
+<span class="source-line-no">409</span><span id="line-409">        \*------------------------*/</span>
+<span class="source-line-no">410</span><span id="line-410">    /**</span>
+<span class="source-line-no">411</span><span id="line-411">     *  &lt;p&gt;{@summary The serial version UID for objects of this class:</span>
+<span class="source-line-no">412</span><span id="line-412">     *  {@value}.}&lt;/p&gt;</span>
+<span class="source-line-no">413</span><span id="line-413">     *</span>
+<span class="source-line-no">414</span><span id="line-414">     *  @hidden</span>
 <span class="source-line-no">415</span><span id="line-415">     */</span>
-<span class="source-line-no">416</span><span id="line-416">    private static final BiPredicate&lt;Unit,BigDecimal&gt; VOLUME_VALIDATOR = ( _, value) -&gt; !(value.signum() &lt; 0);</span>
-<span class="source-line-no">417</span><span id="line-417"></span>
-<span class="source-line-no">418</span><span id="line-418">        /*------------------------*\</span>
-<span class="source-line-no">419</span><span id="line-419">    ====** Static Initialisations **===========================================</span>
-<span class="source-line-no">420</span><span id="line-420">        \*------------------------*/</span>
-<span class="source-line-no">421</span><span id="line-421">    /**</span>
-<span class="source-line-no">422</span><span id="line-422">     *  &lt;p&gt;{@summary The serial version UID for objects of this class:</span>
-<span class="source-line-no">423</span><span id="line-423">     *  {@value}.}&lt;/p&gt;</span>
+<span class="source-line-no">416</span><span id="line-416">    @Serial</span>
+<span class="source-line-no">417</span><span id="line-417">    private static final long serialVersionUID = 1729884766468723788L;</span>
+<span class="source-line-no">418</span><span id="line-418"></span>
+<span class="source-line-no">419</span><span id="line-419">        /*--------------*\</span>
+<span class="source-line-no">420</span><span id="line-420">    ====** Constructors **=====================================================</span>
+<span class="source-line-no">421</span><span id="line-421">        \*--------------*/</span>
+<span class="source-line-no">422</span><span id="line-422">    /**</span>
+<span class="source-line-no">423</span><span id="line-423">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
 <span class="source-line-no">424</span><span id="line-424">     *</span>
-<span class="source-line-no">425</span><span id="line-425">     *  @hidden</span>
-<span class="source-line-no">426</span><span id="line-426">     */</span>
-<span class="source-line-no">427</span><span id="line-427">    @Serial</span>
-<span class="source-line-no">428</span><span id="line-428">    private static final long serialVersionUID = 1729884766468723788L;</span>
-<span class="source-line-no">429</span><span id="line-429"></span>
-<span class="source-line-no">430</span><span id="line-430">        /*--------------*\</span>
-<span class="source-line-no">431</span><span id="line-431">    ====** Constructors **=====================================================</span>
-<span class="source-line-no">432</span><span id="line-432">        \*--------------*/</span>
-<span class="source-line-no">433</span><span id="line-433">    /**</span>
-<span class="source-line-no">434</span><span id="line-434">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
-<span class="source-line-no">435</span><span id="line-435">     *</span>
-<span class="source-line-no">436</span><span id="line-436">     *  @param  dimension   The dimension.</span>
-<span class="source-line-no">437</span><span id="line-437">     *  @param  value   The value.</span>
-<span class="source-line-no">438</span><span id="line-438">     */</span>
-<span class="source-line-no">439</span><span id="line-439">    public Volume( final Unit dimension, final BigDecimal value )</span>
-<span class="source-line-no">440</span><span id="line-440">    {</span>
-<span class="source-line-no">441</span><span id="line-441">        //---* Daddy's performing the null check ... *-------------------------</span>
-<span class="source-line-no">442</span><span id="line-442">        super( dimension, value, VOLUME_VALIDATOR );</span>
-<span class="source-line-no">443</span><span id="line-443">    }   //  Volume()</span>
-<span class="source-line-no">444</span><span id="line-444"></span>
-<span class="source-line-no">445</span><span id="line-445">    /**</span>
-<span class="source-line-no">446</span><span id="line-446">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
-<span class="source-line-no">447</span><span id="line-447">     *</span>
-<span class="source-line-no">448</span><span id="line-448">     *  @param  dimension   The dimension.</span>
-<span class="source-line-no">449</span><span id="line-449">     *  @param  value   The value; it must be possible to parse the given</span>
-<span class="source-line-no">450</span><span id="line-450">     *      String into a</span>
-<span class="source-line-no">451</span><span id="line-451">     *      {@link BigDecimal}.</span>
-<span class="source-line-no">452</span><span id="line-452">     *  @throws NumberFormatException   The provided value cannot be converted</span>
-<span class="source-line-no">453</span><span id="line-453">     *      into a {@code BigDecimal}.</span>
-<span class="source-line-no">454</span><span id="line-454">     */</span>
-<span class="source-line-no">455</span><span id="line-455">    public Volume( final Unit dimension, final String value ) throws NumberFormatException</span>
-<span class="source-line-no">456</span><span id="line-456">    {</span>
-<span class="source-line-no">457</span><span id="line-457">        //---* Daddy's performing the null check ... *-------------------------</span>
-<span class="source-line-no">458</span><span id="line-458">        super( dimension, value, VOLUME_VALIDATOR );</span>
-<span class="source-line-no">459</span><span id="line-459">    }   //  Volume()</span>
-<span class="source-line-no">460</span><span id="line-460"></span>
-<span class="source-line-no">461</span><span id="line-461">    /**</span>
-<span class="source-line-no">462</span><span id="line-462">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
-<span class="source-line-no">463</span><span id="line-463">     *</span>
-<span class="source-line-no">464</span><span id="line-464">     *  @param  &lt;N&gt; The type of {@code value}.</span>
-<span class="source-line-no">465</span><span id="line-465">     *  @param  dimension   The dimension.</span>
-<span class="source-line-no">466</span><span id="line-466">     *  @param  value   The value.</span>
-<span class="source-line-no">467</span><span id="line-467">     */</span>
-<span class="source-line-no">468</span><span id="line-468">    public &lt;N extends Number&gt; Volume( final Unit dimension, final N value )</span>
-<span class="source-line-no">469</span><span id="line-469">    {</span>
-<span class="source-line-no">470</span><span id="line-470">        //---* Daddy's performing the null check ... *-------------------------</span>
-<span class="source-line-no">471</span><span id="line-471">        super( dimension, value, VOLUME_VALIDATOR );</span>
-<span class="source-line-no">472</span><span id="line-472">    }   //  Volume()</span>
-<span class="source-line-no">473</span><span id="line-473"></span>
-<span class="source-line-no">474</span><span id="line-474">    /**</span>
-<span class="source-line-no">475</span><span id="line-475">     *  &lt;p&gt;{@summary Creates a new {@class} instance.}&lt;/p&gt;</span>
-<span class="source-line-no">476</span><span id="line-476">     *  &lt;p&gt;A volume can be determined by multiplication of length, width and</span>
-<span class="source-line-no">477</span><span id="line-477">     *  height.&lt;/p&gt;</span>
-<span class="source-line-no">478</span><span id="line-478">     *</span>
-<span class="source-line-no">479</span><span id="line-479">     *  @param  dimension   The dimension.</span>
-<span class="source-line-no">480</span><span id="line-480">     *  @param  length  The length.</span>
-<span class="source-line-no">481</span><span id="line-481">     *  @param  width   The width.</span>
-<span class="source-line-no">482</span><span id="line-482">     *  @param  height  The height.</span>
-<span class="source-line-no">483</span><span id="line-483">     */</span>
-<span class="source-line-no">484</span><span id="line-484">    public Volume( final Unit dimension, @SuppressWarnings( "UseOfConcreteClass" ) final Length length, @SuppressWarnings( "UseOfConcreteClass" ) final Length width, @SuppressWarnings( "UseOfConcreteClass" ) final Length height )</span>
-<span class="source-line-no">485</span><span id="line-485">    {</span>
-<span class="source-line-no">486</span><span id="line-486">        super( Unit.CUBIC_METER, requireNonNullArgument( length, "length" ).baseValue()</span>
-<span class="source-line-no">487</span><span id="line-487">            .multiply( requireNonNullArgument( width, "width" ).baseValue() )</span>
-<span class="source-line-no">488</span><span id="line-488">            .multiply( requireNonNullArgument( height, "height" ).baseValue() ), VOLUME_VALIDATOR );</span>
-<span class="source-line-no">489</span><span id="line-489">        setUnit( requireNonNullArgument( dimension, "dimension" ) );</span>
-<span class="source-line-no">490</span><span id="line-490">    }   //  Volume()</span>
-<span class="source-line-no">491</span><span id="line-491"></span>
-<span class="source-line-no">492</span><span id="line-492">    /**</span>
-<span class="source-line-no">493</span><span id="line-493">     *  &lt;p&gt;{@summary Creates a new {@class} instance.}&lt;/p&gt;</span>
-<span class="source-line-no">494</span><span id="line-494">     *  &lt;p&gt;A volume can be determined by multiplication of ground area and</span>
-<span class="source-line-no">495</span><span id="line-495">     *  height.&lt;/p&gt;</span>
-<span class="source-line-no">496</span><span id="line-496">     *</span>
-<span class="source-line-no">497</span><span id="line-497">     *  @param  dimension   The dimension.</span>
-<span class="source-line-no">498</span><span id="line-498">     *  @param  area    The ground area.</span>
-<span class="source-line-no">499</span><span id="line-499">     *  @param  height  The height.</span>
-<span class="source-line-no">500</span><span id="line-500">     */</span>
-<span class="source-line-no">501</span><span id="line-501">    public Volume( final Unit dimension, @SuppressWarnings( "UseOfConcreteClass" ) final Area area, @SuppressWarnings( "UseOfConcreteClass" ) final Length height )</span>
-<span class="source-line-no">502</span><span id="line-502">    {</span>
-<span class="source-line-no">503</span><span id="line-503">        super( Unit.CUBIC_METER, requireNonNullArgument( area, "area" ).baseValue()</span>
-<span class="source-line-no">504</span><span id="line-504">            .multiply( requireNonNullArgument( height, "height" ).baseValue() ), VOLUME_VALIDATOR );</span>
-<span class="source-line-no">505</span><span id="line-505">        setUnit( requireNonNullArgument( dimension, "dimension" ) );</span>
-<span class="source-line-no">506</span><span id="line-506">    }   //  Volume()</span>
-<span class="source-line-no">507</span><span id="line-507"></span>
-<span class="source-line-no">508</span><span id="line-508">        /*---------*\</span>
-<span class="source-line-no">509</span><span id="line-509">    ====** Methods **==========================================================</span>
-<span class="source-line-no">510</span><span id="line-510">        \*---------*/</span>
-<span class="source-line-no">511</span><span id="line-511">    /**</span>
-<span class="source-line-no">512</span><span id="line-512">     *  {@inheritDoc}</span>
-<span class="source-line-no">513</span><span id="line-513">     */</span>
-<span class="source-line-no">514</span><span id="line-514">    @Override</span>
-<span class="source-line-no">515</span><span id="line-515">    public final Volume clone()</span>
-<span class="source-line-no">516</span><span id="line-516">    {</span>
-<span class="source-line-no">517</span><span id="line-517">        @SuppressWarnings( "cast" )</span>
-<span class="source-line-no">518</span><span id="line-518">        final var retValue = super.clone();</span>
-<span class="source-line-no">519</span><span id="line-519"></span>
-<span class="source-line-no">520</span><span id="line-520">        //---* Done *----------------------------------------------------------</span>
-<span class="source-line-no">521</span><span id="line-521">        return retValue;</span>
-<span class="source-line-no">522</span><span id="line-522">    }   //  clone()</span>
-<span class="source-line-no">523</span><span id="line-523">}</span>
-<span class="source-line-no">524</span><span id="line-524">//  class Volume</span>
-<span class="source-line-no">525</span><span id="line-525"></span>
-<span class="source-line-no">526</span><span id="line-526">/*</span>
-<span class="source-line-no">527</span><span id="line-527"> *  End of File</span>
-<span class="source-line-no">528</span><span id="line-528"> */</span>
+<span class="source-line-no">425</span><span id="line-425">     *  @param  other   The other instance that will be copied.</span>
+<span class="source-line-no">426</span><span id="line-426">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">427</span><span id="line-427">     */</span>
+<span class="source-line-no">428</span><span id="line-428">    @SuppressWarnings( "unused" )</span>
+<span class="source-line-no">429</span><span id="line-429">    private Volume( final Volume other, final Unit dimension )</span>
+<span class="source-line-no">430</span><span id="line-430">    {</span>
+<span class="source-line-no">431</span><span id="line-431">        super( other, dimension );</span>
+<span class="source-line-no">432</span><span id="line-432">    }   //  Volume()</span>
+<span class="source-line-no">433</span><span id="line-433"></span>
+<span class="source-line-no">434</span><span id="line-434">    /**</span>
+<span class="source-line-no">435</span><span id="line-435">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
+<span class="source-line-no">436</span><span id="line-436">     *</span>
+<span class="source-line-no">437</span><span id="line-437">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">438</span><span id="line-438">     *  @param  value   The value.</span>
+<span class="source-line-no">439</span><span id="line-439">     */</span>
+<span class="source-line-no">440</span><span id="line-440">    public Volume( final Unit dimension, final BigDecimal value )</span>
+<span class="source-line-no">441</span><span id="line-441">    {</span>
+<span class="source-line-no">442</span><span id="line-442">        //---* Daddy's performing the null check ... *-------------------------</span>
+<span class="source-line-no">443</span><span id="line-443">        super( dimension, value, VOLUME_VALIDATOR );</span>
+<span class="source-line-no">444</span><span id="line-444">    }   //  Volume()</span>
+<span class="source-line-no">445</span><span id="line-445"></span>
+<span class="source-line-no">446</span><span id="line-446">    /**</span>
+<span class="source-line-no">447</span><span id="line-447">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
+<span class="source-line-no">448</span><span id="line-448">     *</span>
+<span class="source-line-no">449</span><span id="line-449">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">450</span><span id="line-450">     *  @param  value   The value; it must be possible to parse the given</span>
+<span class="source-line-no">451</span><span id="line-451">     *      String into a</span>
+<span class="source-line-no">452</span><span id="line-452">     *      {@link BigDecimal}.</span>
+<span class="source-line-no">453</span><span id="line-453">     *  @throws NumberFormatException   The provided value cannot be converted</span>
+<span class="source-line-no">454</span><span id="line-454">     *      into a {@code BigDecimal}.</span>
+<span class="source-line-no">455</span><span id="line-455">     */</span>
+<span class="source-line-no">456</span><span id="line-456">    public Volume( final Unit dimension, final String value ) throws NumberFormatException</span>
+<span class="source-line-no">457</span><span id="line-457">    {</span>
+<span class="source-line-no">458</span><span id="line-458">        //---* Daddy's performing the null check ... *-------------------------</span>
+<span class="source-line-no">459</span><span id="line-459">        super( dimension, value, VOLUME_VALIDATOR );</span>
+<span class="source-line-no">460</span><span id="line-460">    }   //  Volume()</span>
+<span class="source-line-no">461</span><span id="line-461"></span>
+<span class="source-line-no">462</span><span id="line-462">    /**</span>
+<span class="source-line-no">463</span><span id="line-463">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
+<span class="source-line-no">464</span><span id="line-464">     *</span>
+<span class="source-line-no">465</span><span id="line-465">     *  @param  &lt;N&gt; The type of {@code value}.</span>
+<span class="source-line-no">466</span><span id="line-466">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">467</span><span id="line-467">     *  @param  value   The value.</span>
+<span class="source-line-no">468</span><span id="line-468">     */</span>
+<span class="source-line-no">469</span><span id="line-469">    public &lt;N extends Number&gt; Volume( final Unit dimension, final N value )</span>
+<span class="source-line-no">470</span><span id="line-470">    {</span>
+<span class="source-line-no">471</span><span id="line-471">        //---* Daddy's performing the null check ... *-------------------------</span>
+<span class="source-line-no">472</span><span id="line-472">        super( dimension, value, VOLUME_VALIDATOR );</span>
+<span class="source-line-no">473</span><span id="line-473">    }   //  Volume()</span>
+<span class="source-line-no">474</span><span id="line-474"></span>
+<span class="source-line-no">475</span><span id="line-475">    /**</span>
+<span class="source-line-no">476</span><span id="line-476">     *  &lt;p&gt;{@summary Creates a new {@class} instance.}&lt;/p&gt;</span>
+<span class="source-line-no">477</span><span id="line-477">     *  &lt;p&gt;A volume can be determined by multiplication of length, width and</span>
+<span class="source-line-no">478</span><span id="line-478">     *  height.&lt;/p&gt;</span>
+<span class="source-line-no">479</span><span id="line-479">     *</span>
+<span class="source-line-no">480</span><span id="line-480">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">481</span><span id="line-481">     *  @param  length  The length.</span>
+<span class="source-line-no">482</span><span id="line-482">     *  @param  width   The width.</span>
+<span class="source-line-no">483</span><span id="line-483">     *  @param  height  The height.</span>
+<span class="source-line-no">484</span><span id="line-484">     */</span>
+<span class="source-line-no">485</span><span id="line-485">    public Volume( final Unit dimension, @SuppressWarnings( "UseOfConcreteClass" ) final Length length, @SuppressWarnings( "UseOfConcreteClass" ) final Length width, @SuppressWarnings( "UseOfConcreteClass" ) final Length height )</span>
+<span class="source-line-no">486</span><span id="line-486">    {</span>
+<span class="source-line-no">487</span><span id="line-487">        super( Unit.CUBIC_METER, requireNonNullArgument( length, "length" ).baseValue()</span>
+<span class="source-line-no">488</span><span id="line-488">            .multiply( requireNonNullArgument( width, "width" ).baseValue() )</span>
+<span class="source-line-no">489</span><span id="line-489">            .multiply( requireNonNullArgument( height, "height" ).baseValue() ), VOLUME_VALIDATOR );</span>
+<span class="source-line-no">490</span><span id="line-490">        setUnit( requireNonNullArgument( dimension, "dimension" ) );</span>
+<span class="source-line-no">491</span><span id="line-491">    }   //  Volume()</span>
+<span class="source-line-no">492</span><span id="line-492"></span>
+<span class="source-line-no">493</span><span id="line-493">    /**</span>
+<span class="source-line-no">494</span><span id="line-494">     *  &lt;p&gt;{@summary Creates a new {@class} instance.}&lt;/p&gt;</span>
+<span class="source-line-no">495</span><span id="line-495">     *  &lt;p&gt;A volume can be determined by multiplication of ground area and</span>
+<span class="source-line-no">496</span><span id="line-496">     *  height.&lt;/p&gt;</span>
+<span class="source-line-no">497</span><span id="line-497">     *</span>
+<span class="source-line-no">498</span><span id="line-498">     *  @param  dimension   The dimension.</span>
+<span class="source-line-no">499</span><span id="line-499">     *  @param  area    The ground area.</span>
+<span class="source-line-no">500</span><span id="line-500">     *  @param  height  The height.</span>
+<span class="source-line-no">501</span><span id="line-501">     */</span>
+<span class="source-line-no">502</span><span id="line-502">    public Volume( final Unit dimension, @SuppressWarnings( "UseOfConcreteClass" ) final Area area, @SuppressWarnings( "UseOfConcreteClass" ) final Length height )</span>
+<span class="source-line-no">503</span><span id="line-503">    {</span>
+<span class="source-line-no">504</span><span id="line-504">        super( Unit.CUBIC_METER, requireNonNullArgument( area, "area" ).baseValue()</span>
+<span class="source-line-no">505</span><span id="line-505">            .multiply( requireNonNullArgument( height, "height" ).baseValue() ), VOLUME_VALIDATOR );</span>
+<span class="source-line-no">506</span><span id="line-506">        setUnit( requireNonNullArgument( dimension, "dimension" ) );</span>
+<span class="source-line-no">507</span><span id="line-507">    }   //  Volume()</span>
+<span class="source-line-no">508</span><span id="line-508"></span>
+<span class="source-line-no">509</span><span id="line-509">        /*---------*\</span>
+<span class="source-line-no">510</span><span id="line-510">    ====** Methods **==========================================================</span>
+<span class="source-line-no">511</span><span id="line-511">        \*---------*/</span>
+<span class="source-line-no">512</span><span id="line-512">    /**</span>
+<span class="source-line-no">513</span><span id="line-513">     *  {@inheritDoc}</span>
+<span class="source-line-no">514</span><span id="line-514">     */</span>
+<span class="source-line-no">515</span><span id="line-515">    @Override</span>
+<span class="source-line-no">516</span><span id="line-516">    public final Volume clone()</span>
+<span class="source-line-no">517</span><span id="line-517">    {</span>
+<span class="source-line-no">518</span><span id="line-518">        @SuppressWarnings( "cast" )</span>
+<span class="source-line-no">519</span><span id="line-519">        final var retValue = super.clone();</span>
+<span class="source-line-no">520</span><span id="line-520"></span>
+<span class="source-line-no">521</span><span id="line-521">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">522</span><span id="line-522">        return retValue;</span>
+<span class="source-line-no">523</span><span id="line-523">    }   //  clone()</span>
+<span class="source-line-no">524</span><span id="line-524">}</span>
+<span class="source-line-no">525</span><span id="line-525">//  class Volume</span>
+<span class="source-line-no">526</span><span id="line-526"></span>
+<span class="source-line-no">527</span><span id="line-527">/*</span>
+<span class="source-line-no">528</span><span id="line-528"> *  End of File</span>
+<span class="source-line-no">529</span><span id="line-529"> */</span>
 
 
 

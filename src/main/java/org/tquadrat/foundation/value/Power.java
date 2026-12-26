@@ -76,22 +76,22 @@ public final class Power extends ValueBase<Unit,Power>
          *  <p>{@summary An erg per second.}</p>
          *  <p>This is the unit of power in the CGS unit system.</p>
          */
-        ERG_PER_SECOND( ERG.factor().divide( SECOND.factor(), VALUE_MATH_CONTEXT ), "erg/s" ),
+        ERG_PER_SECOND( ERG.factor().divide( SECOND.factor(), CALCULATION_MATH_CONTEXT ), "erg/s", 0 ),
 
         /**
          *  <p>{@summary A micro Watt.}</p>
          */
-        MICROWATT( new BigDecimal( "1E-6" ), "µW" ),
+        MICROWATT( new BigDecimal( "1E-6" ), "µW", 0 ),
 
         /**
          *  <p>{@summary A milli Watt.}</p>
          */
-        MILLIWATT( new BigDecimal( "1E-3" ), "mW" ),
+        MILLIWATT( new BigDecimal( "1E-3" ), "mW", 0 ),
 
         /**
          *  <p>{@summary A BTU per hour.}</p>
          */
-        BTU_PER_HOUR( BTU.factor().divide( HOUR.factor(), VALUE_MATH_CONTEXT ), "BTU/h" ),
+        BTU_PER_HOUR( BTU.factor().divide( HOUR.factor(), CALCULATION_MATH_CONTEXT ), "BTU/h", 0 ),
 
         /**
          *  <p>{@summary A Watt.}</p>
@@ -123,12 +123,12 @@ public final class Power extends ValueBase<Unit,Power>
         /**
          *  <p>{@summary A kilocalorie per hour.}</p>
          */
-        KILOCALORIE_PER_HOUR( KILOCALORIE.factor().divide( HOUR.factor(), VALUE_MATH_CONTEXT ), "kcal/h", 1 ),
+        KILOCALORIE_PER_HOUR( KILOCALORIE.factor().divide( HOUR.factor(), CALCULATION_MATH_CONTEXT ), "kcal/h", 1 ),
 
         /**
          *  <p>{@summary A calorie per second.}</p>
          */
-        CALORIE_PER_SECOND( CALORIE.factor().divide( SECOND.factor(), VALUE_MATH_CONTEXT ), "cal/s", 1 ),
+        CALORIE_PER_SECOND( CALORIE.factor().divide( SECOND.factor(), CALCULATION_MATH_CONTEXT ), "cal/s", 1 ),
 
         /**
          *  <p>{@summary A kilopond meter per second.}</p>
@@ -139,19 +139,19 @@ public final class Power extends ValueBase<Unit,Power>
          *  <p>{@summary A metric 'horsepower' (&quot;Pferdestärke&quot;) as
          *  used in Europe and Asia.}</p>
          */
-        HORSE_POWER_METRIC( new BigDecimal( "735.49875" ), "PS" ),
+        HORSE_POWER_METRIC( new BigDecimal( "735.49875" ), "PS", 0 ),
 
         /**
          *  <p>{@summary An imperial/mechanical 'horsepower'.} This is used
          *  mainly in UK and the USA.</p>
          */
-        HORSE_POWER_IMPERIAL( new BigDecimal( "745.699872" ), "hp" ),
+        HORSE_POWER_IMPERIAL( new BigDecimal( "745.699872" ), "hp", 0 ),
 
         /**
          *  <p>{@summary An electrical 'horsepower'.} Exclusively used for
          *  electric motors.</p>
          */
-        HORSE_POWER_ELECTRICAL( BigDecimal.valueOf( 746L ), "hp(E)" ),
+        HORSE_POWER_ELECTRICAL( BigDecimal.valueOf( 746L ), "hp(E)", 0 ),
 
         /**
          *  <p>{@summary A kilowatt.}</p>
@@ -226,18 +226,6 @@ public final class Power extends ValueBase<Unit,Power>
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
-        /**
-         *  <p>{@summary Creates a new {@class} instance, with a default
-         *  precision of zero mantissa digits.}</p>
-         *
-         *  @param  factor  The factor.
-         *  @param  unitSymbol    The unit symbol String.
-         */
-        private Unit( final BigDecimal factor, final String unitSymbol )
-        {
-            this( factor, unitSymbol, 0 );
-        }   //  Unit()
-
         /**
          *  <p>{@summary {@constructor}}</p>
          *
@@ -321,14 +309,25 @@ public final class Power extends ValueBase<Unit,Power>
     /**
      *  <p>{@summary {@constructor}}</p>
      *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Power( final Power other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Power()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
      *  @param  dimension   The dimension.
      *  @param  value   The value.
      */
     public Power( final Unit dimension, final BigDecimal value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  PowerValue()
 
     /**
@@ -344,8 +343,7 @@ public final class Power extends ValueBase<Unit,Power>
     public Power( final Unit dimension, final String value ) throws NumberFormatException
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  PowerValue()
 
     /**
@@ -358,8 +356,7 @@ public final class Power extends ValueBase<Unit,Power>
     public <N extends Number> Power( final Unit dimension, final N value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  PowerValue()
 
         /*---------*\

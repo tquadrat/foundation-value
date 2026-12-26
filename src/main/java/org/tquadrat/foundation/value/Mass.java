@@ -24,6 +24,7 @@ import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
 import java.io.Serial;
 import java.math.BigDecimal;
+import java.util.function.BiPredicate;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -72,20 +73,22 @@ public final class Mass extends ValueBase<Unit,Mass>
         /**
          *  <p>{@summary A milligram.}</p>
          */
-        MILLIGRAM( new BigDecimal( "0.000001" ), "mg" ),
+        MILLIGRAM( new BigDecimal( "0.000001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mg", 0 ),
 
         /**
          *  <p>{@summary An imperial pound (Avoirdupois), 7000
          *  {@linkplain #GRAIN grain}.}</p>
          */
-        POUND( new BigDecimal( "0.45359237" ), "lb." ),
+        @SuppressWarnings( "FieldNamingConvention" )
+        POUND( new BigDecimal( "0.45359237" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "lb.", 1 ),
 
         /**
          *  <p>{@summary An English grain.} This unit is still in use to define
          *  the mass of firearm bullets, arrow heads, or the explosives load
          *  for firearm cartridges.</p>
          */
-        GRAIN( POUND.factor().divide( BigDecimal.valueOf( 7000 ), VALUE_MATH_CONTEXT ), "gr." ),
+        @SuppressWarnings( "FieldNamingConvention" )
+        GRAIN( POUND.factor().divide( BigDecimal.valueOf( 7000 ), CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "gr.", 1 ),
 
         /**
          *  <p>{@summary A metric carat; this is defined as 0.2&nbsp;g.}
@@ -93,37 +96,39 @@ public final class Mass extends ValueBase<Unit,Mass>
          *  &quot;ct&quot; is widely accepted. That is why we use it here as
          *  well.</p>
          */
-        CARAT( new BigDecimal( "0.0002" ), "ct" ),
+        @SuppressWarnings( "FieldNamingConvention" )
+        CARAT( new BigDecimal( "0.0002" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "ct", 1 ),
 
         /**
          *  <p>{@summary A gram.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        GRAM( new BigDecimal( "0.001" ), "g" ),
+        GRAM( new BigDecimal( "0.001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "g", 1 ),
 
         /**
          *  <p>{@summary An ounce (Avoirdupois), a 1/16 of a
          *  {@linkplain #POUND pound}.}</p>
          */
-        OUNCE( POUND.factor().divide( BigDecimal.valueOf( 16L ), VALUE_MATH_CONTEXT ), "oz." ),
+        @SuppressWarnings( "FieldNamingConvention" )
+        OUNCE( POUND.factor().divide( BigDecimal.valueOf( 16L ), CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "oz.", 1 ),
 
         /**
          *  <p>{@summary A dram (Avoirdupois), a 1/16 of an
          *  {@linkplain #OUNCE ounce}.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        DRAM( OUNCE.factor().divide( BigDecimal.valueOf( 16L ), VALUE_MATH_CONTEXT ), "dr." ),
+        DRAM( OUNCE.factor().divide( BigDecimal.valueOf( 16L ), CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "dr.", 1 ),
 
         /**
          *  <p>{@summary A troy ounce (same as <i>Apothecaries Ounce</i>, as
          *  used for precious metals).}</p>
          */
-        TROY_OUNCE( new BigDecimal( "0.0311034768" ), "oz.tr." ),
+        TROY_OUNCE( new BigDecimal( "0.0311034768" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "oz.tr.", 1 ),
 
         /**
          *  <p>{@summary A kilogram.}</p>
          */
-        KILOGRAM( BigDecimal.ONE, "kg" ),
+        KILOGRAM( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "kg", 3),
 
         /**
          *  <p>{@summary A stone; although abandoned since 1985, it will still
@@ -131,7 +136,8 @@ public final class Mass extends ValueBase<Unit,Mass>
          *  weight.}</p>
          *  <p>1&nbsp;st&nbsp;=&nbsp;14&nbsp;{@linkplain #POUND lb.}&nbsp;=&nbsp;224&nbsp;{@linkplain #OUNCE oz.}&nbsp;=&nbsp;3584&nbsp;{@linkplain #DRAM dr.}</p>
          */
-        STONE( POUND.factor().multiply( BigDecimal.valueOf( 14L ) ), "st" ),
+        @SuppressWarnings( "FieldNamingConvention" )
+        STONE( POUND.factor().multiply( BigDecimal.valueOf( 14L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "st", 0 ),
 
         /**
          *  <p>{@summary A Zentner.} This is the German version with
@@ -143,12 +149,12 @@ public final class Mass extends ValueBase<Unit,Mass>
          *  <p>This weight unit is often used for coal, potatoes, grain and
          *  alike.</p>
          */
-        ZENTNER( BigDecimal.valueOf( 50L ), "Ztr." ),
+        ZENTNER( BigDecimal.valueOf( 50L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "Ztr.", 0 ),
 
         /**
          *  <p>{@summary A Deciton (metric).}
          */
-        DECITON( BigDecimal.valueOf( 100L ), "dt" ),
+        DECITON( BigDecimal.valueOf( 100L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "dt", 2 ),
 
         /**
          *  <p>{@summary A Doppelzentner.} This is the German version with
@@ -156,40 +162,40 @@ public final class Mass extends ValueBase<Unit,Mass>
          *  <p>This weight unit is often used for coal, potatoes, grain and
          *  alike.</p>
          */
-        DOPPELZENTNER( DECITON.factor(), "q" ),
+        DOPPELZENTNER( DECITON.factor(), "q", 0 ),
 
         /**
          *  <p>{@summary A short ton (2000 pound avoirdupois).}</p>
          */
-        SHORT_TON( new BigDecimal( "907.18474" ), "to." ),
+        SHORT_TON( new BigDecimal( "907.18474" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "to.", 1 ),
 
         /**
          *  <p>{@summary A metric ton.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        TON( BigDecimal.valueOf( 1_000L ), "t" ),
+        TON( BigDecimal.valueOf( 1_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "t", 3 ),
 
         /**
          *  <p>{@summary A kilo ton.}</p>
          */
-        KILOTON( TON.factor().multiply( BigDecimal.valueOf( 1_000L ) ), "kt" ),
+        KILOTON( TON.factor().multiply( BigDecimal.valueOf( 1_000L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kt", 3 ),
 
         /**
          *  <p>{@summary A mega ton (metric).}</p>
          */
-        MEGATON( KILOTON.factor().multiply( BigDecimal.valueOf( 1_000L ) ), "Mt" ),
+        MEGATON( KILOTON.factor().multiply( BigDecimal.valueOf( 1_000L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "Mt", 3 ),
 
         /**
          *  <p>{@summary The mass of our planet Earth.} This is often used when
          *  comparing masses of astronomical objects.</p>
          */
-        EARTH_MASS( new BigDecimal( "5.9722E+24" ), "EarthMass" ),
+        EARTH_MASS( new BigDecimal( "5.9722E+24" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "EarthMass", 1 ),
 
         /**
          *  <p>{@summary The (estimated) mass of our sun.} This is often used when
          *  comparing stars.</p>
          */
-        SOLAR_MASS( new BigDecimal( "1.989E+30" ), "SolarMass" );
+        SOLAR_MASS( new BigDecimal( "1.989E+30" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "SolarMass", 1 );
 
             /*------------*\
         ====** Attributes **===================================================
@@ -212,18 +218,6 @@ public final class Mass extends ValueBase<Unit,Mass>
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
-        /**
-         *  <p>{@summary Creates a new {@class} instance with a default
-         *  precision of zero mantissa digits.}</p>
-         *
-         *  @param  factor  The factor.
-         *  @param  unitSymbol    The unit string.
-         */
-        private Unit( final BigDecimal factor, final String unitSymbol )
-        {
-            this( factor, unitSymbol, 0 );
-        }   //  Unit()
-
         /**
          *  <p>{@summary {@constructor}}</p>
          *
@@ -288,6 +282,15 @@ public final class Mass extends ValueBase<Unit,Mass>
     }
     //  enum Unit
 
+        /*-----------*\
+    ====** Constants **========================================================
+        \*-----------*/
+    /**
+     *  <p>{@summary The validator for masses.}</p>
+     *  <p>A mass may not be less than 0.</p>
+     */
+    private static final BiPredicate<Mass.Unit,BigDecimal> MASS_VALIDATOR = ( _, value) -> !(value.signum() < 0);
+
         /*------------------------*\
     ====** Static Initialisations **===========================================
         \*------------------------*/
@@ -306,13 +309,24 @@ public final class Mass extends ValueBase<Unit,Mass>
     /**
      *  <p>{@summary {@constructor}}</p>
      *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Mass( final Mass other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Mass()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
      *  @param  dimension   The dimension.
      *  @param  value   The value.
      */
     public Mass( final Unit dimension, final BigDecimal value )
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, MASS_VALIDATOR );
     }   //  MassValue()
 
     /**
@@ -327,8 +341,7 @@ public final class Mass extends ValueBase<Unit,Mass>
      */
     public Mass( final Unit dimension, final String value ) throws NumberFormatException
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, MASS_VALIDATOR );
     }   //  MassValue()
 
     /**
@@ -340,8 +353,7 @@ public final class Mass extends ValueBase<Unit,Mass>
      */
     public <N extends Number> Mass( final Unit dimension, final N value )
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, MASS_VALIDATOR );
     }   //  MassValue()
 
         /*---------*\

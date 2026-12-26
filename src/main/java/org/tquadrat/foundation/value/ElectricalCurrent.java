@@ -69,27 +69,27 @@ public final class ElectricalCurrent extends ValueBase<Unit,ElectricalCurrent>
         /**
          *  <p>{@summary A nano ampere.}</p>
          */
-        NANOAMPERE( new BigDecimal( "0.000000001" ), "nA" ),
+        NANOAMPERE( new BigDecimal( "0.000000001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "nA", 0 ),
 
         /**
          *  <p>{@summary A mikro ampere.}</p>
          */
-        MICROAMPERE( new BigDecimal( "0.000001" ), "µA" ),
+        MICROAMPERE( new BigDecimal( "0.000001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "µA", 0 ),
 
         /**
          *  <p>{@summary A milli ampere.}</p>
          */
-        MILLIAMPERE( new BigDecimal( "0.001" ), "mA" ),
+        MILLIAMPERE( new BigDecimal( "0.001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mA", 0 ),
 
         /**
          *  <p>{@summary An ampere.}</p>
          */
-        AMPERE( BigDecimal.ONE, "A", 1 ),
+        AMPERE( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "A", 1 ),
 
         /**
          *  <p>{@summary A kilo ampere.}</p>
          */
-        KILOAMPERE( BigDecimal.valueOf( 1_000 ), "kA", 1 );
+        KILOAMPERE( BigDecimal.valueOf( 1_000 ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kA", 1 );
 
             /*------------*\
         ====** Attributes **===================================================
@@ -112,18 +112,6 @@ public final class ElectricalCurrent extends ValueBase<Unit,ElectricalCurrent>
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
-        /**
-         *  <p>{@summary Creates a new {@class} instance, with a default
-         *  precision of zero mantissa digits.}</p>
-         *
-         *  @param  factor  The factor.
-         *  @param  unitSymbol    The unit symbol String.
-         */
-        private Unit( final BigDecimal factor, final String unitSymbol )
-        {
-            this( factor, unitSymbol, 0 );
-        }   //  Unit()
-
         /**
          *  <p>{@summary {@constructor}}</p>>
          *
@@ -205,6 +193,18 @@ public final class ElectricalCurrent extends ValueBase<Unit,ElectricalCurrent>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private ElectricalCurrent( final ElectricalCurrent other, final ElectricalCurrent.Unit dimension )
+    {
+        super( other, dimension );
+    }   //  ElectricalCurrent()
+
+    /**
      *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  dimension   The dimension.
@@ -213,8 +213,7 @@ public final class ElectricalCurrent extends ValueBase<Unit,ElectricalCurrent>
     public ElectricalCurrent( final Unit dimension, final BigDecimal value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  ElectricalCurrent()
 
     /**
@@ -230,8 +229,7 @@ public final class ElectricalCurrent extends ValueBase<Unit,ElectricalCurrent>
     public ElectricalCurrent( final Unit dimension, final String value ) throws NumberFormatException
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  ElectricalCurrent()
 
     /**
@@ -244,8 +242,7 @@ public final class ElectricalCurrent extends ValueBase<Unit,ElectricalCurrent>
     public <N extends Number> ElectricalCurrent( final Unit dimension, final N value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  ElectricalCurrent()
 
         /*---------*\

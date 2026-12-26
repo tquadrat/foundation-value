@@ -28,7 +28,7 @@ import static org.tquadrat.foundation.lang.Objects.isNull;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
-import static org.tquadrat.foundation.lang.value.DimensionedValue.VALUE_MATH_CONTEXT;
+import static org.tquadrat.foundation.lang.value.DimensionedValue.CALCULATION_MATH_CONTEXT;
 import static org.tquadrat.foundation.util.StringUtils.padRight;
 
 import java.io.Serial;
@@ -328,7 +328,7 @@ public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>
      */
     public final CurrencyValue copy( final Currency unit, final BigDecimal conversionFactor )
     {
-        final var retValue = new CurrencyValue( requireNonNullArgument( unit, "unit" ), m_Value.multiply( requireNonNullArgument( conversionFactor, "conversionFactor" ), VALUE_MATH_CONTEXT ) );
+        final var retValue = new CurrencyValue( requireNonNullArgument( unit, "unit" ), m_Value.multiply( requireNonNullArgument( conversionFactor, "conversionFactor" ), CALCULATION_MATH_CONTEXT ) );
 
         //---* Done *----------------------------------------------------------
         return retValue;

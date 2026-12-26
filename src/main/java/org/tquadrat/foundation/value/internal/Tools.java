@@ -21,9 +21,7 @@ import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.i18n.I18nUtil.loadResourceBundle;
 import static org.tquadrat.foundation.i18n.I18nUtil.retrieveText;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
-import static org.tquadrat.foundation.lang.value.DimensionedValue.VALUE_MATH_CONTEXT;
 
-import java.math.BigDecimal;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 
@@ -36,14 +34,14 @@ import org.tquadrat.foundation.i18n.BaseBundleName;
 /**
  *  <p>{@summary Internal utilities for the value module.}</p>
  *
- *  @version $Id: Tools.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @version $Id: Tools.java 1360 2026-12-25 17:23:50Z tquadrat $
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @UMLGraph.link
  *  @since 0.1.0
  */
 @SuppressWarnings( "NewClassNamingConvention" )
 @UtilityClass
-@ClassVersion( sourceVersion = "$Id: Tools.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Tools.java 1360 2026-12-25 17:23:50Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public final class Tools
 {
@@ -55,60 +53,6 @@ public final class Tools
      */
     @BaseBundleName
     public static final String BASE_BUNDLE_NAME = "org.tquadrat.foundation.value.Texts";
-
-    /**
-     *  <p>{@summary 1/3}</p>
-     */
-    @SuppressWarnings( "FieldNamingConvention" )
-    public static final BigDecimal V1t3 = BigDecimal.ONE.divide( new BigDecimal( 3 ), VALUE_MATH_CONTEXT );
-
-    /**
-     *  <p>{@summary 5/9}</p>
-     */
-    @SuppressWarnings( "FieldNamingConvention" )
-    public static final BigDecimal V5t9 = new BigDecimal( 5 ).divide( new BigDecimal( 9 ), VALUE_MATH_CONTEXT );
-
-    /**
-     *  <p>{@summary 0.525}</p>
-     */
-    @SuppressWarnings( "FieldNamingConvention" )
-    public static final BigDecimal V0t525 = new BigDecimal( "0.525" );
-
-    /**
-     *  <p>{@summary 0.8}</p>
-     */
-    @SuppressWarnings( "FieldNamingConvention" )
-    public static final BigDecimal V0p8 = new BigDecimal( "0.8" );
-
-    /**
-     *  <p>{@summary 1.5}</p>
-     */
-    @SuppressWarnings( "FieldNamingConvention" )
-    public static final BigDecimal V1p5 = new BigDecimal( "1.5" );
-
-    /**
-     *  <p>{@summary 7.5}</p>
-     */
-    @SuppressWarnings( "FieldNamingConvention" )
-    public static final BigDecimal V7p5 = new BigDecimal( "7.5" );
-
-    /**
-     *  <p>{@summary 32}</p>
-     */
-    @SuppressWarnings( "FieldNamingConvention" )
-    public static final BigDecimal V32 = new BigDecimal( 32 );
-
-    /**
-     *  <p>{@summary 100}</p>
-     */
-    @SuppressWarnings( "FieldNamingConvention" )
-    public static final BigDecimal V100 = new BigDecimal( 100 );
-
-    /**
-     *  <p>{@summary 273.15}</p>
-     */
-    @SuppressWarnings( "FieldNamingConvention" )
-    public static final BigDecimal V273 = new BigDecimal( "273.15" );
 
         /*------------------------*\
     ====** Static Initialisations **===========================================

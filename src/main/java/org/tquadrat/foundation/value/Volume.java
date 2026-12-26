@@ -79,7 +79,7 @@ public final class Volume extends ValueBase<Unit,Volume>
         /**
          *  <p>{@summary A cubic millimeter.}</p>
          */
-        CUBIC_MILLIMETER( MILLIMETER.factor().pow( 3, VALUE_MATH_CONTEXT ), "mm^3" )
+        CUBIC_MILLIMETER( MILLIMETER.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mm^3", 0 )
         {
             /**
              *  {@inheritDoc}
@@ -91,12 +91,12 @@ public final class Volume extends ValueBase<Unit,Volume>
         /**
          *  <p>{@summary A micro liter.}</p>
          */
-        MICRO_LITER( CUBIC_MILLIMETER.factor(), "µl" ),
+        MICRO_LITER( CUBIC_MILLIMETER.factor(), "µl", 0 ),
 
         /**
          *  <p>{@summary A cubic centimeter.}</p>
          */
-        CUBIC_CENTIMETER( CENTIMETER.factor().pow( 3, VALUE_MATH_CONTEXT ), "cm^3" )
+        CUBIC_CENTIMETER( CENTIMETER.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "cm^3", 0 )
         {
             /**
              *  {@inheritDoc}
@@ -108,17 +108,17 @@ public final class Volume extends ValueBase<Unit,Volume>
         /**
          *  <p>{@summary A milliliter.}</p>
          */
-        MILLI_LITER( CUBIC_CENTIMETER.factor(), "ml" ),
+        MILLI_LITER( CUBIC_CENTIMETER.factor(), "ml", 1 ),
 
         /**
          *  <p>{@summary A centiliter.}</p>
          */
-        CENTI_LITER( new BigDecimal( "0.00001" ), "cl" ),
+        CENTI_LITER( new BigDecimal( "0.00001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "cl", 0 ),
 
         /**
          *  <p>{@summary A cubic inch.}</p>
          */
-        CUBIC_INCH( INCH.factor().pow( 3, VALUE_MATH_CONTEXT ), "in^3",1 )
+        CUBIC_INCH( INCH.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "in^3",1 )
         {
             /**
              *  {@inheritDoc}
@@ -130,22 +130,22 @@ public final class Volume extends ValueBase<Unit,Volume>
         /**
          *  <p>{@summary An imperial fluid ounce.}</p>
          */
-        FLUID_OUNCE_IMPERIAL( new BigDecimal( "0.0000284130625" ), "floz" ),
+        FLUID_OUNCE_IMPERIAL( new BigDecimal( "0.0000284130625" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "floz", 1 ),
 
         /**
          *  <p>{@summary A deciliter.}</p>
          */
-        DECI_LITER( new BigDecimal( "0.0001" ), "dl" ),
+        DECI_LITER( new BigDecimal( "0.0001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "dl", 0 ),
 
         /**
          *  <p>{@summary A pint liquid imperial.}</p>
          */
-        PINT_LIQUID_IMPERIAL( new BigDecimal( "0.00056826128524935" ), "pt",1 ),
+        PINT_LIQUID_IMPERIAL( new BigDecimal( "0.00056826128524935" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "pt",1 ),
 
         /**
          *  <p>{@summary A cubic decimeter.}</p>
          */
-        CUBIC_DECIMETER( DECIMETER.factor().pow( 3, VALUE_MATH_CONTEXT ), "dm^3",1 )
+        CUBIC_DECIMETER( DECIMETER.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "dm^3",1 )
         {
             /**
              *  {@inheritDoc}
@@ -157,6 +157,7 @@ public final class Volume extends ValueBase<Unit,Volume>
         /**
          *  <p>{@summary A litre.}</p>
          */
+        @SuppressWarnings( "FieldNamingConvention" )
         LITER( CUBIC_DECIMETER.factor(), "l",1 ),
 
         /**
@@ -165,12 +166,12 @@ public final class Volume extends ValueBase<Unit,Volume>
          *  often on a colloquial basis in Germany and other German-speaking
          *  countries to describe an amount of about 10&nbsp;litres.</p>
          */
-        BUCKET( LITER.factor().multiply( BigDecimal.TEN ), "Eimer" ),
+        BUCKET( LITER.factor().multiply( BigDecimal.TEN ).setScale( VALUE_SCALE, ROUNDING_MODE ), "Eimer", 0 ),
 
         /**
          *  <p>{@summary A US (liquid) gallon.}</p>
          */
-        US_GALLON( new BigDecimal( "0.003785411784" ), "USGallon",1 )
+        US_GALLON( new BigDecimal( "0.003785411784" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "USGallon",1 )
         {
             /**
              *  {@inheritDoc}
@@ -182,12 +183,12 @@ public final class Volume extends ValueBase<Unit,Volume>
         /**
          *  <p>{@summary An imperial gallon.}</p>
          */
-        GALLON( new BigDecimal( "0.00454609" ), "gal",1 ),
+        GALLON( new BigDecimal( "0.00454609" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "gal",1 ),
 
         /**
          *  <p>{@summary A cubic foot.}</p>
          */
-        CUBIC_FOOT( FOOT.factor().pow( 3, VALUE_MATH_CONTEXT ), "ft^3" )
+        CUBIC_FOOT( FOOT.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "ft^3", 0 )
         {
             /**
              *  {@inheritDoc}
@@ -199,12 +200,12 @@ public final class Volume extends ValueBase<Unit,Volume>
         /**
          *  <p>{@summary A hekto litre.}</p>
          */
-        HEKTO_LITER( new BigDecimal( "0.1" ), "hl",1 ),
+        HEKTO_LITER( new BigDecimal( "0.1" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "hl",1 ),
 
         /**
          *  <p>{@summary A barrel as used for mineral oil.}</p>
          */
-        BARREL_OIL( new BigDecimal( "0.158987294928" ), "barrel(oil)" )
+        BARREL_OIL( new BigDecimal( "0.158987294928" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "barrel(oil)", 0 )
         {
             /**
              *  {@inheritDoc}
@@ -216,7 +217,7 @@ public final class Volume extends ValueBase<Unit,Volume>
         /**
          *  <p>{@summary An imperial barrel.}</p>
          */
-        IMPERIAL_BARREL( new BigDecimal( "0.16365924" ), "barrel(imperial)",1 )
+        IMPERIAL_BARREL( new BigDecimal( "0.16365924" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "barrel(imperial)",1 )
         {
             /**
              *  {@inheritDoc}
@@ -228,7 +229,7 @@ public final class Volume extends ValueBase<Unit,Volume>
         /**
          *  <p>{@summary A cubic yard.}</p>
          */
-        CUBIC_YARD( YARD.factor().pow( 3, VALUE_MATH_CONTEXT ), "yd^3" )
+        CUBIC_YARD( YARD.factor().pow( 3, CALCULATION_MATH_CONTEXT ), "yd^3", 0 )
         {
             /**
              *  {@inheritDoc}
@@ -240,7 +241,7 @@ public final class Volume extends ValueBase<Unit,Volume>
         /**
          *  <p>{@summary A cubic meter.}</p>
          */
-        CUBIC_METER( BigDecimal.ONE, "m^3",3 )
+        CUBIC_METER( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "m^3",3 )
         {
             /**
              *  {@inheritDoc}
@@ -270,12 +271,12 @@ public final class Volume extends ValueBase<Unit,Volume>
          *  approximation.</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        TON( new BigDecimal( "14.084507"), "ton" ),
+        TON( new BigDecimal( "14.084507").setScale( VALUE_SCALE, ROUNDING_MODE ), "ton", 1 ),
 
         /**
          *  <p>{@summary A cubic kilometer.}</p>
          */
-        CUBIC_KILO_METER( KILOMETER.factor().pow( 3, VALUE_MATH_CONTEXT ), "km^3",3 )
+        CUBIC_KILO_METER( KILOMETER.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "km^3",3 )
         {
             /**
              *  {@inheritDoc}
@@ -287,7 +288,7 @@ public final class Volume extends ValueBase<Unit,Volume>
         /**
          *  <p>{@summary A cubic mile.}</p>
          */
-        CUBIC_MILE( MILE.factor().pow( 3, VALUE_MATH_CONTEXT ), "mi^3" )
+        CUBIC_MILE( MILE.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mi^3", 3 )
         {
             /**
              *  {@inheritDoc}
@@ -299,7 +300,7 @@ public final class Volume extends ValueBase<Unit,Volume>
         /**
          *  <p>{@summary A cubic parsec.}</p>
          */
-        CUBIC_PARSEC( PARSEC.factor().pow( 3, VALUE_MATH_CONTEXT ), "pc^3" )
+        CUBIC_PARSEC( PARSEC.factor().pow( 3, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "pc^3", 1 )
          {
             /**
              *  {@inheritDoc}
@@ -329,18 +330,6 @@ public final class Volume extends ValueBase<Unit,Volume>
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
-        /**
-         *  <p>{@summary Creates a new {@class} instance, with a default
-         *  precision of zero mantissa digits.}</p>
-         *
-         *  @param  factor  The factor.
-         *  @param  unitSymbol    The unit symbol String.
-         */
-        private Unit( final BigDecimal factor, final String unitSymbol )
-        {
-            this( factor, unitSymbol, 0 );
-        }   //  Unit()
-
         /**
          *  <p>{@summary {@constructor}}</p>
          *
@@ -430,6 +419,18 @@ public final class Volume extends ValueBase<Unit,Volume>
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Volume( final Volume other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Volume()
+
     /**
      *  <p>{@summary {@constructor}}</p>
      *

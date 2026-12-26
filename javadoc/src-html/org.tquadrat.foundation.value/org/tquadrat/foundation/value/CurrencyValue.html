@@ -41,7 +41,7 @@
 <span class="source-line-no">028</span><span id="line-28">import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;</span>
 <span class="source-line-no">029</span><span id="line-29">import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;</span>
 <span class="source-line-no">030</span><span id="line-30">import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;</span>
-<span class="source-line-no">031</span><span id="line-31">import static org.tquadrat.foundation.lang.value.DimensionedValue.VALUE_MATH_CONTEXT;</span>
+<span class="source-line-no">031</span><span id="line-31">import static org.tquadrat.foundation.lang.value.DimensionedValue.CALCULATION_MATH_CONTEXT;</span>
 <span class="source-line-no">032</span><span id="line-32">import static org.tquadrat.foundation.util.StringUtils.padRight;</span>
 <span class="source-line-no">033</span><span id="line-33"></span>
 <span class="source-line-no">034</span><span id="line-34">import java.io.Serial;</span>
@@ -341,7 +341,7 @@
 <span class="source-line-no">328</span><span id="line-328">     */</span>
 <span class="source-line-no">329</span><span id="line-329">    public final CurrencyValue copy( final Currency unit, final BigDecimal conversionFactor )</span>
 <span class="source-line-no">330</span><span id="line-330">    {</span>
-<span class="source-line-no">331</span><span id="line-331">        final var retValue = new CurrencyValue( requireNonNullArgument( unit, "unit" ), m_Value.multiply( requireNonNullArgument( conversionFactor, "conversionFactor" ), VALUE_MATH_CONTEXT ) );</span>
+<span class="source-line-no">331</span><span id="line-331">        final var retValue = new CurrencyValue( requireNonNullArgument( unit, "unit" ), m_Value.multiply( requireNonNullArgument( conversionFactor, "conversionFactor" ), CALCULATION_MATH_CONTEXT ) );</span>
 <span class="source-line-no">332</span><span id="line-332"></span>
 <span class="source-line-no">333</span><span id="line-333">        //---* Done *----------------------------------------------------------</span>
 <span class="source-line-no">334</span><span id="line-334">        return retValue;</span>

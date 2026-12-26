@@ -50,7 +50,7 @@ import org.tquadrat.foundation.value.Power.Unit;
  *  @version $Id: BugHunt_20261222_001.java 1355 2026-12-21 23:51:14Z tquadrat $
  */
 @ClassVersion( sourceVersion = "$Id: BugHunt_20261222_001.java 1355 2026-12-21 23:51:14Z tquadrat $" )
-@DisplayName( "org.tquadrat.foundation.value.TestPower" )
+@DisplayName( "org.tquadrat.foundation.value.BugHunt_20261222_001" )
 public class BugHunt_20261222_001 extends DimensionedValueTestBase<Unit,Power>
 {
         /*---------*\

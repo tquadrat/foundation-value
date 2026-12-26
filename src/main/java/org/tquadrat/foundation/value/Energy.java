@@ -71,96 +71,101 @@ public final class Energy extends ValueBase<Unit,Energy>
         /**
          *  <p>{@summary An electron volt.}</p>
          */
-        ELECTRONVOLT( new BigDecimal( "1.602176634E-19"), "eV" ),
+        ELECTRONVOLT( new BigDecimal( "1.602176634E-19" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "eV", 0 ),
 
         /**
          *  <p>{@summary An erg.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        ERG( new BigDecimal( "1E-7"), "erg" ),
+        ERG( new BigDecimal( "1E-7").setScale( VALUE_SCALE, ROUNDING_MODE ), "erg", 0 ),
 
         /**
          *  <p>{@summary A Joule.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        JOULE( BigDecimal.ONE, "J", 1 ),
+        JOULE( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "J", 1 ),
 
         /**
          *  <p>{@summary A calorie.}</p>
          */
-        CALORIE( new BigDecimal( "4.1868" ), "cal" ),
+        CALORIE( new BigDecimal( "4.1868" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "cal", 0 ),
 
         /**
          *  <p>{@summary A kilo Joule.}</p>
          */
-        KILOJOULE( BigDecimal.valueOf( 1_000L ), "kJ", 1 ),
+        KILOJOULE( BigDecimal.valueOf( 1_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kJ", 3 ),
 
         /**
          *  <p>{@summary A British Thermal Unit (BTU).}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        BTU( new BigDecimal( "1055.05585262" ), "BTU" ),
+        BTU( new BigDecimal( "1055.05585262" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "BTU", 2 ),
 
         /**
          *  <p>{@summary A kilo calorie.}</p>
          */
-        KILOCALORIE( CALORIE.factor().multiply( BigDecimal.valueOf( 1_000L ) ), "kcal" ),
+        KILOCALORIE( CALORIE.factor().multiply( BigDecimal.valueOf( 1_000L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kcal", 3 ),
 
         /**
          *  <p>{@summary A kilopond meter.}</p>
          */
-        KILOPONDMETER( new BigDecimal( "9.80665" ), "kpm" ),
+        KILOPONDMETER( new BigDecimal( "9.80665" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kpm", 1 ),
 
         /**
          *  <p>{@summary A Mega Joule.}</p>
          */
-        MEGAJOULE( BigDecimal.valueOf( 1_000_000L ), "MJ" ),
+        MEGAJOULE( BigDecimal.valueOf( 1_000_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "MJ", 3 ),
 
         /**
          *  <p>{@summary A Watt per hour.}</p>
          */
-        WATT_HOUR( JOULE.factor().multiply( HOUR.factor() ), "Wh" ),
+        WATT_HOUR( JOULE.factor().multiply( HOUR.factor() ).setScale( VALUE_SCALE, ROUNDING_MODE ), "Wh", 1 ),
 
         /**
          *  <p>{@summary A kilo Watt per hour.}</p>
          */
-        KILOWATT_HOUR( WATT_HOUR.factor().multiply( BigDecimal.valueOf( 1_000 ) ), "kWh" ),
+        KILOWATT_HOUR( WATT_HOUR.factor().multiply( BigDecimal.valueOf( 1_000 ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kWh", 1 ),
+
+        /**
+         *  <p>{@summary A Mega Watt per hour.}</p>
+         */
+        MEGAWATT_HOUR( KILOWATT_HOUR.factor().multiply( BigDecimal.valueOf( 1_000 ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "MWh", 3 ),
 
         /**
          *  <p>{@summary The energy equivalent of one kg TNT}. This is usually
          *  used to rate the power of (nuclear) bombs or other explosives.</p>
          */
-        KILOGRAM_TNT( new BigDecimal( "4.184E+6" ), "kg(TNT)" ),
+        KILOGRAM_TNT( new BigDecimal( "4.184E+6" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kg(TNT)", 0 ),
 
         /**
          *  <p>{@summary A Giga Joule.}</p>
          */
-        GIGAJOULE( BigDecimal.valueOf( 1_000_000_000L ), "GJ" ),
+        GIGAJOULE( BigDecimal.valueOf( 1_000_000_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "GJ", 3 ),
 
         /**
          *  <p>{@summary A Tera Joule.}</p>
          */
-        TERAJOULE( BigDecimal.valueOf( 1_000_000_000_000L ), "TJ" ),
+        TERAJOULE( BigDecimal.valueOf( 1_000_000_000_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "TJ", 3 ),
 
         /**
          *  <p>{@summary The energy equivalent of one thousand tons of TNT}.
          *  This is usually used to rate the power of (nuclear) bombs or other
          *  explosives.</p>
          */
-        KILOTON_TNT( KILOGRAM_TNT.factor().multiply( KILOTON.factor() ), "kT(TNT)" ),
+        KILOTON_TNT( KILOGRAM_TNT.factor().multiply( KILOTON.factor() ), "kT(TNT)", 1 ),
 
         /**
          *  <p>{@summary The energy equivalent of one million tons of TNT}.
          *  This is usually used to rate the power of (nuclear) bombs or other
          *  explosives.</p>
          */
-        MEGATON_TNT( KILOTON_TNT.factor().multiply( MEGATON.factor() ), "MT(TNT)" ),
+        MEGATON_TNT( KILOTON_TNT.factor().multiply( MEGATON.factor() ), "MT(TNT)", 1 ),
 
         /**
          *  <p>{@summary A quad.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        QUAD( new BigDecimal( "1055.05585262E+15" ), "quad" ),
+        QUAD( new BigDecimal( "1055.05585262E+15" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "quad", 0 ),
 
         /**
          *  <p>{@summary A foe (or a 'bethe').}</p>
@@ -177,15 +182,14 @@ public final class Energy extends ValueBase<Unit,Energy>
          *  period (which can be measured in seconds).</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        FOE( new BigDecimal( "1E+44" ), "foe" ),
+        FOE( new BigDecimal( "1E+44" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "foe", 0 ),
 
         /**
          *  <p>{@summary A bethe.}</p>
          *  <p>This is the same as
          *  {@link #FOE foe}.</p>
          */
-        @SuppressWarnings( "FieldNamingConvention" )
-        BETHE( FOE.factor(), "B" );
+        @SuppressWarnings( "FieldNamingConvention" ) BETHE( FOE.factor(), "B", 0 );
 
             /*------------------------*\
         ====** Static Initialisations **=======================================
@@ -225,18 +229,6 @@ public final class Energy extends ValueBase<Unit,Energy>
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
-        /**
-         *  <p>{@summary Creates a new {@class} instance, with a default
-         *  precision of zero mantissa digits.}</p>
-         *
-         *  @param  factor  The factor.
-         *  @param  unitSymbol    The unit symbol String.
-         */
-        private Unit( final BigDecimal factor, final String unitSymbol )
-        {
-            this( factor, unitSymbol, 0 );
-        }   //  Unit()
-
         /**
          *  <p>{@summary {@constructor}}</p>
          *
@@ -318,6 +310,18 @@ public final class Energy extends ValueBase<Unit,Energy>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Energy( final Energy other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Energy()
+
+    /**
      *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  dimension   The dimension.
@@ -326,8 +330,7 @@ public final class Energy extends ValueBase<Unit,Energy>
     public Energy( final Unit dimension, final BigDecimal value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Energy()
 
     /**
@@ -343,8 +346,7 @@ public final class Energy extends ValueBase<Unit,Energy>
     public Energy( final Unit dimension, final String value ) throws NumberFormatException
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Energy()
 
     /**
@@ -357,8 +359,7 @@ public final class Energy extends ValueBase<Unit,Energy>
     public <N extends Number> Energy( final Unit dimension, final N value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Energy()
 
         /*---------*\

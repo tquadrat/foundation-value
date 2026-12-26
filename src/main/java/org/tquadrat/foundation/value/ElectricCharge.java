@@ -68,38 +68,38 @@ public final class ElectricCharge extends ValueBase<Unit,ElectricCharge>
         /**
          *  <p>{@summary The Elementary Charge.}</p>
          */
-        ELEMENTARY_CHARGE( new BigDecimal( "1.602176634E-19" ), "e", 1 ),
+        ELEMENTARY_CHARGE( new BigDecimal( "1.602176634E-19" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "e", 1 ),
 
         /**
          *  <p>{@summary The Planck Charge.}</p>
          */
-        PLANCK_CHARGE( new BigDecimal( "1.8755E-18" ), "PlanckCharge", 1 ),
+        PLANCK_CHARGE( new BigDecimal( "1.8755E-18" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "PlanckCharge", 1 ),
 
         /**
          *  <p>{@summary A statvolt.} The dimension for electric charge from
          *  the CGS or Gauß system</p>
          */
-        STATCOULOMB( new BigDecimal( "3.33564E-10" ), "statC", 1 ),
+        STATCOULOMB( new BigDecimal( "3.33564E-10" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "statC", 1 ),
 
         /**
          *  <p>{@summary A nano coulomb.}</p>
          */
-        NANOCOULOMB( new BigDecimal( "0.000000001" ), "nC" ),
+        NANOCOULOMB( new BigDecimal( "0.000000001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "nC", 0 ),
 
         /**
          *  <p>{@summary A mikro coulomb.}</p>
          */
-        MICROCOULOMB( new BigDecimal( "0.000001" ), "µC" ),
+        MICROCOULOMB( new BigDecimal( "0.000001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "µC", 0 ),
 
         /**
          *  <p>{@summary A milli coulomb.}</p>
          */
-        MILLICOULOMB( new BigDecimal( "0.001" ), "mC" ),
+        MILLICOULOMB( new BigDecimal( "0.001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mC", 0 ),
 
         /**
          *  <p>{@summary A coulomb.}</p>
          */
-        COULOMB( BigDecimal.ONE, "C", 1 ),
+        COULOMB( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "C", 1 ),
 
         /**
          *  <p>{@summary A statvolt.} The dimension for electric charge from
@@ -111,17 +111,17 @@ public final class ElectricCharge extends ValueBase<Unit,ElectricCharge>
         /**
          *  <p>{@summary A kilo coulomb.}</p>
          */
-        KILOCOULOMB( BigDecimal.valueOf( 1_000 ), "kC", 1 ),
+        KILOCOULOMB( BigDecimal.valueOf( 1_000 ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kC", 3 ),
 
         /**
          *  <p>{@summary A ampere hour.}</p>
          */
-        AMPERE_HOUR( BigDecimal.valueOf( 3_600 ), "Ah", 1 ),
+        AMPERE_HOUR( BigDecimal.valueOf( 3_600 ).setScale( VALUE_SCALE, ROUNDING_MODE ), "Ah", 1 ),
 
         /**
          *  <p>{@summary A mega coulomb.}</p>
          */
-        MEGACOULOMB( BigDecimal.valueOf( 1_000_000 ), "MC", 1 );
+        MEGACOULOMB( BigDecimal.valueOf( 1_000_000 ).setScale( VALUE_SCALE, ROUNDING_MODE ), "MC", 3 );
 
             /*------------*\
         ====** Attributes **===================================================
@@ -144,18 +144,6 @@ public final class ElectricCharge extends ValueBase<Unit,ElectricCharge>
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
-        /**
-         *  <p>{@summary Creates a new {@class} instance, with a default
-         *  precision of zero mantissa digits.}</p>
-         *
-         *  @param  factor  The factor.
-         *  @param  unitSymbol    The unit symbol String.
-         */
-        private Unit( final BigDecimal factor, final String unitSymbol )
-        {
-            this( factor, unitSymbol, 0 );
-        }   //  Unit()
-
         /**
          *  <p>{@summary {@constructor}}</p>>
          *
@@ -237,6 +225,18 @@ public final class ElectricCharge extends ValueBase<Unit,ElectricCharge>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private ElectricCharge( final ElectricCharge other, final ElectricCharge.Unit dimension )
+    {
+        super( other, dimension );
+    }   //  ElectricCharge()
+
+    /**
      *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  dimension   The dimension.
@@ -245,8 +245,7 @@ public final class ElectricCharge extends ValueBase<Unit,ElectricCharge>
     public ElectricCharge( final Unit dimension, final BigDecimal value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  ElectricCharge()
 
     /**
@@ -262,8 +261,7 @@ public final class ElectricCharge extends ValueBase<Unit,ElectricCharge>
     public ElectricCharge( final Unit dimension, final String value ) throws NumberFormatException
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  ElectricCharge()
 
     /**
@@ -276,8 +274,7 @@ public final class ElectricCharge extends ValueBase<Unit,ElectricCharge>
     public <N extends Number> ElectricCharge( final Unit dimension, final N value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  ElectricCharge()
 
         /*---------*\

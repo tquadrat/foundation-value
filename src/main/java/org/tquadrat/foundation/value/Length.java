@@ -35,13 +35,13 @@ import org.tquadrat.foundation.value.Length.Unit;
  *  <p>{@summary A value class for lengths.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Length.java 1358 2026-12-24 16:44:14Z tquadrat $
+ *  @version $Id: Length.java 1359 2026-12-25 12:27:00Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Length.java 1358 2026-12-24 16:44:14Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Length.java 1359 2026-12-25 12:27:00Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class Length extends ValueBase<Unit,Length>
 {
@@ -52,13 +52,13 @@ public final class Length extends ValueBase<Unit,Length>
      *  <p>{@summary The various instances of length units &hellip;}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Length.java 1358 2026-12-24 16:44:14Z tquadrat $
+     *  @version $Id: Length.java 1359 2026-12-25 12:27:00Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: Length.java 1358 2026-12-24 16:44:14Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Length.java 1359 2026-12-25 12:27:00Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements DimensionWithLinearConversion
     {
@@ -69,73 +69,74 @@ public final class Length extends ValueBase<Unit,Length>
          *  <p>{@summary An &#x00C5;ngström.}</p>
          */
         @SuppressWarnings( {"NonAsciiCharacters", "UnnecessaryUnicodeEscape", "FieldNamingConvention"} )
-        ÅNGSTRÖM( new BigDecimal( "0.0000000001" ), "\u212B" ),
+        ÅNGSTRÖM( new BigDecimal( "0.0000000001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "\u212B", 0 ),
 
         /**
          *  <p>{@summary A nanometer.}</p>
          */
-        NANOMETER( new BigDecimal( "0.000000001" ), "nm" ),
+        NANOMETER( new BigDecimal( "0.000000001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "nm", 0 ),
 
         /**
          *  <p>{@summary A mikrometer.}</p>
          */
-        MICROMETER( new BigDecimal( "0.000001" ), "µm" ),
+        MICROMETER( new BigDecimal( "0.000001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "µm", 0),
 
         /**
          *  <p>{@summary A typographical dot.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        PICA( new BigDecimal( "0.0003527777777778" ), "pica", 1 ),
+        PICA( new BigDecimal( "0.0003527777777778" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "pica", 1 ),
 
         /**
          *  <p>{@summary A millimeter.}</p>
          */
-        MILLIMETER( new BigDecimal( "0.001" ), "mm" ),
+        MILLIMETER( new BigDecimal( "0.001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mm", 1 ),
 
         /**
          *  <p>{@summary A centimeter.}</p>
          */
-        CENTIMETER( new BigDecimal( "0.01" ), "cm",1 ),
+        CENTIMETER( new BigDecimal( "0.01" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "cm",1 ),
 
         /**
          *  <p>{@summary An inch.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        INCH( new BigDecimal( "0.0254" ), "in." ),
+        INCH( new BigDecimal( "0.0254" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "in.", 1 ),
 
         /**
          *  <p>{@summary A decimeter.}</p>
          */
-        DECIMETER( new BigDecimal( "0.1" ), "dm" ),
+        DECIMETER( new BigDecimal( "0.1" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "dm", 1 ),
 
         /**
          *  <p>{@summary A foot (12
          *  {@linkplain #INCH inch}).}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        FOOT( INCH.factor().multiply( BigDecimal.valueOf( 12L ) ), "ft." ),
+        FOOT( INCH.factor().multiply( BigDecimal.valueOf( 12L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "ft.", 0 ),
 
         /**
          *  <p>{@summary A yard (3
          *  {@linkplain #FOOT feet}).}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        YARD( FOOT.factor().multiply( BigDecimal.valueOf( 3L ) ), "yd." ),
+        YARD( FOOT.factor().multiply( BigDecimal.valueOf( 3L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "yd.", 0 ),
 
         /**
          *  <p>{@summary A meter.}</p>
          */
-        METER( BigDecimal.ONE, "m", 1 ),
+        @SuppressWarnings( "FieldNamingConvention" )
+        METER( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "m", 1 ),
 
         /**
          *  <p>{@summary A nautical or sea mile.}</p>
          */
-        NAUTICAL_MILE( BigDecimal.valueOf( 1852L ), "NM" ),
+        NAUTICAL_MILE( BigDecimal.valueOf( 1852L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "NM", 1 ),
 
         /**
          *  <p>{@summary A fathom.}</p>
          */
-        FATHOM( NAUTICAL_MILE.factor().divide( BigDecimal.valueOf( 1000L ), VALUE_MATH_CONTEXT ), "fth." ),
+        FATHOM( NAUTICAL_MILE.factor().divide( BigDecimal.valueOf( 1000L ), CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "fth.", 0 ),
 
         /**
          *  <p>{@summary A cable length (1/10 of a
@@ -143,33 +144,33 @@ public final class Length extends ValueBase<Unit,Length>
          *  or 100
          *  {@linkplain #FATHOM fathom}).}</p>
          */
-        CABLE( FATHOM.factor().multiply( BigDecimal.valueOf( 100L ) ), "cbl." ),
+        @SuppressWarnings( "FieldNamingConvention" ) CABLE( FATHOM.factor().multiply( BigDecimal.valueOf( 100L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "cbl.", 0 ),
 
         /**
          *  <p>{@summary A kilometer.}</p>
          */
-        KILOMETER( BigDecimal.valueOf( 1_000 ), "km", 1 ),
+        KILOMETER( BigDecimal.valueOf( 1_000 ).setScale( VALUE_SCALE, ROUNDING_MODE ), "km", 1 ),
 
         /**
          *  <p>{@summary A mile (1760 yard).}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        MILE( YARD.factor().multiply( BigDecimal.valueOf( 1760L ) ), "mi." ),
+        MILE( YARD.factor().multiply( BigDecimal.valueOf( 1760L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mi.", 1 ),
 
         /**
          *  <p>{@summary An astronomical unit.}</p>
          */
-        ASTRONOMICAL_UNIT( new BigDecimal( "149597870700.0" ), "AU", 1 ),
+        ASTRONOMICAL_UNIT( new BigDecimal( "149597870700.0" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "AU", 1 ),
 
         /**
          *  <p>{@summary A light year.}</p>
          */
-        LIGHTYEAR( new BigDecimal( "9460730472580800.0" ), "ly" ),
+        LIGHTYEAR( new BigDecimal( "9460730472580800.0" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "ly", 0 ),
 
         /**
          *  <p>{@summary A parsec, according to the definition of the IAU.}</p>
          */
-        PARSEC( new BigDecimal( "3.0857E16" ), "pc", 2 );
+        PARSEC( new BigDecimal( "3.0857E16" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "pc", 2 );
 
             /*------------*\
         ====** Attributes **===================================================
@@ -192,18 +193,6 @@ public final class Length extends ValueBase<Unit,Length>
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
-        /**
-         *  <p>{@summary Creates a new {@class} instance, with a default
-         *  precision of zero mantissa digits.}</p>
-         *
-         *  @param  factor  The factor.
-         *  @param  unitSymbol    The unit symbol String.
-         */
-        private Unit( final BigDecimal factor, final String unitSymbol )
-        {
-            this( factor, unitSymbol, 0 );
-        }   //  Unit()
-
         /**
          *  <p>{@summary {@constructor}}</p>>
          *
@@ -285,6 +274,18 @@ public final class Length extends ValueBase<Unit,Length>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Length( final Length other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Length()
+
+    /**
      *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  dimension   The dimension.
@@ -293,8 +294,7 @@ public final class Length extends ValueBase<Unit,Length>
     public Length( final Unit dimension, final BigDecimal value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Length()
 
     /**
@@ -310,8 +310,7 @@ public final class Length extends ValueBase<Unit,Length>
     public Length( final Unit dimension, final String value ) throws NumberFormatException
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Length()
 
     /**
@@ -324,8 +323,7 @@ public final class Length extends ValueBase<Unit,Length>
     public <N extends Number> Length( final Unit dimension, final N value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Length()
 
         /*---------*\

@@ -30,7 +30,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.17 API</p></div>      <p>Build: 2026-12-25T11:53:29.959797487Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.17 API</p></div>      <p>Build: 2026-12-26T16:33:29.129205665Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -104,7 +104,6 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(java.math.BigDecimal,java.lang.String)" tabindex="0">Unit(BigDecimal, String)</a></li>
 <li><a href="#%3Cinit%3E(java.math.BigDecimal,java.lang.String,int)" tabindex="0">Unit(BigDecimal, String, int)</a></li>
 </ol>
 </li>
@@ -145,7 +144,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: Mass.java 1354 2026-12-20 16:10:30Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
-</span><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.html#line-64">Mass.Unit</a></span>
+</span><span class="modifiers">public static enum </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.html#line-65">Mass.Unit</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a>&gt;
 implements <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionWithLinearConversion.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionWithLinearConversion</a></span></div>
 <div class="block"><p>The various instances of units of masses and weights
@@ -323,17 +322,10 @@ used for precious metals).</div>
 <div class="table-header col-second">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>private </code></div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.math.BigDecimal,java.lang.String)" class="member-name-link">Unit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Creates a new <code>Unit</code> instance with a default
-precision of zero mantissa digits.</div>
-</div>
-<div class="col-first odd-row-color"><code>private </code></div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.math.BigDecimal,java.lang.String,int)" class="member-name-link">Unit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.math.BigDecimal,java.lang.String,int)" class="member-name-link">Unit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol,
  int&nbsp;precision)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-last even-row-color">
 <div class="block">Creates a new instance of <code>Unit</code>.</div>
 </div>
 </div>
@@ -408,7 +400,7 @@ the order they are declared.</div>
 <section class="detail" id="MILLIGRAM">
 <h3>MILLIGRAM</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-75">MILLIGRAM</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-76">MILLIGRAM</a></span></div>
 <div class="block"><p>A milligram.</p></div>
 </div>
 </section>
@@ -417,7 +409,7 @@ the order they are declared.</div>
 <section class="detail" id="POUND">
 <h3>POUND</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-81">POUND</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-82">POUND</a></span></div>
 <div class="block"><p>An imperial pound (Avoirdupois), 7000
 <a href="#GRAIN">grain</a>.</p></div>
 </div>
@@ -427,7 +419,7 @@ the order they are declared.</div>
 <section class="detail" id="GRAIN">
 <h3>GRAIN</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-88">GRAIN</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-90">GRAIN</a></span></div>
 <div class="block"><p>An English grain. This unit is still in use to define
 the mass of firearm bullets, arrow heads, or the explosives load
 for firearm cartridges.</p></div>
@@ -438,7 +430,7 @@ for firearm cartridges.</p></div>
 <section class="detail" id="CARAT">
 <h3>CARAT</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-96">CARAT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-99">CARAT</a></span></div>
 <div class="block"><p>A metric carat; this is defined as 0.2&nbsp;g.
 Although no unit sign is officially defined, the use of
 &quot;ct&quot; is widely accepted. That is why we use it here as
@@ -450,7 +442,7 @@ well.</p></div>
 <section class="detail" id="GRAM">
 <h3>GRAM</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-101">GRAM</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-105">GRAM</a></span></div>
 <div class="block"><p>A gram.</p></div>
 </div>
 </section>
@@ -459,7 +451,7 @@ well.</p></div>
 <section class="detail" id="OUNCE">
 <h3>OUNCE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-108">OUNCE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-112">OUNCE</a></span></div>
 <div class="block"><p>An ounce (Avoirdupois), a 1/16 of a
 <a href="#POUND">pound</a>.</p></div>
 </div>
@@ -469,7 +461,7 @@ well.</p></div>
 <section class="detail" id="DRAM">
 <h3>DRAM</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-114">DRAM</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-119">DRAM</a></span></div>
 <div class="block"><p>A dram (Avoirdupois), a 1/16 of an
 <a href="#OUNCE">ounce</a>.</p></div>
 </div>
@@ -479,7 +471,7 @@ well.</p></div>
 <section class="detail" id="TROY_OUNCE">
 <h3>TROY_OUNCE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-121">TROY_OUNCE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-126">TROY_OUNCE</a></span></div>
 <div class="block"><p>A troy ounce (same as <i>Apothecaries Ounce</i>, as
 used for precious metals).</p></div>
 </div>
@@ -489,7 +481,7 @@ used for precious metals).</p></div>
 <section class="detail" id="KILOGRAM">
 <h3>KILOGRAM</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-126">KILOGRAM</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-131">KILOGRAM</a></span></div>
 <div class="block"><p>A kilogram.</p></div>
 </div>
 </section>
@@ -498,7 +490,7 @@ used for precious metals).</p></div>
 <section class="detail" id="STONE">
 <h3>STONE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-134">STONE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-139">STONE</a></span></div>
 <div class="block"><p>A stone; although abandoned since 1985, it will still
 be used in some Commonwealth countries to determine the body
 weight.</p>
@@ -510,7 +502,7 @@ weight.</p>
 <section class="detail" id="ZENTNER">
 <h3>ZENTNER</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-146">ZENTNER</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-152">ZENTNER</a></span></div>
 <div class="block"><p>A Zentner. This is the German version with
 50&nbsp;kg. In Austria and Switzerland, a Zentner is 100&nbsp;kg
 which corresponds to a
@@ -526,7 +518,7 @@ alike.</p></div>
 <section class="detail" id="DECITON">
 <h3>DECITON</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-151">DECITON</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-157">DECITON</a></span></div>
 <div class="block"><p>A Deciton (metric).</div>
 </div>
 </section>
@@ -535,7 +527,7 @@ alike.</p></div>
 <section class="detail" id="DOPPELZENTNER">
 <h3>DOPPELZENTNER</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-159">DOPPELZENTNER</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-165">DOPPELZENTNER</a></span></div>
 <div class="block"><p>A Doppelzentner. This is the German version with
 100&nbsp;kg.</p>
 <p>This weight unit is often used for coal, potatoes, grain and
@@ -547,7 +539,7 @@ alike.</p></div>
 <section class="detail" id="SHORT_TON">
 <h3>SHORT_TON</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-164">SHORT_TON</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-170">SHORT_TON</a></span></div>
 <div class="block"><p>A short ton (2000 pound avoirdupois).</p></div>
 </div>
 </section>
@@ -556,7 +548,7 @@ alike.</p></div>
 <section class="detail" id="TON">
 <h3>TON</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-169">TON</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-175">TON</a></span></div>
 <div class="block"><p>A metric ton.</p></div>
 </div>
 </section>
@@ -565,7 +557,7 @@ alike.</p></div>
 <section class="detail" id="KILOTON">
 <h3>KILOTON</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-175">KILOTON</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-181">KILOTON</a></span></div>
 <div class="block"><p>A kilo ton.</p></div>
 </div>
 </section>
@@ -574,7 +566,7 @@ alike.</p></div>
 <section class="detail" id="MEGATON">
 <h3>MEGATON</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-180">MEGATON</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-186">MEGATON</a></span></div>
 <div class="block"><p>A mega ton (metric).</p></div>
 </div>
 </section>
@@ -583,7 +575,7 @@ alike.</p></div>
 <section class="detail" id="EARTH_MASS">
 <h3>EARTH_MASS</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-186">EARTH_MASS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-192">EARTH_MASS</a></span></div>
 <div class="block"><p>The mass of our planet Earth. This is often used when
 comparing masses of astronomical objects.</p></div>
 </div>
@@ -593,7 +585,7 @@ comparing masses of astronomical objects.</p></div>
 <section class="detail" id="SOLAR_MASS">
 <h3>SOLAR_MASS</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-192">SOLAR_MASS</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-198">SOLAR_MASS</a></span></div>
 <div class="block"><p>The (estimated) mass of our sun. This is often used when
 comparing stars.</p></div>
 </div>
@@ -611,7 +603,7 @@ comparing stars.</p></div>
 <section class="detail" id="m_Factor">
 <h3>m_Factor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-200">m_Factor</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-206">m_Factor</a></span></div>
 <div class="block"><p>The factor.</p></div>
 </div>
 </section>
@@ -620,7 +612,7 @@ comparing stars.</p></div>
 <section class="detail" id="m_Precision">
 <h3>m_Precision</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-205">m_Precision</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-211">m_Precision</a></span></div>
 <div class="block"><p>The default precision.</p></div>
 </div>
 </section>
@@ -629,7 +621,7 @@ comparing stars.</p></div>
 <section class="detail" id="m_UnitSymbol">
 <h3>m_UnitSymbol</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-210">m_UnitSymbol</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-216">m_UnitSymbol</a></span></div>
 <div class="block"><p>The unit string.</p></div>
 </div>
 </section>
@@ -643,26 +635,10 @@ comparing stars.</p></div>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.math.BigDecimal,java.lang.String)">
-<h3>Unit</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-222">Unit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</span></div>
-<div class="block"><p>Creates a new <code>Unit</code> instance with a default
-precision of zero mantissa digits.</p></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>factor</code> - The factor.</dd>
-<dd><code>unitSymbol</code> - The unit string.</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="&lt;init&gt;(java.math.BigDecimal,java.lang.String,int)">
 <h3>Unit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-234">Unit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-228">Unit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol,
  int&nbsp;precision)</span></div>
 <div class="block"><p>Creates a new instance of <code>Unit</code>.</p></div>
@@ -687,7 +663,7 @@ precision of zero mantissa digits.</p></div>
 <section class="detail" id="values()">
 <h3>values</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-64">values</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-65">values</a></span>()</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 <dl class="notes">
@@ -701,7 +677,7 @@ the order they are declared.</div>
 <section class="detail" id="valueOf(java.lang.String)">
 <h3>valueOf</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-64">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-65">valueOf</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Returns the enum constant of this class with the specified name.
 The string must match <i>exactly</i> an identifier used to declare an
 enum constant in this class.  (Extraneous whitespace characters are 
@@ -722,7 +698,7 @@ not permitted.)</div>
 <section class="detail" id="baseUnit()">
 <h3>baseUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-247">baseUnit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-241">baseUnit</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#baseUnit()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">baseUnit</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>
@@ -734,7 +710,7 @@ not permitted.)</div>
 <section class="detail" id="factor()">
 <h3>factor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-254">factor</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-248">factor</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionWithLinearConversion.html#factor()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">factor</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionWithLinearConversion.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionWithLinearConversion</a></code></dd>
@@ -746,7 +722,7 @@ not permitted.)</div>
 <section class="detail" id="forUnit(java.lang.String)">
 <h3>forUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-264">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</span>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Mass.Unit.html" title="enum class in org.tquadrat.foundation.value">Mass.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-258">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</span>
                                throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
 <div class="block"><p>Returns the <code>Unit</code> instance for the given unit.</p></div>
 <dl class="notes">
@@ -764,7 +740,7 @@ not permitted.)</div>
 <section class="detail" id="getPrecision()">
 <h3>getPrecision</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-280">getPrecision</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-274">getPrecision</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#getPrecision()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">getPrecision</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>
@@ -776,7 +752,7 @@ not permitted.)</div>
 <section class="detail" id="unitSymbol()">
 <h3>unitSymbol</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-286">unitSymbol</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Mass.Unit.html#line-280">unitSymbol</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#unitSymbol()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">unitSymbol</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>

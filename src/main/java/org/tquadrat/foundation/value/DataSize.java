@@ -70,47 +70,47 @@ public final class DataSize extends ValueBase<Unit,DataSize>
          *  <p>{@summary A single byte.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        BYTE( BigDecimal.ONE, "Byte" ),
+        BYTE( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "Byte" ),
 
         /**
          *  <p>{@summary A Kilobyte (with 1000 bytes).}</p>
          */
-        KILOBYTE( BigDecimal.valueOf( 1_000L ), "kB" ),
+        KILOBYTE( BigDecimal.valueOf( 1_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kB" ),
 
         /**
          *  <p>{@summary A Kilobyte with 1024 bytes.}</p>
          */
-        KIBIBYTE( BigDecimal.valueOf( 1_024L ), "KiB" ),
+        KIBIBYTE( BigDecimal.valueOf( 1_024L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "KiB" ),
 
         /**
          *  <p>{@summary A megabyte (the decimal form).}</p>
          */
-        MEGABYTE( BigDecimal.valueOf( 1_000_000L ), "MB" ),
+        MEGABYTE( BigDecimal.valueOf( 1_000_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "MB" ),
 
         /**
          *  <p>{@summary A megabyte in the binary form.}</p>
          */
-        MEBIBYTE( KIBIBYTE.factor().multiply( BigDecimal.valueOf( 1_024L ) ), "MiB" ),
+        MEBIBYTE( KIBIBYTE.factor().multiply( BigDecimal.valueOf( 1_024L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "MiB" ),
 
         /**
          *  <p>{@summary A gigabyte (the decimal form).}</p>
          */
-        GIGABYTE( BigDecimal.valueOf( 1_000_000_000L ), "GB" ),
+        GIGABYTE( BigDecimal.valueOf( 1_000_000_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "GB" ),
 
         /**
          *  <p>{@summary A gigabyte in the binary form.}</p>
          */
-        GIBIBYTE( MEBIBYTE.factor().multiply( BigDecimal.valueOf( 1_024L ) ), "GiB" ),
+        GIBIBYTE( MEBIBYTE.factor().multiply( BigDecimal.valueOf( 1_024L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "GiB" ),
 
         /**
          *  <p>{@summary A terabyte (the decimal form).}</p>
          */
-        TERABYTE( BigDecimal.valueOf( 1_000_000_000_000L ), "TB" ),
+        TERABYTE( BigDecimal.valueOf( 1_000_000_000_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "TB" ),
 
         /**
          *  <p>{@summary A terabyte in the binary form.}</p>
          */
-        TEBIBYTE( GIBIBYTE.factor().multiply( BigDecimal.valueOf( 1_024L ) ), "TiB" );
+        TEBIBYTE( GIBIBYTE.factor().multiply( BigDecimal.valueOf( 1_024L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "TiB" );
 
             /*------------*\
         ====** Attributes **===================================================
@@ -207,13 +207,24 @@ public final class DataSize extends ValueBase<Unit,DataSize>
     /**
      *  <p>{@summary {@constructor}}</p>
      *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private DataSize( final DataSize other, final DataSize.Unit dimension )
+    {
+        super( other, dimension );
+    }   //  DataSize()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
      *  @param  dimension   The dimension.
      *  @param  value   The value.
      */
     public DataSize( final Unit dimension, final BigDecimal value )
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  DataSize()
 
     /**
@@ -228,8 +239,7 @@ public final class DataSize extends ValueBase<Unit,DataSize>
      */
     public DataSize( final Unit dimension, final String value ) throws NumberFormatException
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  DataSize()
 
     /**
@@ -241,8 +251,7 @@ public final class DataSize extends ValueBase<Unit,DataSize>
      */
     public <N extends Number> DataSize( final Unit dimension, final N value )
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  DataSize()
 
         /*---------*\

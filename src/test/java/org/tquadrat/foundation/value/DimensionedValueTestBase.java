@@ -17,6 +17,8 @@
 
 package org.tquadrat.foundation.value;
 
+import static java.lang.Integer.max;
+import static java.lang.Integer.min;
 import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -26,13 +28,20 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static org.tquadrat.foundation.lang.Objects.isNull;
+import static org.tquadrat.foundation.lang.value.DimensionedValue.ROUNDING_MATH_CONTEXT;
+import static org.tquadrat.foundation.lang.value.DimensionedValue.ROUNDING_MODE;
+import static org.tquadrat.foundation.lang.value.DimensionedValue.VALUE_SCALE;
+import static org.tquadrat.foundation.value.Temperature.Unit.DELISLE;
 import static org.tquadrat.foundation.value.Temperature.Unit.KELVIN;
 import static org.tquadrat.foundation.value.Temperature.Unit.RANKINE;
 
 import java.math.BigDecimal;
+import java.math.MathContext;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.Set;
+import java.util.function.UnaryOperator;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -49,12 +58,12 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  *  {@link DimensionedValue}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DimensionedValueTestBase.java 1355 2026-12-21 23:51:14Z tquadrat $
+ *  @version $Id: DimensionedValueTestBase.java 1360 2026-12-25 17:23:50Z tquadrat $
  *
  *  @param  <D> The type for the dimension.
  *  @param  <T> The type for the dimensioned value.
  */
-@ClassVersion( sourceVersion = "$Id: DimensionedValueTestBase.java 1355 2026-12-21 23:51:14Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DimensionedValueTestBase.java 1360 2026-12-25 17:23:50Z tquadrat $" )
 public abstract class DimensionedValueTestBase<D extends Dimension, T extends DimensionedValue<D>> extends TestBaseClass
 {
         /*---------*\
@@ -116,8 +125,7 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
         assumeFalse( isNull( value ) );
 
         @SuppressWarnings( "unchecked" )
-        final
-        var clone = (T) value.clone();
+        final var clone = (T) value.clone();
         assertNotNull( clone );
         assertEquals( clone, value );
         assertNotSame( clone, value );
@@ -136,6 +144,45 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
             assertNotSame( otherCopy, value );
         }
     }   //  testCopyAndClone()
+
+    /**
+     *  <p>{@summary Tests the methods
+     *  {@link Dimension#fromBase()}
+     *  and
+     *  {@link Dimension#toBase()}.}</p>
+     *  <p>More precisely, it tests the instances of
+     *  {@link java.util.function.UnaryOperator}
+     *  that are returned by these methods.</p>
+     *
+     *  @throws Exception   Something unexpected went wrong.
+     */
+    @Test
+    final void testFromToBase() throws Exception
+    {
+        skipThreadTest();
+
+        for( final var candidate : getDimensions() )
+        {
+            for( final var value : List.of( BigDecimal.ZERO.setScale( VALUE_SCALE, ROUNDING_MODE ), BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), new BigDecimal( StrictMath.PI ).setScale( VALUE_SCALE, ROUNDING_MODE ) ) )
+            {
+                final UnaryOperator<BigDecimal> toBase = candidate.toBase();
+                final UnaryOperator<BigDecimal> fromBase = candidate.fromBase();
+
+                final var expected = value;
+                final var expectedScale = expected.scale();
+
+                final var fromToBase = fromBase.apply( toBase.apply( value ) );
+                final var fromToBaseScale = fromToBase.scale();
+                var scale = max( min( expectedScale, fromToBaseScale ), 1 );
+                assertEquals( expected.setScale( scale, ROUNDING_MODE ).round( new MathContext( scale - 1, ROUNDING_MODE ) ).doubleValue(), fromToBase.setScale( scale, ROUNDING_MODE ).round( new MathContext( scale - 1, ROUNDING_MODE ) ).doubleValue() );
+
+                final var toFromBase = toBase.apply( fromBase.apply( value ) );
+                final var toFromBaseScale = toFromBase.scale();
+                scale = max( min( expectedScale, toFromBaseScale ), 1 );
+                assertEquals( expected.setScale( scale, ROUNDING_MODE ).round( new MathContext( scale - 1, ROUNDING_MODE ) ).doubleValue(), toFromBase.setScale( scale, ROUNDING_MODE ).round( new MathContext( scale - 1, ROUNDING_MODE ) ).doubleValue() );
+            }
+        }
+    }   //  testFromToBase()
 
     /**
      *  Tests the method
@@ -171,12 +218,13 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
             //---* Effective value is zero *-----------------------------------
             if( number.compareTo( BigDecimal.ZERO ) == 0 ) continue;
 
-            if( dimension  instanceof final Temperature.Unit unit )
+            if( dimension instanceof final Temperature.Unit unit )
             {
                 if( Set.of( KELVIN, RANKINE ).contains( dimension ) )
                 {
-                    if( value.value().abs().compareTo( value.value() ) != 0 ) continue;
+                    if( value.value().signum() < 0 ) continue;
                 }
+                if( (unit == DELISLE) && !unit.validateAbsoluteZero( value.value() ) ) continue;
             }
             final var other = value.newInstance( dimension, value.value() );
             assertNotEquals( other, value );
@@ -257,7 +305,7 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
             .distinct()
             .count();
 
-        assertEquals( (long) dimensions.size(), unitCount, format( "Duplicate unit symbol for %s", determineEnumClass().getName() ) );
+        assertEquals( dimensions.size(), unitCount, format( "Duplicate unit symbol for %s", determineEnumClass().getName() ) );
     }   //  testUniqueness()
 
     /**

@@ -69,7 +69,7 @@ public final class Frequency extends ValueBase<Unit,Frequency>
         /**
          *  <p>{@summary Beats per minute.}</p>
          */
-        BEATS_PER_MINUTE( BigDecimal.ONE.divide( new BigDecimal( "60.0" ), VALUE_MATH_CONTEXT ), "bpm", 0 ),
+        BEATS_PER_MINUTE( BigDecimal.ONE.divide( new BigDecimal( "60.0" ), CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "bpm", 0 ),
 
         /**
          *  <p>{@summary Rounds per minute.} Used for rotating components, like
@@ -80,32 +80,33 @@ public final class Frequency extends ValueBase<Unit,Frequency>
         /**
          *  <p>{@summary Circle frequency.}</p>
          */
-        RAD_PER_SECOND( BigDecimal.ONE.divide( BigDecimal.TWO.multiply( PI ), VALUE_MATH_CONTEXT ), "rad/s", 1 ),
+        RAD_PER_SECOND( BigDecimal.ONE.divide( BigDecimal.TWO.multiply( PI ), CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "rad/s", 1 ),
 
         /**
          *  <p>{@summary One Hertz.}</p>
          */
-        HERTZ( BigDecimal.ONE, "Hz" ),
+        @SuppressWarnings( "FieldNamingConvention" )
+        HERTZ( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "Hz", 0 ),
 
         /**
          *  <p>{@summary A kilo Hertz.}</p>
          */
-        KILOHERTZ( new BigDecimal( "1E3" ), "kHz" ),
+        KILOHERTZ( new BigDecimal( "1E+3" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kHz", 1 ),
 
         /**
          *  <p>{@summary A mega Hertz.}</p>
          */
-        MEGAHERTZ( new BigDecimal( "1E6" ), "MHz" ),
+        MEGAHERTZ( new BigDecimal( "1E+6" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "MHz", 1 ),
 
         /**
          *  <p>{@summary A giga Hertz.}</p>
          */
-        GIGAHERTZ( new BigDecimal( "1E9" ), "GHz" ),
+        GIGAHERTZ( new BigDecimal( "1E+9" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "GHz", 1 ),
 
         /**
          *  <p>{@summary A tera Hertz.}</p>
          */
-        TERAHERTZ( new BigDecimal( "1E12" ), "THz" );
+        TERAHERTZ( new BigDecimal( "1E+12" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "THz", 3 );
 
             /*------------*\
         ====** Attributes **===================================================
@@ -128,18 +129,6 @@ public final class Frequency extends ValueBase<Unit,Frequency>
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
-        /**
-         *  <p>{@summary Creates a new {@class} instance, with a default precision
-         *  of zero mantissa digits.}</p>
-         *
-         *  @param  factor  The factor.
-         *  @param  unitSymbol    The unit symbol String.
-         */
-        private Unit( final BigDecimal factor, final String unitSymbol )
-        {
-            this( factor, unitSymbol, 0 );
-        }   //  Unit()
-
         /**
          *  <p>{@summary {@constructor}}</p>>
          *
@@ -221,6 +210,18 @@ public final class Frequency extends ValueBase<Unit,Frequency>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Frequency( final Frequency other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Frequency()
+
+    /**
      *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  dimension   The dimension.
@@ -229,8 +230,7 @@ public final class Frequency extends ValueBase<Unit,Frequency>
     public Frequency( final Unit dimension, final BigDecimal value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Frequency()
 
     /**
@@ -246,8 +246,7 @@ public final class Frequency extends ValueBase<Unit,Frequency>
     public Frequency( final Unit dimension, final String value ) throws NumberFormatException
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Frequency()
 
     /**
@@ -260,8 +259,7 @@ public final class Frequency extends ValueBase<Unit,Frequency>
     public <N extends Number> Frequency( final Unit dimension, final N value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Frequency()
 
         /*---------*\

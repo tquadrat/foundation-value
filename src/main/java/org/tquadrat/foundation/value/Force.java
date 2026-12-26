@@ -68,40 +68,40 @@ public final class Force extends ValueBase<Unit,Force>
         /**
          *  <p>{@summary A micro Newton.}</p>
          */
-        MICRONEWTON( new BigDecimal( "1E-6" ), "µN", 1 ),
+        MICRONEWTON( new BigDecimal( "1E-6" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "µN", 1 ),
 
         /**
          *  <p>{@summary A dyn.}</p>
          *  <p>This is the unit of force in the CGS unit system.</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        DYN( new BigDecimal( "1E-5" ), "dyn", 1 ),
+        DYN( new BigDecimal( "1E-5" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "dyn", 1 ),
 
         /**
          *  <p>{@summary A pond}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        POND( new BigDecimal( "0.00980665" ), "p" ),
+        POND( new BigDecimal( "0.00980665" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "p", 1 ),
 
         /**
          *  <p>{@summary A Newton.}</p>
          */
-        NEWTON( BigDecimal.ONE, "N", 1 ),
+        NEWTON( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "N", 1 ),
 
         /**
          *  <p>{@summary A kilo pond.}</p>
          */
-        KILOPOND( POND.factor().multiply( BigDecimal.valueOf( 1_000L ) ), "kp" ),
+        KILOPOND( POND.factor().multiply( BigDecimal.valueOf( 1_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ) ), "kp", 3 ),
 
         /**
          *  <p>{@summary A kilo Newton.}</p>
          */
-        KILONEWTON( BigDecimal.valueOf( 1_000L ), "kN", 1 ),
+        KILONEWTON( BigDecimal.valueOf( 1_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kN", 1 ),
 
         /**
          *  <p>{@summary A Mega pond.}</p>
          */
-        MEGAPOND( POND.factor().multiply( BigDecimal.valueOf( 1_000_000L ) ), "Mp" );
+        MEGAPOND( POND.factor().multiply( BigDecimal.valueOf( 1_000_000L ) ).setScale( VALUE_SCALE, ROUNDING_MODE ), "Mp", 3 );
 
             /*------------*\
         ====** Attributes **=======================================================
@@ -124,18 +124,6 @@ public final class Force extends ValueBase<Unit,Force>
             /*--------------*\
         ====** Constructors **=====================================================
             \*--------------*/
-        /**
-         *  <p>{@summary Creates a new {@class} instance, with a default precision
-         *  of zero mantissa digits.}</p>
-         *
-         *  @param  factor  The factor.
-         *  @param  unitSymbol    The unit symbol String.
-         */
-        private Unit( final BigDecimal factor, final String unitSymbol )
-        {
-            this( factor, unitSymbol, 0 );
-        }   //  Force()
-
         /**
          *  <p>{@summary {@constructor}}</p>>
          *
@@ -217,6 +205,18 @@ public final class Force extends ValueBase<Unit,Force>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Force( final Force other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Force()
+
+    /**
      *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  dimension   The dimension.
@@ -225,8 +225,7 @@ public final class Force extends ValueBase<Unit,Force>
     public Force( final Unit dimension, final BigDecimal value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Force()
 
     /**
@@ -242,8 +241,7 @@ public final class Force extends ValueBase<Unit,Force>
     public Force( final Unit dimension, final String value ) throws NumberFormatException
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Force()
 
     /**
@@ -256,8 +254,7 @@ public final class Force extends ValueBase<Unit,Force>
     public <N extends Number> Force( final Unit dimension, final N value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Force()
 
         /*---------*\

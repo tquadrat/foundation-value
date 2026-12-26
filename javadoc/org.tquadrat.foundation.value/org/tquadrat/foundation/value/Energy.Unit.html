@@ -30,7 +30,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.17 API</p></div>      <p>Build: 2026-12-25T11:53:29.959797487Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.17 API</p></div>      <p>Build: 2026-12-26T16:33:29.129205665Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -85,6 +85,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#MEGAJOULE" tabindex="0">MEGAJOULE</a></li>
 <li><a href="#WATT_HOUR" tabindex="0">WATT_HOUR</a></li>
 <li><a href="#KILOWATT_HOUR" tabindex="0">KILOWATT_HOUR</a></li>
+<li><a href="#MEGAWATT_HOUR" tabindex="0">MEGAWATT_HOUR</a></li>
 <li><a href="#KILOGRAM_TNT" tabindex="0">KILOGRAM_TNT</a></li>
 <li><a href="#GIGAJOULE" tabindex="0">GIGAJOULE</a></li>
 <li><a href="#TERAJOULE" tabindex="0">TERAJOULE</a></li>
@@ -104,7 +105,6 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(java.math.BigDecimal,java.lang.String)" tabindex="0">Unit(BigDecimal, String)</a></li>
 <li><a href="#%3Cinit%3E(java.math.BigDecimal,java.lang.String,int)" tabindex="0">Unit(BigDecimal, String, int)</a></li>
 </ol>
 </li>
@@ -260,16 +260,20 @@ implements <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquad
 <div class="col-last odd-row-color">
 <div class="block">The energy equivalent of one million tons of TNT</div>
 </div>
-<div class="col-first even-row-color"><code><a href="#QUAD" class="member-name-link">QUAD</a></code></div>
+<div class="col-first even-row-color"><code><a href="#MEGAWATT_HOUR" class="member-name-link">MEGAWATT_HOUR</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">A Mega Watt per hour.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#QUAD" class="member-name-link">QUAD</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">A quad.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="#TERAJOULE" class="member-name-link">TERAJOULE</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="#TERAJOULE" class="member-name-link">TERAJOULE</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">A Tera Joule.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="#WATT_HOUR" class="member-name-link">WATT_HOUR</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="#WATT_HOUR" class="member-name-link">WATT_HOUR</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">A Watt per hour.</div>
 </div>
 </div>
@@ -315,17 +319,10 @@ implements <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquad
 <div class="table-header col-second">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>private </code></div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.math.BigDecimal,java.lang.String)" class="member-name-link">Unit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Creates a new <code>Unit</code> instance, with a default
-precision of zero mantissa digits.</div>
-</div>
-<div class="col-first odd-row-color"><code>private </code></div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.math.BigDecimal,java.lang.String,int)" class="member-name-link">Unit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.math.BigDecimal,java.lang.String,int)" class="member-name-link">Unit</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol,
  int&nbsp;precision)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-last even-row-color">
 <div class="block">Creates a new instance of <code>Unit</code>.</div>
 </div>
 </div>
@@ -497,10 +494,19 @@ the order they are declared.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="MEGAWATT_HOUR">
+<h3>MEGAWATT_HOUR</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-132">MEGAWATT_HOUR</a></span></div>
+<div class="block"><p>A Mega Watt per hour.</p></div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="KILOGRAM_TNT">
 <h3>KILOGRAM_TNT</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-133">KILOGRAM_TNT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-138">KILOGRAM_TNT</a></span></div>
 <div class="block"><p>The energy equivalent of one kg TNT. This is usually
 used to rate the power of (nuclear) bombs or other explosives.</p></div>
 </div>
@@ -510,7 +516,7 @@ used to rate the power of (nuclear) bombs or other explosives.</p></div>
 <section class="detail" id="GIGAJOULE">
 <h3>GIGAJOULE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-138">GIGAJOULE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-143">GIGAJOULE</a></span></div>
 <div class="block"><p>A Giga Joule.</p></div>
 </div>
 </section>
@@ -519,7 +525,7 @@ used to rate the power of (nuclear) bombs or other explosives.</p></div>
 <section class="detail" id="TERAJOULE">
 <h3>TERAJOULE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-143">TERAJOULE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-148">TERAJOULE</a></span></div>
 <div class="block"><p>A Tera Joule.</p></div>
 </div>
 </section>
@@ -528,7 +534,7 @@ used to rate the power of (nuclear) bombs or other explosives.</p></div>
 <section class="detail" id="KILOTON_TNT">
 <h3>KILOTON_TNT</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-150">KILOTON_TNT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-155">KILOTON_TNT</a></span></div>
 <div class="block"><p>The energy equivalent of one thousand tons of TNT.
 This is usually used to rate the power of (nuclear) bombs or other
 explosives.</p></div>
@@ -539,7 +545,7 @@ explosives.</p></div>
 <section class="detail" id="MEGATON_TNT">
 <h3>MEGATON_TNT</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-157">MEGATON_TNT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-162">MEGATON_TNT</a></span></div>
 <div class="block"><p>The energy equivalent of one million tons of TNT.
 This is usually used to rate the power of (nuclear) bombs or other
 explosives.</p></div>
@@ -550,7 +556,7 @@ explosives.</p></div>
 <section class="detail" id="QUAD">
 <h3>QUAD</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-162">QUAD</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-167">QUAD</a></span></div>
 <div class="block"><p>A quad.</p></div>
 </div>
 </section>
@@ -559,7 +565,7 @@ explosives.</p></div>
 <section class="detail" id="FOE">
 <h3>FOE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-179">FOE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-184">FOE</a></span></div>
 <div class="block"><p>A foe (or a 'bethe').</p>
 <p>A <code>foe</code> is used to express the large amount of energy
 released by a supernova. An acronym for &quot;[ten to the power of]
@@ -579,7 +585,7 @@ period (which can be measured in seconds).</p></div>
 <section class="detail" id="BETHE">
 <h3>BETHE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-187">BETHE</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-192">BETHE</a></span></div>
 <div class="block"><p>A bethe.</p>
 <p>This is the same as
 <a href="#FOE"><code>foe</code></a>.</p></div>
@@ -598,7 +604,7 @@ period (which can be measured in seconds).</p></div>
 <section class="detail" id="m_Factor">
 <h3>m_Factor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-213">m_Factor</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-217">m_Factor</a></span></div>
 <div class="block"><p>The factor.</p></div>
 </div>
 </section>
@@ -607,7 +613,7 @@ period (which can be measured in seconds).</p></div>
 <section class="detail" id="m_Precision">
 <h3>m_Precision</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-218">m_Precision</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-222">m_Precision</a></span></div>
 <div class="block"><p>The default precision.</p></div>
 </div>
 </section>
@@ -616,7 +622,7 @@ period (which can be measured in seconds).</p></div>
 <section class="detail" id="m_UnitSymbol">
 <h3>m_UnitSymbol</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-223">m_UnitSymbol</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-227">m_UnitSymbol</a></span></div>
 <div class="block"><p>The unit string.</p></div>
 </div>
 </section>
@@ -630,26 +636,10 @@ period (which can be measured in seconds).</p></div>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.math.BigDecimal,java.lang.String)">
-<h3>Unit</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-235">Unit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</span></div>
-<div class="block"><p>Creates a new <code>Unit</code> instance, with a default
-precision of zero mantissa digits.</p></div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>factor</code> - The factor.</dd>
-<dd><code>unitSymbol</code> - The unit symbol String.</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="&lt;init&gt;(java.math.BigDecimal,java.lang.String,int)">
 <h3>Unit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-247">Unit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-239">Unit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;factor,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol,
  int&nbsp;precision)</span></div>
 <div class="block"><p>Creates a new instance of <code>Unit</code>.</p></div>
@@ -709,7 +699,7 @@ not permitted.)</div>
 <section class="detail" id="baseUnit()">
 <h3>baseUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-260">baseUnit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-252">baseUnit</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#baseUnit()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">baseUnit</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>
@@ -721,7 +711,7 @@ not permitted.)</div>
 <section class="detail" id="factor()">
 <h3>factor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-267">factor</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-259">factor</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionWithLinearConversion.html#factor()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">factor</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionWithLinearConversion.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionWithLinearConversion</a></code></dd>
@@ -733,7 +723,7 @@ not permitted.)</div>
 <section class="detail" id="forUnit(java.lang.String)">
 <h3>forUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-278">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</span>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Energy.Unit.html" title="enum class in org.tquadrat.foundation.value">Energy.Unit</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-270">forUnit</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;unitSymbol)</span>
                                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
 <div class="block"><p>Returns the <code>Energy</code> instance for the given unit
 symbol.</p></div>
@@ -752,7 +742,7 @@ symbol.</p></div>
 <section class="detail" id="getPrecision()">
 <h3>getPrecision</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-294">getPrecision</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-286">getPrecision</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#getPrecision()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">getPrecision</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>
@@ -764,7 +754,7 @@ symbol.</p></div>
 <section class="detail" id="unitSymbol()">
 <h3>unitSymbol</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-300">unitSymbol</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Energy.Unit.html#line-292">unitSymbol</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html#unitSymbol()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">unitSymbol</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/Dimension.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">Dimension</a></code></dd>

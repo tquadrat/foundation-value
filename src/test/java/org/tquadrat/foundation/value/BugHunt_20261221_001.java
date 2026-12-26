@@ -21,11 +21,21 @@ package org.tquadrat.foundation.value;
 import static java.lang.String.format;
 import static java.lang.System.out;
 import static java.util.Arrays.asList;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+import static org.tquadrat.foundation.value.Temperature.Unit.CELSIUS;
+import static org.tquadrat.foundation.value.Temperature.Unit.DELISLE;
+import static org.tquadrat.foundation.value.Temperature.Unit.FAHRENHEIT;
+import static org.tquadrat.foundation.value.Temperature.Unit.KELVIN;
+import static org.tquadrat.foundation.value.Temperature.Unit.NEWTON;
+import static org.tquadrat.foundation.value.Temperature.Unit.RANKINE;
+import static org.tquadrat.foundation.value.Temperature.Unit.REAUMUR;
+import static org.tquadrat.foundation.value.Temperature.Unit.RØMER;
 
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -38,6 +48,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.lang.StringConverter;
@@ -54,7 +65,7 @@ import org.tquadrat.foundation.value.Temperature.Unit;
  *  @version $Id: BugHunt_20261221_001.java 1355 2026-12-21 23:51:14Z tquadrat $
  */
 @ClassVersion( sourceVersion = "$Id: BugHunt_20261221_001.java 1355 2026-12-21 23:51:14Z tquadrat $" )
-@DisplayName( "org.tquadrat.foundation.value.TestTemperature" )
+@DisplayName( "org.tquadrat.foundation.value.BugHunt_20261221_001" )
 public class BugHunt_20261221_001 extends DimensionedValueTestBase<Unit,Temperature>
 {
         /*---------*\
@@ -92,110 +103,31 @@ public class BugHunt_20261221_001 extends DimensionedValueTestBase<Unit,Temperat
     {
         skipThreadTest();
 
-        {
-            final Class<? extends Throwable> expectedException = NullArgumentException.class;
+        assertThrows( NullArgumentException.class, () -> new Temperature( null, BigDecimal.ONE ) );
+        assertThrows( NullArgumentException.class, () -> new Temperature( null, 1.0 ) );
+        assertThrows( NullArgumentException.class, () -> new Temperature( null, "1.0" ) );
+        assertThrows( NullArgumentException.class, () -> new Temperature( RØMER, (String) null ) );
 
-            try
-            {
-                final var candidate = new Temperature( null, BigDecimal.ONE );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new Temperature( null, 1.0 );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new Temperature( null, "1.0" );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
+        assertThrows( EmptyArgumentException.class, () -> new Temperature( RØMER, EMPTY_STRING ) );
 
-            try
-            {
-                final var candidate = new Temperature( Unit.RØMER, (BigDecimal) null );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new Temperature( Unit.RØMER, (String) null );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-        }
+        assertThrows( BlankArgumentException.class, () -> new Temperature( RØMER, " " ) );
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-
-        try
-        {
-            final var candidate = new Temperature( Unit.RØMER, EMPTY_STRING );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( IllegalArgumentException.class, () -> new Temperature( KELVIN, -0.10 ) );
+        assertDoesNotThrow( () -> new Temperature( KELVIN, 0.0 ) );
+        assertThrows( IllegalArgumentException.class, () -> new Temperature( CELSIUS, -273.25 ) );
+        assertDoesNotThrow( () -> new Temperature( CELSIUS, -273.15 ) );
+        assertThrows( IllegalArgumentException.class, () -> new Temperature( FAHRENHEIT, -459.77 ) );
+        assertDoesNotThrow( () -> new Temperature( FAHRENHEIT, -459.67 ) );
+        assertThrows( IllegalArgumentException.class, () -> new Temperature( RANKINE, -0.10 ) );
+        assertDoesNotThrow( () -> new Temperature( RANKINE, 0.0 ) );
+        assertThrows( IllegalArgumentException.class, () -> new Temperature( DELISLE, 559.735 ) );
+        assertDoesNotThrow( () -> new Temperature( DELISLE, 559.725 ) );
+        assertThrows( IllegalArgumentException.class, () -> new Temperature( REAUMUR, -218.62 ) );
+        assertDoesNotThrow( () -> new Temperature( REAUMUR, -218.52 ) );
+        assertThrows( IllegalArgumentException.class, () -> new Temperature( NEWTON, -90.1495 ) );
+        assertDoesNotThrow( () -> new Temperature( NEWTON, -90.1395 ) );
+        assertThrows( IllegalArgumentException.class, () -> new Temperature( RØMER, -135.91375 ) );
+        assertDoesNotThrow( () -> new Temperature( RØMER, -135.90375 ) );
     }   //  testValueTypeConstructor()
 
     /**
@@ -208,8 +140,15 @@ public class BugHunt_20261221_001 extends DimensionedValueTestBase<Unit,Temperat
     @EnumSource( Unit.class )
     final void testValidation( final Unit dimension ) throws Exception
     {
-        final var value = new BigDecimal( "-1234.5678" );
-        assertThrows( IllegalArgumentException.class, () -> new Temperature( dimension, value ) );
+        skipThreadTest();
+
+        for( final var value : List.of( new BigDecimal( "-1234.5678" ), new BigDecimal( "1234.5678" ) ) )
+        {
+            if( !dimension.validateAbsoluteZero( value ) )
+            {
+                assertThrows( IllegalArgumentException.class, () -> new Temperature( dimension, value ) );
+            }
+        }
     }   //  testValidation()
 
     /**

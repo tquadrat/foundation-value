@@ -76,7 +76,7 @@ public final class Area extends ValueBase<Area.Unit,Area>
         /**
          *  <p>{@summary A square millimeter.}</p>
          */
-        SQUARE_MILLIMETER( MILLIMETER.factor().pow( 2, VALUE_MATH_CONTEXT ), "mm^2" )
+        SQUARE_MILLIMETER( MILLIMETER.factor().pow( 2, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mm^2", 0 )
         {
             /**
              *  {@inheritDoc}
@@ -88,7 +88,7 @@ public final class Area extends ValueBase<Area.Unit,Area>
         /**
          *  <p>{@summary A square centimeter.}</p>
          */
-        SQUARE_CENTIMETER( CENTIMETER.factor().pow( 2, VALUE_MATH_CONTEXT ), "cm^2",1 )
+        SQUARE_CENTIMETER( CENTIMETER.factor().pow( 2, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "cm^2",1 )
         {
             /**
              *  {@inheritDoc}
@@ -100,19 +100,19 @@ public final class Area extends ValueBase<Area.Unit,Area>
         /**
          *  <p>{@summary A square inch.}</p>
          */
-        SQUARE_INCH( INCH.factor().pow( 2, VALUE_MATH_CONTEXT ), "sqin" ),
+        SQUARE_INCH( INCH.factor().pow( 2, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "sqin", 1 ),
 
         /**
          *  <p>{@summary A square foot (144
          *  {@linkplain #SQUARE_INCH square inch}).}</p>
          */
-        SQUARE_FOOT( FOOT.factor().pow( 2, VALUE_MATH_CONTEXT ), "sqft" ),
+        SQUARE_FOOT( FOOT.factor().pow( 2, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "sqft", 2 ),
 
         /**
          *  <p>{@summary A square yard (9
          *  {@linkplain #SQUARE_FOOT square feet}).}</p>
          */
-        SQUARE_YARD( YARD.factor().pow( 2, VALUE_MATH_CONTEXT ), "yd^2" )
+        SQUARE_YARD( YARD.factor().pow( 2, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "yd^2", 2 )
         {
             /**
              *  {@inheritDoc}
@@ -124,7 +124,7 @@ public final class Area extends ValueBase<Area.Unit,Area>
         /**
          *  <p>{@summary A square_meter.}</p>
          */
-        SQUARE_METER( BigDecimal.ONE, "m^2", 1 )
+        SQUARE_METER( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "m^2", 1 )
         {
             /**
              *  {@inheritDoc}
@@ -139,7 +139,7 @@ public final class Area extends ValueBase<Area.Unit,Area>
          *  meter}.</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        AR( BigDecimal.valueOf( 100L ), "a" ),
+        AR( BigDecimal.valueOf( 100L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "a", 1 ),
 
         /**
          *  <p>{@summary A %quot;Morgen&quot;, an ancient unit for areas that
@@ -150,13 +150,13 @@ public final class Area extends ValueBase<Area.Unit,Area>
          *  or &#188;
          *  {@linkplain #HEKTAR ha}.</p>
          */
-        MORGEN( BigDecimal.valueOf( 2_500L ), "Mg" ),
+        MORGEN( BigDecimal.valueOf( 2_500L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "Mg", 0 ),
 
         /**
          *  <p>{@summary An acre.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        ACRE( new BigDecimal( "4046.8564224" ), "ac" ),
+        ACRE( new BigDecimal( "4046.8564224" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "ac", 0 ),
 
         /**
          *  <p>{@summary A hektar (a unit for areas, used in the EU and
@@ -165,12 +165,12 @@ public final class Area extends ValueBase<Area.Unit,Area>
          *  or 10000
          *  {@linkplain #SQUARE_METER square meter}.</p>
          */
-        HEKTAR( BigDecimal.valueOf( 10_000L ), "ha" ),
+        HEKTAR( BigDecimal.valueOf( 10_000L ).setScale( VALUE_SCALE, ROUNDING_MODE ), "ha", 1 ),
 
         /**
          *  <p>{@summary A square kilometer.}</p>
          */
-        SQUARE_KILOMETER( KILOMETER.factor().pow( 2, VALUE_MATH_CONTEXT ), "km^2", 3 )
+        SQUARE_KILOMETER( KILOMETER.factor().pow( 2, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "km^2", 3 )
         {
             /**
              *  {@inheritDoc}
@@ -183,7 +183,7 @@ public final class Area extends ValueBase<Area.Unit,Area>
          *  <p>{@summary A square mile (1760
          *  {@linkplain #SQUARE_YARD square yard)}.}</p>
          */
-        SQUARE_MILE( MILE.factor().pow( 2, VALUE_MATH_CONTEXT ), "sqmi" );
+        SQUARE_MILE( MILE.factor().pow( 2, CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "sqmi", 3 );
 
             /*------------*\
         ====** Attributes **===================================================
@@ -206,18 +206,6 @@ public final class Area extends ValueBase<Area.Unit,Area>
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
-        /**
-         *  <p>{@summary Creates a new {@class} instance, with a default
-         *  precision of zero mantissa digits.}</p>
-         *
-         *  @param  factor  The factor.
-         *  @param  unitSymbol    The unit symbol String.
-         */
-        private Unit( final BigDecimal factor, final String unitSymbol )
-        {
-            this( factor, unitSymbol, 0 );
-        }   //  Unit()
-
         /**
          *  <p>{@summary {@constructor}}</p>
          *
@@ -307,6 +295,18 @@ public final class Area extends ValueBase<Area.Unit,Area>
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Area( final Area other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Area()
+
     /**
      *  <p>{@summary {@constructor}}</p>
      *

@@ -7,7 +7,7 @@
      version='1.1'
      baseProfile='full'
      width='1207.000'
-     height='1135.000'>
+     height='1124.000'>
     <defs>
         <style><![CDATA[
             line
@@ -118,7 +118,7 @@
         </marker>
         <clipPath id='ID000001'>
             <rect class='focusClass'
-                  height='172.000'
+                  height='161.000'
                   width='556.000'
                   x='0.000'
                   y='0.000'/>
@@ -130,7 +130,7 @@
                     <rect x='0.000'
                           y='0.000'
                           width='556.000'
-                          height='172.000'
+                          height='161.000'
                           class='focusClass'/>
                     <line x1='0.000'
                           y1='28.000'
@@ -154,26 +154,24 @@
                     <text y='63.000'
                           class='final'>- m_UnitSymbol:java.lang.String</text>
                     <text x='5.000'
-                          y='80.000'>- Unit(factor:java.math.BigDecimal,unitSymbol:java.lang.String)</text>
+                          y='80.000'>- Unit(factor:java.math.BigDecimal,unitSymbol:java.lang.String,precision:int)</text>
                     <text x='5.000'
-                          y='91.000'>- Unit(factor:java.math.BigDecimal,unitSymbol:java.lang.String,precision:int)</text>
-                    <text x='5.000'
-                          y='102.000'
+                          y='91.000'
                           class='static'>+ values():org.tquadrat.foundation.value.ElectricalCurrent.Unit[]</text>
                     <text x='5.000'
-                          y='113.000'
+                          y='102.000'
                           class='static'>+ valueOf(name:java.lang.String):org.tquadrat.foundation.value.ElectricalCurrent.Unit</text>
                     <text x='5.000'
-                          y='124.000'>+ baseUnit():org.tquadrat.foundation.value.ElectricalCurrent.Unit</text>
+                          y='113.000'>+ baseUnit():org.tquadrat.foundation.value.ElectricalCurrent.Unit</text>
                     <text x='5.000'
-                          y='135.000'>+ factor():java.math.BigDecimal</text>
+                          y='124.000'>+ factor():java.math.BigDecimal</text>
                     <text x='5.000'
-                          y='146.000'
+                          y='135.000'
                           class='static'>+ forUnit(unitSymbol:java.lang.String):org.tquadrat.foundation.value.ElectricalCurrent.Unit</text>
                     <text x='5.000'
-                          y='157.000'>+ getPrecision():int</text>
+                          y='146.000'>+ getPrecision():int</text>
                     <text x='5.000'
-                          y='168.000'>+ unitSymbol():java.lang.String</text>
+                          y='157.000'>+ unitSymbol():java.lang.String</text>
                 </g>
             </g>
         </symbol>

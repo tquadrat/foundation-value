@@ -6,8 +6,8 @@
      xmlns:xlink="http://www.w3.org/1999/xlink"
      version='1.1'
      baseProfile='full'
-     width='1207.000'
-     height='918.000'>
+     width='1506.000'
+     height='929.000'>
     <defs>
         <style><![CDATA[
             line
@@ -118,8 +118,8 @@
         </marker>
         <clipPath id='ID000001'>
             <rect class='focusClass'
-                  height='205.000'
-                  width='1084.000'
+                  height='216.000'
+                  width='1456.000'
                   x='0.000'
                   y='0.000'/>
         </clipPath>
@@ -129,36 +129,36 @@
                    clip-path='url(#ID000001)'>
                     <rect x='0.000'
                           y='0.000'
-                          width='1084.000'
-                          height='205.000'
+                          width='1456.000'
+                          height='216.000'
                           class='focusClass'/>
                     <line x1='0.000'
                           y1='28.000'
-                          x2='1084.000'
+                          x2='1456.000'
                           y2='28.000'
                           class='separator'/>
-                    <text x='527.600'
+                    <text x='713.600'
                           y='13.000'
                           class='stereotype'>&#xAB;Enum&#xBB;</text>
-                    <text x='530.000'
+                    <text x='716.000'
                           y='24.000'>Unit</text>
                     <line x1='0.000'
-                          y1='78.000'
-                          x2='1084.000'
-                          y2='78.000'
+                          y1='89.000'
+                          x2='1456.000'
+                          y2='89.000'
                           class='separator'/>
                     <text y='41.000'
-                          class='final'>- m_FromKelvin:java.util.function.UnaryOperator&lt;java.math.BigDecimal&gt;</text>
+                          class='final'>- m_FromKelvin:java.util.function.Function&lt;java.math.BigDecimal,java.math.BigDecimal&gt;</text>
                     <text y='52.000'
-                          class='final'>- m_ToKelvin:java.util.function.UnaryOperator&lt;java.math.BigDecimal&gt;</text>
+                          class='final'>- m_ToKelvin:java.util.function.Function&lt;java.math.BigDecimal,java.math.BigDecimal&gt;</text>
                     <text y='63.000'
                           class='final'>- m_Precision:int</text>
                     <text y='74.000'
                           class='final'>- m_UnitSymbol:java.lang.String</text>
+                    <text y='85.000'
+                          class='final'>- m_Validation:java.util.function.Predicate&lt;java.math.BigDecimal&gt;</text>
                     <text x='5.000'
-                          y='91.000'>- Unit(fromKelvin:java.util.function.UnaryOperator&lt;java.math.BigDecimal&gt;,toKelvin:java.util.function.UnaryOperator&lt;java.math.BigDecimal&gt;,unitSymbol:java.lang.String)</text>
-                    <text x='5.000'
-                          y='102.000'>- Unit(fromKelvin:java.util.function.UnaryOperator&lt;java.math.BigDecimal&gt;,toKelvin:java.util.function.UnaryOperator&lt;java.math.BigDecimal&gt;,unitSymbol:java.lang.String,precision:int)</text>
+                          y='102.000'>- Unit(fromKelvin:java.util.function.UnaryOperator&lt;java.math.BigDecimal&gt;,toKelvin:java.util.function.UnaryOperator&lt;java.math.BigDecimal&gt;,unitSymbol:java.lang.String,precision:int,validation:java.util.function.Predicate&lt;java.math.BigDecimal&gt;)</text>
                     <text x='5.000'
                           y='113.000'
                           class='static'>+ values():org.tquadrat.foundation.value.Temperature.Unit[]</text>
@@ -180,6 +180,8 @@
                     <text x='5.000'
                           y='201.000'
                           class='static'>+ forUnit(unitSymbol:java.lang.String):org.tquadrat.foundation.value.Temperature.Unit</text>
+                    <text x='5.000'
+                          y='212.000'>+ validateAbsoluteZero(value:java.math.BigDecimal):boolean</text>
                 </g>
             </g>
         </symbol>
@@ -518,25 +520,25 @@
         </clipPath>
     </defs>
     <path class='inheritance'
-          d='M578.500,588.000 c0.000,-85.000,-289.250,0.000,-289.250,-85.000 v-15'
+          d='M728.000,588.000 c0.000,-85.000,-364.000,0.000,-364.000,-85.000 v-15'
           marker-end='url(#inheritance)'/>
     <path class='implementation'
-          d='M628.500,588.000 c0.000,-126.000,276.750,0.000,276.750,-126.000 v-15'
+          d='M778.000,588.000 c0.000,-126.000,351.500,0.000,351.500,-126.000 v-15'
           marker-end='url(#implementation)'/>
     <path class='inheritance'
-          d='M214.250,305.000 c0.000,-93.000,-67.250,0.000,-67.250,-93.000 v-15'
+          d='M289.000,305.000 c0.000,-93.000,-142.000,0.000,-142.000,-93.000 v-15'
           marker-end='url(#inheritance)'/>
     <path class='implementation'
-          d='M264.250,305.000 c0.000,-203.000,308.750,0.000,308.750,-203.000 v-15'
+          d='M339.000,305.000 c0.000,-203.000,234.000,0.000,234.000,-203.000 v-15'
           marker-end='url(#implementation)'/>
     <path class='implementation'
-          d='M314.250,305.000 c0.000,-195.000,636.750,0.000,636.750,-195.000 v-15'
+          d='M389.000,305.000 c0.000,-195.000,562.000,0.000,562.000,-195.000 v-15'
           marker-end='url(#implementation)'/>
     <path class='implementation'
-          d='M364.250,305.000 c0.000,-203.000,761.750,0.000,761.750,-203.000 v-15'
+          d='M439.000,305.000 c0.000,-203.000,687.000,0.000,687.000,-203.000 v-15'
           marker-end='url(#implementation)'/>
     <path class='inheritance'
-          d='M905.250,297.000 c0.000,-195.000,250.750,0.000,250.750,-195.000 v-15'
+          d='M1129.500,297.000 c0.000,-195.000,26.500,0.000,26.500,-195.000 v-15'
           marker-end='url(#inheritance)'/>
     <use x='25.000'
          y='25.000'
@@ -550,13 +552,13 @@
     <use x='1100.000'
          y='25.000'
          xlink:href='#java.io.Serializable'/>
-    <use x='80.250'
+    <use x='155.000'
          y='297.000'
          xlink:href='#java.lang.Enum'/>
-    <use x='699.250'
+    <use x='923.500'
          y='297.000'
          xlink:href='#org.tquadrat.foundation.lang.value.Dimension'/>
-    <use x='61.500'
+    <use x='25.000'
          y='588.000'
          xlink:href='#org.tquadrat.foundation.value.Temperature.Unit'/>
 </svg>

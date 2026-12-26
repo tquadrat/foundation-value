@@ -39,7 +39,7 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  *  @version $Id: TestArea.java 1076 2023-10-03 18:36:07Z tquadrat $
  */
 @ClassVersion( sourceVersion = "$Id: TestArea.java 1076 2023-10-2h 46min 40,000s03 18:36:07Z tquadrat $" )
-@DisplayName( "org.tquadrat.foundation.value.BugHunt_20260403" )
+@DisplayName( "org.tquadrat.foundation.value.BugHunt_20260403_001" )
 public class BugHunt_20260403_001 extends TestBaseClass
 {
         /*---------*\

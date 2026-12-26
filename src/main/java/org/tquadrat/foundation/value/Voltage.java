@@ -68,44 +68,44 @@ public final class Voltage extends ValueBase<Unit,Voltage>
         /**
          *  <p>{@summary A nano volt.}</p>
          */
-        NANOVOLT( new BigDecimal( "0.000000001" ), "nV" ),
+        NANOVOLT( new BigDecimal( "0.000000001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "nV" ),
 
         /**
          *  <p>{@summary A mikro volt.}</p>
          */
-        MICROVOLT( new BigDecimal( "0.000001" ), "µV" ),
+        MICROVOLT( new BigDecimal( "0.000001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "µV" ),
 
         /**
          *  <p>{@summary A milli volt.}</p>
          */
-        MILLIVOLT( new BigDecimal( "0.001" ), "mV" ),
+        MILLIVOLT( new BigDecimal( "0.001" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mV" ),
 
         /**
          *  <p>{@summary A volt.}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        VOLT( BigDecimal.ONE, "V", 1 ),
+        VOLT( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "V", 1 ),
 
         /**
          *  <p>{@summary A statvolt.} The dimension for electrical voltage from
          *  the CGS or Gauß system.</p>
          */
-        STAT_VOLT( new BigDecimal( "299.792458" ), "statV", 1 ),
+        STAT_VOLT( new BigDecimal( "299.792458" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "statV", 1 ),
 
         /**
          *  <p>{@summary A kilo volt.}</p>
          */
-        KILOVOLT( BigDecimal.valueOf( 1_000 ), "kV", 1 ),
+        KILOVOLT( BigDecimal.valueOf( 1_000 ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kV", 1 ),
 
         /**
          *  <p>{@summary A mega volt.}</p>
          */
-        MEGAVOLT( BigDecimal.valueOf( 1_000_000 ), "MV", 1 ),
+        MEGAVOLT( BigDecimal.valueOf( 1_000_000 ).setScale( VALUE_SCALE, ROUNDING_MODE ), "MV", 1 ),
 
         /**
          *  <p>{@summary The Planck Voltage.}</p>
          */
-        PLANCK_VOLTAGE( new BigDecimal( "1.0429E27" ), "PlanckVoltage", 1 );
+        PLANCK_VOLTAGE( new BigDecimal( "1.0429E27" ).setScale( VALUE_SCALE, ROUNDING_MODE ), "PlanckVoltage", 1 );
 
             /*------------*\
         ====** Attributes **===================================================
@@ -221,6 +221,18 @@ public final class Voltage extends ValueBase<Unit,Voltage>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Voltage( final Voltage other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Voltage()
+
+    /**
      *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  dimension   The dimension.
@@ -229,8 +241,7 @@ public final class Voltage extends ValueBase<Unit,Voltage>
     public Voltage( final Unit dimension, final BigDecimal value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Voltage()
 
     /**
@@ -246,8 +257,7 @@ public final class Voltage extends ValueBase<Unit,Voltage>
     public Voltage( final Unit dimension, final String value ) throws NumberFormatException
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Voltage()
 
     /**
@@ -260,8 +270,7 @@ public final class Voltage extends ValueBase<Unit,Voltage>
     public <N extends Number> Voltage( final Unit dimension, final N value )
     {
         //---* Daddy's performing the null check ... *-------------------------
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  Voltage()
 
         /*---------*\

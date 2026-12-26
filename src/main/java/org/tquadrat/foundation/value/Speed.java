@@ -18,7 +18,6 @@
 package org.tquadrat.foundation.value;
 
 import static java.lang.String.format;
-import static java.math.MathContext.DECIMAL128;
 import static java.util.Arrays.stream;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
@@ -90,38 +89,38 @@ public final class Speed extends ValueBase<Unit,Speed>
          *  e.g. a speed as &#x00C5;ngström per Week.&quot;</cite>
          */
         @SuppressWarnings( {"NonAsciiCharacters", "FieldNamingConvention"} )
-        ÅNGSTRÖM_PER_WEEK( ÅNGSTRÖM.factor().divide( WEEK.factor(), VALUE_MATH_CONTEXT ), "Å/w" ),
+        ÅNGSTRÖM_PER_WEEK( ÅNGSTRÖM.factor().divide( WEEK.factor(), CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "Å/w" ),
 
         /**
          *  <p>{@summary Feet per second.}</p>
          */
-        FEET_PER_SECOND( FOOT.factor().divide( SECOND.factor(), VALUE_MATH_CONTEXT ), "fps" ),
+        FEET_PER_SECOND( FOOT.factor().divide( SECOND.factor(), CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "fps" ),
 
         /**
          *  <p>{@summary Knot (nautical mile per hour).}</p>
          */
         @SuppressWarnings( "FieldNamingConvention" )
-        KNOT( NAUTICAL_MILE.factor().divide( HOUR.factor(), VALUE_MATH_CONTEXT ), "kn" ),
+        KNOT( NAUTICAL_MILE.factor().divide( HOUR.factor(), CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "kn" ),
 
         /**
          *  <p>{@summary Kilometer per hour.}</p>
          */
-        KILOMETER_PER_HOUR( KILOMETER.factor().divide( HOUR.factor(), VALUE_MATH_CONTEXT ), "km/h" ),
+        KILOMETER_PER_HOUR( KILOMETER.factor().divide( HOUR.factor(), CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "km/h" ),
 
         /**
          *  <p>{@summary Kilometer per second.}</p>
          */
-        KILOMETER_PER_SECOND( KILOMETER.factor().divide( SECOND.factor(), VALUE_MATH_CONTEXT ), "km/s" ),
+        KILOMETER_PER_SECOND( KILOMETER.factor().divide( SECOND.factor(), CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "km/s" ),
 
         /**
          *  <p>{@summary Meter per second.}</p>
          */
-        METER_PER_SECOND( BigDecimal.ONE, "m/s" ),
+        METER_PER_SECOND( BigDecimal.ONE.setScale( VALUE_SCALE, ROUNDING_MODE ), "m/s" ),
 
         /**
          *  <p>{@summary Miles per hour.}</p>
          */
-        MILE_PER_HOUR( MILE.factor().divide( HOUR.factor(), VALUE_MATH_CONTEXT ), "mph" );
+        MILE_PER_HOUR( MILE.factor().divide( HOUR.factor(), CALCULATION_MATH_CONTEXT ).setScale( VALUE_SCALE, ROUNDING_MODE ), "mph" );
 
             /*------------*\
         ====** Attributes **===================================================
@@ -222,13 +221,24 @@ public final class Speed extends ValueBase<Unit,Speed>
     /**
      *  <p>{@summary {@constructor}}</p>
      *
+     *  @param  other   The other instance that will be copied.
+     *  @param  dimension   The dimension.
+     */
+    @SuppressWarnings( "unused" )
+    private Speed( final Speed other, final Unit dimension )
+    {
+        super( other, dimension );
+    }   //  Speed()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
      *  @param  dimension   The dimension.
      *  @param  value   The value.
      */
     public Speed( final Unit dimension, final BigDecimal value )
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  SpeedValue()
 
     /**
@@ -243,8 +253,7 @@ public final class Speed extends ValueBase<Unit,Speed>
      */
     public Speed( final Unit dimension, final String value ) throws NumberFormatException
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  SpeedValue()
 
     /**
@@ -256,8 +265,7 @@ public final class Speed extends ValueBase<Unit,Speed>
      */
     public <N extends Number> Speed( final Unit dimension, final N value )
     {
-        //noinspection unchecked
-        super( dimension, value, DEFAULT_VALIDATOR );
+        super( dimension, value, null );
     }   //  SpeedValue()
 
     /**
@@ -270,8 +278,7 @@ public final class Speed extends ValueBase<Unit,Speed>
     @SuppressWarnings( "UseOfConcreteClass" )
     public Speed( final Unit dimension, final Length distance, final Time time )
     {
-        //noinspection unchecked
-        super( dimension, requireNonNullArgument( distance, "distance" ).baseValue().divide( requireNonNullArgument( time, "time" ).baseValue(), DECIMAL128 ), DEFAULT_VALIDATOR );
+        super( dimension, requireNonNullArgument( distance, "distance" ).baseValue().divide( requireNonNullArgument( time, "time" ).baseValue(), CALCULATION_MATH_CONTEXT ), null );
     }   //  SpeedValue()
 
         /*---------*\
