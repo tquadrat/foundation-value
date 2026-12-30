@@ -35,12 +35,12 @@ import org.tquadrat.foundation.value.Pressure.Unit;
  *  <p>{@summary A value class for pressure values.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Pressure.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @version $Id: Pressure.java 1361 2026-12-26 17:01:22Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: Pressure.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Pressure.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class Pressure extends ValueBase<Unit,Pressure>
 {
@@ -51,13 +51,13 @@ public final class Pressure extends ValueBase<Unit,Pressure>
      *  <p>{@summary The various instances of pressure unit.}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Pressure.java 1354 2026-12-20 16:10:30Z tquadrat $
+     *  @version $Id: Pressure.java 1361 2026-12-26 17:01:22Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: Pressure.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Pressure.java 1361 2026-12-26 17:01:22Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements DimensionWithLinearConversion
     {

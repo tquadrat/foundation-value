@@ -28,7 +28,6 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static org.tquadrat.foundation.lang.Objects.isNull;
-import static org.tquadrat.foundation.lang.value.DimensionedValue.ROUNDING_MATH_CONTEXT;
 import static org.tquadrat.foundation.lang.value.DimensionedValue.ROUNDING_MODE;
 import static org.tquadrat.foundation.lang.value.DimensionedValue.VALUE_SCALE;
 import static org.tquadrat.foundation.value.Temperature.Unit.DELISLE;
@@ -58,12 +57,12 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  *  {@link DimensionedValue}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DimensionedValueTestBase.java 1360 2026-12-25 17:23:50Z tquadrat $
+ *  @version $Id: DimensionedValueTestBase.java 1361 2026-12-26 17:01:22Z tquadrat $
  *
  *  @param  <D> The type for the dimension.
  *  @param  <T> The type for the dimensioned value.
  */
-@ClassVersion( sourceVersion = "$Id: DimensionedValueTestBase.java 1360 2026-12-25 17:23:50Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DimensionedValueTestBase.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 public abstract class DimensionedValueTestBase<D extends Dimension, T extends DimensionedValue<D>> extends TestBaseClass
 {
         /*---------*\

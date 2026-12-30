@@ -38,13 +38,13 @@ import org.tquadrat.foundation.value.Mass.Unit;
  *  view&nbsp;...).}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Mass.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @version $Id: Mass.java 1361 2026-12-26 17:01:22Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Mass.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Mass.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class Mass extends ValueBase<Unit,Mass>
 {
@@ -57,13 +57,13 @@ public final class Mass extends ValueBase<Unit,Mass>
      *  point of view&nbsp;...).}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Mass.java 1354 2026-12-20 16:10:30Z tquadrat $
+     *  @version $Id: Mass.java 1361 2026-12-26 17:01:22Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: Mass.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Mass.java 1361 2026-12-26 17:01:22Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements DimensionWithLinearConversion
     {

@@ -18,7 +18,6 @@
 package org.tquadrat.foundation.value;
 
 import static java.lang.String.format;
-import static java.math.BigDecimal.TEN;
 import static java.util.Arrays.stream;
 import static java.util.FormattableFlags.ALTERNATE;
 import static java.util.FormattableFlags.LEFT_JUSTIFY;
@@ -57,13 +56,13 @@ import org.tquadrat.foundation.value.Time.Unit;
  *  wall-clock.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Time.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @version $Id: Time.java 1361 2026-12-26 17:01:22Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( {"ClassWithTooManyConstructors", "NewClassNamingConvention"} )
-@ClassVersion( sourceVersion = "$Id: Time.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Time.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class Time extends ValueBase<Unit,Time>
 {
@@ -81,11 +80,11 @@ public final class Time extends ValueBase<Unit,Time>
      *  @param  name    The name of this temporal unit.
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Time.java 1354 2026-12-20 16:10:30Z tquadrat $
+     *  @version $Id: Time.java 1361 2026-12-26 17:01:22Z tquadrat $
      *  @UMLGraph.link
      *  @since 0.25.17
      */
-        @ClassVersion( sourceVersion = "$Id: Time.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+        @ClassVersion( sourceVersion = "$Id: Time.java 1361 2026-12-26 17:01:22Z tquadrat $" )
         @API( status = INTERNAL, since = "0.25.17" )
         private record TemporalUnitImpl( Duration duration, String name ) implements TemporalUnit
         {
@@ -168,13 +167,13 @@ public final class Time extends ValueBase<Unit,Time>
      *  wherever possible.</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Time.java 1354 2026-12-20 16:10:30Z tquadrat $
+     *  @version $Id: Time.java 1361 2026-12-26 17:01:22Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: Time.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Time.java 1361 2026-12-26 17:01:22Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements DimensionWithLinearConversion
     {

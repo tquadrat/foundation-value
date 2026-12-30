@@ -42,13 +42,13 @@ import org.tquadrat.foundation.value.Power.Unit;
  *  <p>{@summary A value class for Powers.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Power.java 1355 2026-12-21 23:51:14Z tquadrat $
+ *  @version $Id: Power.java 1361 2026-12-26 17:01:22Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Power.java 1355 2026-12-21 23:51:14Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Power.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class Power extends ValueBase<Unit,Power>
 {
@@ -59,13 +59,13 @@ public final class Power extends ValueBase<Unit,Power>
      *  <p>{@summary The various instances of power units &hellip;}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Power.java 1355 2026-12-21 23:51:14Z tquadrat $
+     *  @version $Id: Power.java 1361 2026-12-26 17:01:22Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: Power.java 1355 2026-12-21 23:51:14Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Power.java 1361 2026-12-26 17:01:22Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements DimensionWithLinearConversion
     {

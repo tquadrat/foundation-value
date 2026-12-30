@@ -52,13 +52,13 @@ import org.tquadrat.foundation.lang.Objects;
  *  {@link org.tquadrat.foundation.lang.value.DimensionedValue}.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: CurrencyValue.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @version $Id: CurrencyValue.java 1361 2026-12-26 17:01:22Z tquadrat $
  *  @since 0.0.4
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "SerializableDeserializableClassInSecureContext" )
-@ClassVersion( sourceVersion = "$Id: CurrencyValue.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: CurrencyValue.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @API( status = STABLE, since = "0.0.4" )
 public final class CurrencyValue implements Cloneable, Comparable<CurrencyValue>, Formattable, Serializable
 {

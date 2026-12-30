@@ -58,9 +58,9 @@ import org.tquadrat.foundation.value.Temperature.Unit;
  *  {@link TemperatureStringConverter}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestTemperature.java 1360 2026-12-25 17:23:50Z tquadrat $
+ *  @version $Id: TestTemperature.java 1361 2026-12-26 17:01:22Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestTemperature.java 1360 2026-12-25 17:23:50Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestTemperature.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestTemperature" )
 public class TestTemperature extends DimensionedValueTestBase<Unit,Temperature>
 {

@@ -46,13 +46,13 @@ import org.tquadrat.foundation.value.Volume.Unit;
  *  <p>{@summary A value class for volumes.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Volume.java 1353 2026-12-20 16:09:56Z tquadrat $
+ *  @version $Id: Volume.java 1361 2026-12-26 17:01:22Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Volume.java 1353 2026-12-20 16:09:56Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Volume.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class Volume extends ValueBase<Unit,Volume>
 {
@@ -63,13 +63,13 @@ public final class Volume extends ValueBase<Unit,Volume>
      *  <p>{@summary The various instances of volume units &hellip;}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Volume.java 1353 2026-12-20 16:09:56Z tquadrat $
+     *  @version $Id: Volume.java 1361 2026-12-26 17:01:22Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: Volume.java 1353 2026-12-20 16:09:56Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Volume.java 1361 2026-12-26 17:01:22Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements DimensionWithLinearConversion
     {

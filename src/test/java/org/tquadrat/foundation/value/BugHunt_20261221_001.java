@@ -18,15 +18,10 @@
 
 package org.tquadrat.foundation.value;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
 import static java.util.Arrays.asList;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
-import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.value.Temperature.Unit.CELSIUS;
 import static org.tquadrat.foundation.value.Temperature.Unit.DELISLE;
@@ -62,9 +57,9 @@ import org.tquadrat.foundation.value.Temperature.Unit;
  *  {@link TemperatureStringConverter}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: BugHunt_20261221_001.java 1355 2026-12-21 23:51:14Z tquadrat $
+ *  @version $Id: BugHunt_20261221_001.java 1361 2026-12-26 17:01:22Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: BugHunt_20261221_001.java 1355 2026-12-21 23:51:14Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: BugHunt_20261221_001.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.BugHunt_20261221_001" )
 public class BugHunt_20261221_001 extends DimensionedValueTestBase<Unit,Temperature>
 {

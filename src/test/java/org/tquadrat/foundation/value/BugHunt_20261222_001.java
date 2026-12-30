@@ -47,9 +47,9 @@ import org.tquadrat.foundation.value.Power.Unit;
  *  {@link PowerStringConverter}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: BugHunt_20261222_001.java 1355 2026-12-21 23:51:14Z tquadrat $
+ *  @version $Id: BugHunt_20261222_001.java 1361 2026-12-26 17:01:22Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: BugHunt_20261222_001.java 1355 2026-12-21 23:51:14Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: BugHunt_20261222_001.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.BugHunt_20261222_001" )
 public class BugHunt_20261222_001 extends DimensionedValueTestBase<Unit,Power>
 {

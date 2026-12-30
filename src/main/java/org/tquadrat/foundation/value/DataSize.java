@@ -36,12 +36,12 @@ import org.tquadrat.foundation.value.DataSize.Unit;
  *  capacities or alike.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DataSize.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @version $Id: DataSize.java 1361 2026-12-26 17:01:22Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: DataSize.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DataSize.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class DataSize extends ValueBase<Unit,DataSize>
 {
@@ -53,13 +53,13 @@ public final class DataSize extends ValueBase<Unit,DataSize>
      *  space or capacities of memory sticks …).}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: DataSize.java 1354 2026-12-20 16:10:30Z tquadrat $
+     *  @version $Id: DataSize.java 1361 2026-12-26 17:01:22Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: DataSize.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: DataSize.java 1361 2026-12-26 17:01:22Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements DimensionWithLinearConversion
     {

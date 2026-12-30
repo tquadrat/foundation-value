@@ -35,13 +35,13 @@ import org.tquadrat.foundation.value.Voltage.Unit;
  *  <p>{@summary A value class for electrical voltage.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Voltage.java 1358 2026-12-24 16:44:14Z tquadrat $
+ *  @version $Id: Voltage.java 1361 2026-12-26 17:01:22Z tquadrat $
  *  @since 0.25.18
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Voltage.java 1358 2026-12-24 16:44:14Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Voltage.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @API( status = STABLE, since = "0.25.18" )
 public final class Voltage extends ValueBase<Unit,Voltage>
 {
@@ -52,13 +52,13 @@ public final class Voltage extends ValueBase<Unit,Voltage>
      *  <p>{@summary The various instances of voltage units &hellip;}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Voltage.java 1358 2026-12-24 16:44:14Z tquadrat $
+     *  @version $Id: Voltage.java 1361 2026-12-26 17:01:22Z tquadrat $
      *  @since 0.25.18
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: Voltage.java 1358 2026-12-24 16:44:14Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Voltage.java 1361 2026-12-26 17:01:22Z tquadrat $" )
     @API( status = STABLE, since = "0.25.18" )
     public enum Unit implements DimensionWithLinearConversion
     {

@@ -18,9 +18,7 @@
 package org.tquadrat.foundation.value;
 
 import static java.lang.String.format;
-import static java.math.RoundingMode.HALF_DOWN;
 import static java.math.RoundingMode.HALF_EVEN;
-import static java.math.RoundingMode.UP;
 import static java.util.Arrays.stream;
 import static java.util.function.UnaryOperator.identity;
 import static org.apiguardian.api.API.Status.STABLE;
@@ -50,12 +48,12 @@ import org.tquadrat.foundation.value.Temperature.Unit;
  *  <p>{@summary A value class for temperatures.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Temperature.java 1360 2026-12-25 17:23:50Z tquadrat $
+ *  @version $Id: Temperature.java 1361 2026-12-26 17:01:22Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: Temperature.java 1360 2026-12-25 17:23:50Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Temperature.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class Temperature extends ValueBase<Unit,Temperature>
 {
@@ -66,13 +64,13 @@ public final class Temperature extends ValueBase<Unit,Temperature>
      *  <p>{@summary The various instances of temperature units &hellip;}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Temperature.java 1360 2026-12-25 17:23:50Z tquadrat $
+     *  @version $Id: Temperature.java 1361 2026-12-26 17:01:22Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: Temperature.java 1360 2026-12-25 17:23:50Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Temperature.java 1361 2026-12-26 17:01:22Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements Dimension
     {

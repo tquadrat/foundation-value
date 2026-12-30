@@ -35,13 +35,13 @@ import org.tquadrat.foundation.value.Length.Unit;
  *  <p>{@summary A value class for lengths.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Length.java 1359 2026-12-25 12:27:00Z tquadrat $
+ *  @version $Id: Length.java 1361 2026-12-26 17:01:22Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Length.java 1359 2026-12-25 12:27:00Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Length.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class Length extends ValueBase<Unit,Length>
 {
@@ -52,13 +52,13 @@ public final class Length extends ValueBase<Unit,Length>
      *  <p>{@summary The various instances of length units &hellip;}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Length.java 1359 2026-12-25 12:27:00Z tquadrat $
+     *  @version $Id: Length.java 1361 2026-12-26 17:01:22Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: Length.java 1359 2026-12-25 12:27:00Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Length.java 1361 2026-12-26 17:01:22Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements DimensionWithLinearConversion
     {

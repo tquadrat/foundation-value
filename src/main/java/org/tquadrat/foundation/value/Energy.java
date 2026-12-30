@@ -39,13 +39,13 @@ import org.tquadrat.foundation.value.Energy.Unit;
  *  <p>{@summary A value class for energy values.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Energy.java 1355 2026-12-21 23:51:14Z tquadrat $
+ *  @version $Id: Energy.java 1361 2026-12-26 17:01:22Z tquadrat $
  *  @since 0.25.17
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Energy.java 1355 2026-12-21 23:51:14Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Energy.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @API( status = STABLE, since = "0.25.17" )
 public final class Energy extends ValueBase<Unit,Energy>
 {
@@ -56,12 +56,12 @@ public final class Energy extends ValueBase<Unit,Energy>
      *  <p>{@summary The various instances of energy units &hellip;}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: Energy.java 1355 2026-12-21 23:51:14Z tquadrat $
+     *  @version $Id: Energy.java 1361 2026-12-26 17:01:22Z tquadrat $
      *  @since 0.25.17
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: Energy.java 1355 2026-12-21 23:51:14Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: Energy.java 1361 2026-12-26 17:01:22Z tquadrat $" )
     @API( status = STABLE, since = "0.25.17" )
     public enum Unit implements DimensionWithLinearConversion
     {
