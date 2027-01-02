@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2026 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -40,6 +40,7 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
+import org.tquadrat.foundation.lang.StringConverter;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 import org.tquadrat.foundation.value.IBAN.InvalidIBANFormatException;
 import org.tquadrat.foundation.value.IBAN.UnsupportedCountryException;
@@ -71,6 +72,7 @@ public class TestIBAN extends TestBaseClass
     {
         skipThreadTest();
 
+        //noinspection AccessOfSystemProperties
         if( isNull( getProperty( IBAN_PARAMS_LOCATION ) ) )
         {
             assertEquals( Integer.toString( 103 ), getReleaseNumber() );
@@ -124,6 +126,21 @@ public class TestIBAN extends TestBaseClass
         assertTrue( isValid( "DE89 3704 0044 0532 0130 00" ) ); // true
         assertFalse( isValid( "DE89 3704 0044 0532 0130 01" ) ); // false
     }   //  testIBAN_IsValid()
+
+    /**
+     *  <p>{@summary Tests to retrieve the
+     *  {@link StringConverter}
+     *  instance for the class under test.}</p>
+     *
+     *  @throws Exception   Something unexpected went wrong.
+     */
+    @Test
+    final void testRetrieveStringConverter() throws Exception
+    {
+        skipThreadTest();
+
+        assertTrue( StringConverter.forClass( IBAN.class ).isPresent() );
+    }   //  testRetrieveStringConverter()
 }
 //  class TestIBAN
 

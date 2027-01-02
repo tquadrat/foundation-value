@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -19,6 +19,7 @@
 package org.tquadrat.foundation.value;
 
 import static java.util.Arrays.asList;
+import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -39,6 +40,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -51,19 +53,30 @@ import org.tquadrat.foundation.lang.StringConverter;
 import org.tquadrat.foundation.value.Temperature.Unit;
 
 /**
- *  Tests for the classes
+ *  <p>{@summary Tests for the classes
  *  {@link Unit},
  *  {@link Temperature},
  *  and
- *  {@link TemperatureStringConverter}.
+ *  {@link TemperatureStringConverter}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: TestTemperature.java 1361 2026-12-26 17:01:22Z tquadrat $
  */
 @ClassVersion( sourceVersion = "$Id: TestTemperature.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestTemperature" )
 public class TestTemperature extends DimensionedValueTestBase<Unit,Temperature>
 {
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public TestTemperature() { super( Temperature.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -146,8 +159,8 @@ public class TestTemperature extends DimensionedValueTestBase<Unit,Temperature>
     }   //  testValidation()
 
     /**
-     *  Provides test values for
-     *  {@link #testValueConversion(Temperature)}.
+     *  <p>{@summary Provides test values for
+     *  {@link #testValueConversion(Temperature)}.}</p>
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.

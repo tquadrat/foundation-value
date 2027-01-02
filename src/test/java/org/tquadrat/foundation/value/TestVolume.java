@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2022 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -18,13 +18,12 @@
 
 package org.tquadrat.foundation.value;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
 import static java.util.Arrays.asList;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.apiguardian.api.API.Status.STABLE;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 import static org.tquadrat.foundation.value.Area.Unit.SQUARE_METER;
 import static org.tquadrat.foundation.value.Length.Unit.METER;
 import static org.tquadrat.foundation.value.Volume.Unit.CUBIC_METER;
@@ -35,27 +34,40 @@ import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.lang.StringConverter;
 
 /**
- *  Tests for the classes
+ *  <p>{@summary Tests for the classes
  *  {@link Volume.Unit},
  *  {@link Volume},
  *  and
- *  {@link VolumeStringConverter}.
+ *  {@link VolumeStringConverter}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: TestVolume.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
 @ClassVersion( sourceVersion = "$Id: TestVolume.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestVolume" )
 public class TestVolume extends DimensionedValueTestBase<Volume.Unit,Volume>
 {
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public TestVolume() { super( Volume.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -91,277 +103,30 @@ public class TestVolume extends DimensionedValueTestBase<Volume.Unit,Volume>
     {
         skipThreadTest();
 
-        Volume.Unit dimension;
-        Area area;
-        Length height, length, width;
-        BigDecimal value;
-        String stringValue;
+        final Volume.Unit dimension = CUBIC_METER;
+        final Area area = new Area( SQUARE_METER, BigDecimal.ONE );
+        final Length height = new Length( METER, BigDecimal.ONE );
+        final Length length = new Length( METER, BigDecimal.ONE );
+        final Length width = new Length( METER, BigDecimal.ONE );
+        final BigDecimal value = BigDecimal.ONE;
+        final String stringValue = "1.0";
 
-        {
-            final Class<? extends Throwable> expectedException = NullArgumentException.class;
+        assertThrows( NullArgumentException.class, () -> new Volume( null, value ) );
+        assertThrows( NullArgumentException.class, () -> new Volume( null, 1.0 ) );
+        assertThrows( NullArgumentException.class, () -> new Volume( null, stringValue ) );
+        assertThrows( NullArgumentException.class, () -> new Volume( null, area, height ) );
+        assertThrows( NullArgumentException.class, () -> new Volume( null, length, width, height ) );
+        assertThrows( NullArgumentException.class, () -> new Volume( dimension, (BigDecimal) null ) );
+        assertThrows( NullArgumentException.class, () -> new Volume( dimension, (String) null ) );
+        assertThrows( NullArgumentException.class, () -> new Volume( dimension, null, height ) );
+        assertThrows( NullArgumentException.class, () -> new Volume( dimension, area, null ) );
+        assertThrows( NullArgumentException.class, () -> new Volume( dimension, null, width, height ) );
+        assertThrows( NullArgumentException.class, () -> new Volume( dimension, length, null, height ) );
+        assertThrows( NullArgumentException.class, () -> new Volume( dimension, length, width, null ) );
 
-            dimension = null;
-            value = BigDecimal.ONE;
-            try
-            {
-                final var candidate = new Volume( dimension, value );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
+        assertThrows( EmptyArgumentException.class, () -> new Volume( dimension, EMPTY_STRING ) );
 
-            dimension = null;
-            try
-            {
-                final var candidate = new Volume( dimension, 1.0 );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            dimension = null;
-            stringValue = "1.0";
-            try
-            {
-                final var candidate = new Volume( dimension, stringValue );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            dimension = null;
-            height = new Length( METER, BigDecimal.ONE );
-            area = new Area( SQUARE_METER, BigDecimal.ONE );
-            try
-            {
-                final var candidate = new Volume( dimension, area, height );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            dimension = null;
-            height = new Length( METER, BigDecimal.ONE );
-            length = new Length( METER, BigDecimal.ONE );
-            width = new Length( METER, BigDecimal.ONE );
-            try
-            {
-                final var candidate = new Volume( dimension, length, width, height );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            dimension = CUBIC_METER;
-            value = null;
-            try
-            {
-                final var candidate = new Volume( dimension, value );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            dimension = CUBIC_METER;
-            stringValue = null;
-            try
-            {
-                final var candidate = new Volume( dimension, stringValue );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            dimension = CUBIC_METER;
-            height = null;
-            area = new Area( SQUARE_METER, BigDecimal.ONE );
-            try
-            {
-                final var candidate = new Volume( dimension, area, height );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            dimension = CUBIC_METER;
-            height = new Length( METER, BigDecimal.ONE );
-            area = null;
-            try
-            {
-                final var candidate = new Volume( dimension, area, height );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            dimension = CUBIC_METER;
-            height = null;
-            length = new Length( METER, BigDecimal.ONE );
-            width = new Length( METER, BigDecimal.ONE );
-            try
-            {
-                final var candidate = new Volume( dimension, length, width, height );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            dimension = CUBIC_METER;
-            height = new Length( METER, BigDecimal.ONE );
-            length = null;
-            width = new Length( METER, BigDecimal.ONE );
-            try
-            {
-                final var candidate = new Volume( dimension, length, width, height );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            dimension = CUBIC_METER;
-            height = new Length( METER, BigDecimal.ONE );
-            length = new Length( METER, BigDecimal.ONE );
-            width = null;
-            try
-            {
-                final var candidate = new Volume( dimension, length, width, height );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-        }
-
-        //noinspection UnnecessaryCodeBlock
-        {
-            final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-
-            dimension = CUBIC_METER;
-            stringValue = EMPTY_STRING;
-            try
-            {
-                final var candidate = new Volume( dimension, stringValue );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-        }
+        assertThrows( BlankArgumentException.class, () -> new Volume( dimension, " " ) );
     }   //  testValueTypeConstructor()
 
     /**

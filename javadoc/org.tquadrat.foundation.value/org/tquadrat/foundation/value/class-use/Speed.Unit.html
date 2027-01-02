@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.17 API</p></div>      <p>Build: 2027-01-01T18:42:33.460236604Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.17 API</p></div>      <p>Build: 2027-01-02T14:55:27.712511222Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -94,6 +94,31 @@ for
 <a href="../Speed.html" title="class in org.tquadrat.foundation.value"><code>Speed</code></a>
 instances.</div>
 </div>
+<div class="col-first odd-row-color"><code>final class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="../Velocity.html" class="type-name-link" title="class in org.tquadrat.foundation.value">Velocity</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">A value class for vectorial speeds (velocities).</div>
+</div>
+<div class="col-first even-row-color"><code>final class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../VelocityStringConverter.html" class="type-name-link" title="class in org.tquadrat.foundation.value">VelocityStringConverter</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The implementation of
+<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/StringConverter.html" title="class or interface in org.tquadrat.foundation.lang" class="external-link"><code>StringConverter</code></a>
+for
+<a href="../Velocity.html" title="class in org.tquadrat.foundation.value"><code>Velocity</code></a>
+instances.</div>
+</div>
+</div>
+<div class="caption"><span>Fields in <a href="../package-summary.html">org.tquadrat.foundation.value</a> with type parameters of type <a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a><wbr>&lt;<a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Speed.</span><code><a href="../Speed.html#SPEED_VALIDATOR" class="member-name-link">SPEED_VALIDATOR</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The validator for speeds.</div>
+</div>
 </div>
 <div class="caption"><span>Methods in <a href="../package-summary.html">org.tquadrat.foundation.value</a> that return <a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a></span></div>
 <div class="summary-table three-column-summary">
@@ -112,14 +137,17 @@ unit.</div>
 <div class="col-first even-row-color"><code>protected <a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a></code></div>
 <div class="col-second even-row-color"><span class="type-name-label">SpeedStringConverter.</span><code><a href="../SpeedStringConverter.html#unitFromSymbol(java.lang.String)" class="member-name-link">unitFromSymbol</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;symbol)</code></div>
 <div class="col-last even-row-color"></div>
-<div class="col-first odd-row-color"><code>static <a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Speed.Unit.</span><code><a href="../Speed.Unit.html#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first odd-row-color"><code>protected <a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">VelocityStringConverter.</span><code><a href="../VelocityStringConverter.html#unitFromSymbol(java.lang.String)" class="member-name-link">unitFromSymbol</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;symbol)</code></div>
+<div class="col-last odd-row-color"></div>
+<div class="col-first even-row-color"><code>static <a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Speed.Unit.</span><code><a href="../Speed.Unit.html#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </div>
-<div class="col-first even-row-color"><code>static <a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>[]</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Speed.Unit.</span><code><a href="../Speed.Unit.html#values()" class="member-name-link">values</a>()</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static <a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>[]</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Speed.Unit.</span><code><a href="../Speed.Unit.html#values()" class="member-name-link">values</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </div>
@@ -133,10 +161,14 @@ the order they are declared.</div>
 <div class="col-second even-row-color"><span class="type-name-label">SpeedStringConverter.</span><code><a href="../SpeedStringConverter.html#createValue(java.math.BigDecimal,org.tquadrat.foundation.value.Speed.Unit)" class="member-name-link">createValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;number,
  <a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension)</code></div>
 <div class="col-last even-row-color"></div>
-<div class="col-first odd-row-color"><code>static <a href="../WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">WindForce.</span><code><a href="../WindForce.html#determineWindForce(org.tquadrat.foundation.value.Speed.Unit,double)" class="member-name-link">determineWindForce</a><wbr>(<a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;unit,
+<div class="col-first odd-row-color"><code>protected final <a href="../Velocity.html" title="class in org.tquadrat.foundation.value">Velocity</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">VelocityStringConverter.</span><code><a href="../VelocityStringConverter.html#createValue(java.math.BigDecimal,org.tquadrat.foundation.value.Speed.Unit)" class="member-name-link">createValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;number,
+ <a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension)</code></div>
+<div class="col-last odd-row-color"></div>
+<div class="col-first even-row-color"><code>static <a href="../WindForce.html" title="enum class in org.tquadrat.foundation.value">WindForce</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">WindForce.</span><code><a href="../WindForce.html#determineWindForce(org.tquadrat.foundation.value.Speed.Unit,double)" class="member-name-link">determineWindForce</a><wbr>(<a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;unit,
  double&nbsp;speed)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-last even-row-color">
 <div class="block">Returns the wind force for the given wind speed.</div>
 </div>
 </div>
@@ -175,6 +207,37 @@ the order they are declared.</div>
  <a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates a new instance of <code>Speed</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code>&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="../Velocity.html#%3Cinit%3E(org.tquadrat.foundation.value.Speed.Unit,java.lang.String)" class="member-name-link">Velocity</a><wbr>(<a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a new instance of <code>Velocity</code>.</div>
+</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../Velocity.html#%3Cinit%3E(org.tquadrat.foundation.value.Speed.Unit,java.math.BigDecimal)" class="member-name-link">Velocity</a><wbr>(<a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a new instance of <code>Velocity</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code>&nbsp;&lt;N extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;<br></code></div>
+<div class="col-second odd-row-color"><code><a href="../Velocity.html#%3Cinit%3E(org.tquadrat.foundation.value.Speed.Unit,N)" class="member-name-link">Velocity</a><wbr>(<a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
+ N&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a new instance of <code>Velocity</code>.</div>
+</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../Velocity.html#%3Cinit%3E(org.tquadrat.foundation.value.Speed.Unit,org.tquadrat.foundation.value.Length,org.tquadrat.foundation.value.Time)" class="member-name-link">Velocity</a><wbr>(<a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
+ <a href="../Length.html" title="class in org.tquadrat.foundation.value">Length</a>&nbsp;distance,
+ <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a>&nbsp;time)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a new instance of <code>Velocity</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code>private </code></div>
+<div class="col-second odd-row-color"><code><a href="../Velocity.html#%3Cinit%3E(org.tquadrat.foundation.value.Velocity,org.tquadrat.foundation.value.Speed.Unit)" class="member-name-link">Velocity</a><wbr>(<a href="../Velocity.html" title="class in org.tquadrat.foundation.value">Velocity</a>&nbsp;other,
+ <a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a new instance of <code>Velocity</code>.</div>
 </div>
 </div>
 </section>

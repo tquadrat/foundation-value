@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2026 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -440,6 +440,7 @@ public class TestPhoneNumber extends TestBaseClass
                 if( part.startsWith( PREFIX_EXT_URI.substring( 1 ) ) ) continue;
                 final var matcher = pattern.matcher( part );
                 assertTrue( matcher.matches() );
+                @SuppressWarnings( "MismatchedReadAndWriteOfArray" )
                 final var groups = new String [matcher.groupCount()];
                 for( var i = 0; i < groups.length; ++i )
                 {
@@ -452,7 +453,7 @@ public class TestPhoneNumber extends TestBaseClass
 
     /**
      *  Some tests for the method
-     *  {@value PhoneNumber#translateVanityCode(String)}.
+     *  {@link PhoneNumber#translateVanityCode(String)}.
      *
      *  @param  vanityCode  The code to translate.
      *  @param  phoneNumber The resulting phone number.

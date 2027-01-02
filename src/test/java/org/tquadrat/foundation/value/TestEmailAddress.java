@@ -38,6 +38,7 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
+import org.tquadrat.foundation.lang.StringConverter;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 import jakarta.mail.internet.InternetAddress;
 
@@ -211,6 +212,21 @@ public class TestEmailAddress extends TestBaseClass
         assertThrows( EmptyArgumentException.class, () -> isValid( EMPTY_STRING ) );
         assertThrows( BlankArgumentException.class, () -> isValid( " " ) );
     }   //  testIsValid()
+
+    /**
+     *  <p>{@summary Tests to retrieve the
+     *  {@link StringConverter}
+     *  instance for the class under test.}</p>
+     *
+     *  @throws Exception   Something unexpected went wrong.
+     */
+    @Test
+    final void testRetrieveStringConverter() throws Exception
+    {
+        skipThreadTest();
+
+        assertTrue( StringConverter.forClass( EmailAddress.class ).isPresent() );
+    }   //  testRetrieveStringConverter()
 }
 //  class TestEmailAddress
 

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -18,6 +18,7 @@
 
 package org.tquadrat.foundation.value;
 
+import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -38,6 +39,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -48,19 +50,30 @@ import org.tquadrat.foundation.lang.StringConverter;
 import org.tquadrat.foundation.value.Temperature.Unit;
 
 /**
- *  Tests for the classes
+ *  <p>{@summary Tests for the classes
  *  {@link Unit},
  *  {@link Temperature},
  *  and
- *  {@link TemperatureStringConverter}.
+ *  {@link TemperatureStringConverter}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: BugHunt_20261225_001.java 1361 2026-12-26 17:01:22Z tquadrat $
  */
 @ClassVersion( sourceVersion = "$Id: BugHunt_20261225_001.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.BugHunt_20261225_001" )
 public class BugHunt_20261225_001 extends DimensionedValueTestBase<Unit,Temperature>
 {
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public BugHunt_20261225_001() { super( Temperature.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -125,8 +138,8 @@ public class BugHunt_20261225_001 extends DimensionedValueTestBase<Unit,Temperat
     }   //  testValueTypeConstructor()
 
     /**
-     *  Provides test values for
-     *  {@link #testValueConversion(Temperature)}.
+     *  <p>{@summary Provides test values for
+     *  {@link #testValueConversion(Temperature)}.}</p>
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.

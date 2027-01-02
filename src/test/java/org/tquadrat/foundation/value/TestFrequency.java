@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2026 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -21,6 +21,7 @@ package org.tquadrat.foundation.value;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.Locale.GERMANY;
+import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -34,6 +35,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -43,11 +45,11 @@ import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.lang.StringConverter;
 
 /**
- *  Tests for the classes
+ *  <p>{@summary Tests for the classes
  *  {@link Frequency.Unit},
  *  {@link Frequency},
  *  and
- *  {@link FrequencyStringConverter}.
+ *  {@link FrequencyStringConverter}.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: TestFrequency.java 1358 2026-12-24 16:44:14Z tquadrat $
@@ -56,6 +58,17 @@ import org.tquadrat.foundation.lang.StringConverter;
 @DisplayName( "org.tquadrat.foundation.value.TestFrequency" )
 public class TestFrequency extends DimensionedValueTestBase<Frequency.Unit,Frequency>
 {
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public TestFrequency() { super( Frequency.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -83,7 +96,7 @@ public class TestFrequency extends DimensionedValueTestBase<Frequency.Unit,Frequ
     }   //  getStringConverter()
 
     /**
-     *  Some tests for the formatting.
+     *  <p>{@summary Some tests for the formatting.}</p>
      *
      *  @throws Exception   Something went awfully wrong.
      */
@@ -124,8 +137,8 @@ public class TestFrequency extends DimensionedValueTestBase<Frequency.Unit,Frequ
     }   //  testValueTypeConstructor()
 
     /**
-     *  Provides test values for
-     *  {@link #testValueConversion(Frequency)}.
+     *  <p>{@summary Provides test values for
+     *  {@link #testValueConversion(Frequency)}.}</p>
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2026 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -21,6 +21,7 @@ package org.tquadrat.foundation.value;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.Locale.GERMANY;
+import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
@@ -39,6 +40,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -48,10 +50,10 @@ import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.util.stringconverter.DimensionedValueStringConverter;
 
 /**
- *  Tests for the classes
+ *  <p>{@summary Tests for the classes
  *  {@link Time.Unit}
  *  and
- *  {@link Time}.
+ *  {@link Time}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: TestTime.java 1355 2026-12-21 23:51:14Z tquadrat $
@@ -60,6 +62,17 @@ import org.tquadrat.foundation.util.stringconverter.DimensionedValueStringConver
 @DisplayName( "org.tquadrat.foundation.value.TestTime" )
 public class TestTime extends DimensionedValueTestBase<Time.Unit,Time>
 {
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public TestTime() { super( Time.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -82,7 +95,7 @@ public class TestTime extends DimensionedValueTestBase<Time.Unit,Time>
     }   //  getStringConverter()
 
     /**
-     *  Some tests for the formatting.
+     *  <p>{@summary Some tests for the formatting.}</p>
      *
      *  @throws Exception   Something went awfully wrong.
      */
@@ -102,7 +115,7 @@ public class TestTime extends DimensionedValueTestBase<Time.Unit,Time>
     }   //  testFormatting()
 
     /**
-     *  Test the values for Time.
+     *  <p>{@summary Test the values for Time.}</p>
      *
      *  @throws Exception   Something went awfully wrong.
      */
@@ -178,8 +191,8 @@ public class TestTime extends DimensionedValueTestBase<Time.Unit,Time>
     }   //  testValueTypeConstructor()
 
     /**
-     *  Provides test values for
-     *  {@link DimensionedValueTestBase#testValueConversion(org.tquadrat.foundation.lang.value.DimensionedValue)}.
+     *  <p>{@summary Provides test values for
+     *  {@link DimensionedValueTestBase#testValueConversion(org.tquadrat.foundation.lang.value.DimensionedValue)}.}</p>
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.

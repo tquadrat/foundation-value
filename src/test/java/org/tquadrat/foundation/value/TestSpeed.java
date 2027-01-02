@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2026 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -21,10 +21,14 @@ package org.tquadrat.foundation.value;
 import static java.lang.String.format;
 import static java.lang.System.out;
 import static java.util.Arrays.asList;
+import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+import static org.tquadrat.foundation.value.Length.Unit.METER;
+import static org.tquadrat.foundation.value.Time.Unit.SECOND;
 
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -32,19 +36,21 @@ import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.util.stringconverter.DimensionedValueStringConverter;
 import org.tquadrat.foundation.value.Speed.Unit;
 
 /**
- *  Tests for the classes
+ *  <p>{@summary Tests for the classes
  *  {@link Unit},
  *  and
- *  {@link Speed}.
+ *  {@link Speed}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: TestSpeed.java 1354 2026-12-20 16:10:30Z tquadrat $
@@ -53,6 +59,17 @@ import org.tquadrat.foundation.value.Speed.Unit;
 @DisplayName( "org.tquadrat.foundation.value.TestSpeed" )
 public class TestSpeed extends DimensionedValueTestBase<Unit,Speed>
 {
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public TestSpeed() { super( Speed.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -83,112 +100,27 @@ public class TestSpeed extends DimensionedValueTestBase<Unit,Speed>
     {
         skipThreadTest();
 
-        {
-            final Class<? extends Throwable> expectedException = NullArgumentException.class;
+        final var length = new Length( METER, BigDecimal.ONE );
+        final var time = new Time( SECOND, BigDecimal.ONE );
 
-            try
-            {
-                final var candidate = new Speed( null, BigDecimal.ONE );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new Speed( null, 1.0 );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new Speed( null, "1.0" );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
+        assertThrows( NullArgumentException.class, () -> new Speed( null, BigDecimal.ONE ) );
+        assertThrows( NullArgumentException.class, () -> new Speed( null, 1.0 ) );
+        assertThrows( NullArgumentException.class, () -> new Speed( null, "1.0" ) );
+        assertThrows( NullArgumentException.class, () -> new Speed( Unit.KNOT, (BigDecimal) null ) );
+        assertThrows( NullArgumentException.class, () -> new Speed( Unit.KNOT, (String) null ) );
 
-            try
-            {
-                final var candidate = new Speed( Unit.KNOT, (BigDecimal) null );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new Speed( Unit.KNOT, (String) null );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-        }
+        assertThrows( NullArgumentException.class, () -> new Speed( Unit.KNOT, length, null ) );
+        assertThrows( NullArgumentException.class, () -> new Speed( Unit.KNOT, null, time ) );
 
-        {
-            final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
+        assertThrows( NullArgumentException.class, () -> new Speed( null ) );
 
-            try
-            {
-                final var candidate = new Speed( Unit.KNOT, EMPTY_STRING );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-        }
+        assertThrows( EmptyArgumentException.class, () -> new Speed( Unit.KNOT, EMPTY_STRING ) );
+
+        assertThrows( BlankArgumentException.class, () -> new Speed( Unit.KNOT, " " ) );
+
+        assertThrows( IllegalArgumentException.class, () -> new Speed( Unit.KNOT, BigDecimal.ONE.negate() ) );
+        assertThrows( IllegalArgumentException.class, () -> new Speed( Unit.KNOT, -1.0 ) );
+        assertThrows( IllegalArgumentException.class, () -> new Speed( Unit.KNOT, "-1.0" ) );
     }   //  testValueTypeConstructor()
 
     /**

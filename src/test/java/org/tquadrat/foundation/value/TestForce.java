@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2023 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -19,6 +19,7 @@
 package org.tquadrat.foundation.value;
 
 import static java.util.Arrays.asList;
+import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
@@ -30,6 +31,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -39,11 +41,11 @@ import org.tquadrat.foundation.lang.StringConverter;
 import org.tquadrat.foundation.value.Force.Unit;
 
 /**
- *  Tests for the classes
+ *  <p>{@summary Tests for the classes
  *  {@link Force.Unit},
  *  {@link Force},
  *  and
- *  {@link ForceStringConverter}.
+ *  {@link ForceStringConverter}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: TestForce.java 1354 2026-12-20 16:10:30Z tquadrat $
@@ -52,6 +54,17 @@ import org.tquadrat.foundation.value.Force.Unit;
 @DisplayName( "org.tquadrat.foundation.value.TestForce" )
 public class TestForce extends DimensionedValueTestBase<Unit,Force>
 {
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public TestForce() { super( Force.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -97,8 +110,8 @@ public class TestForce extends DimensionedValueTestBase<Unit,Force>
     }   //  testValueTypeConstructor()
 
     /**
-     *  Provides test values for
-     *  {@link #testValueConversion(Force)}.
+     *  <p>{@summary Provides test values for
+     *  {@link #testValueConversion(Force)}.}</p>
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.

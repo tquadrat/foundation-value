@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2023 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -19,6 +19,7 @@
 package org.tquadrat.foundation.value;
 
 import static java.util.Arrays.asList;
+import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
@@ -30,6 +31,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -39,11 +41,11 @@ import org.tquadrat.foundation.lang.StringConverter;
 import org.tquadrat.foundation.value.Power.Unit;
 
 /**
- *  Tests for the classes
+ *  <p>{@summary Tests for the classes
  *  {@link Power.Unit},
  *  {@link Power},
  *  and
- *  {@link PowerStringConverter}.
+ *  {@link PowerStringConverter}.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: TestPower.java 1355 2026-12-21 23:51:14Z tquadrat $
@@ -52,6 +54,17 @@ import org.tquadrat.foundation.value.Power.Unit;
 @DisplayName( "org.tquadrat.foundation.value.TestPower" )
 public class TestPower extends DimensionedValueTestBase<Unit,Power>
 {
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public TestPower() { super( Power.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -97,8 +110,8 @@ public class TestPower extends DimensionedValueTestBase<Unit,Power>
     }   //  testValueTypeConstructor()
 
     /**
-     *  Provides test values for
-     *  {@link #testValueConversion(Power)}.
+     *  <p>{@summary Provides test values for
+     *  {@link #testValueConversion(Power)}.}</p>
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.

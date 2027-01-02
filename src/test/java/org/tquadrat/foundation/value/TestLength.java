@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2026 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -19,14 +19,12 @@
 package org.tquadrat.foundation.value;
 
 import static java.lang.String.format;
-import static java.lang.System.out;
 import static java.util.Arrays.asList;
 import static java.util.Locale.GERMANY;
+import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.value.Length.Unit.KILOMETER;
 import static org.tquadrat.foundation.value.Length.Unit.MILLIMETER;
@@ -37,6 +35,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -46,19 +45,30 @@ import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.lang.StringConverter;
 
 /**
- *  Tests for the classes
+ *  <p>{@summary Tests for the classes
  *  {@link Length.Unit},
  *  {@link Length},
  *  and
- *  {@link LengthStringConverter}.
+ *  {@link LengthStringConverter}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: TestLength.java 1358 2026-12-24 16:44:14Z tquadrat $
  */
 @ClassVersion( sourceVersion = "$Id: TestLength.java 1358 2026-12-24 16:44:14Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.value.TestLength" )
 public class TestLength extends DimensionedValueTestBase<Length.Unit,Length>
 {
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public TestLength() { super( Length.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -86,7 +96,7 @@ public class TestLength extends DimensionedValueTestBase<Length.Unit,Length>
     }   //  getStringConverter()
 
     /**
-     *  Some tests for the formatting.
+     *  <p>{@summary Some tests for the formatting.}</p>
      *
      *  @throws Exception   Something went awfully wrong.
      */
@@ -114,119 +124,20 @@ public class TestLength extends DimensionedValueTestBase<Length.Unit,Length>
     {
         skipThreadTest();
 
-        {
-            final Class<? extends Throwable> expectedException = NullArgumentException.class;
+        assertThrows( NullArgumentException.class, () -> new Length( null, BigDecimal.ONE ) );
+        assertThrows( NullArgumentException.class, () -> new Length( null, 1.0 ) );
+        assertThrows( NullArgumentException.class, () -> new Length( null, "1.0" ) );
+        assertThrows( NullArgumentException.class, () -> new Length( Length.Unit.INCH, (BigDecimal) null ) );
+        assertThrows( NullArgumentException.class, () -> new Length( Length.Unit.INCH, (String) null ) );
 
-            try
-            {
-                final var candidate = new Length( null, BigDecimal.ONE );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new Length( null, 1.0 );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new Length( null, "1.0" );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-
-            try
-            {
-                final var candidate = new Length( Length.Unit.INCH, (BigDecimal) null );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new Length( Length.Unit.INCH, (String) null );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-        }
-
-        {
-            final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-
-            try
-            {
-                final var candidate = new Length( Length.Unit.INCH, EMPTY_STRING );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-        }
+        assertThrows( EmptyArgumentException.class, () -> new Length( Length.Unit.INCH, EMPTY_STRING ) );
 
         assertThrows( BlankArgumentException.class, () -> new Length( Length.Unit.INCH, " " ) );
     }   //  testValueTypeConstructor()
 
     /**
-     *  Provides test values for
-     *  {@link #testValueConversion(Length)}.
+     *  <p>{@summary Provides test values for
+     *  {@link #testValueConversion(Length)}.}</p>
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2026 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -16,10 +16,12 @@
  * under the License.
  */
 
+import org.tquadrat.foundation.value.AccelerationStringConverter;
 import org.tquadrat.foundation.value.AreaStringConverter;
 import org.tquadrat.foundation.value.DataSizeStringConverter;
 import org.tquadrat.foundation.value.ElectricChargeStringConverter;
 import org.tquadrat.foundation.value.ElectricalCurrentStringConverter;
+import org.tquadrat.foundation.value.EmailAddressStringConverter;
 import org.tquadrat.foundation.value.EnergyStringConverter;
 import org.tquadrat.foundation.value.ForceStringConverter;
 import org.tquadrat.foundation.value.FrequencyStringConverter;
@@ -34,6 +36,7 @@ import org.tquadrat.foundation.value.SpeedStringConverter;
 import org.tquadrat.foundation.value.TaxIDGermanStringConverter;
 import org.tquadrat.foundation.value.TemperatureStringConverter;
 import org.tquadrat.foundation.value.TimeStringConverter;
+import org.tquadrat.foundation.value.VelocityStringConverter;
 import org.tquadrat.foundation.value.VoltageStringConverter;
 import org.tquadrat.foundation.value.VolumeStringConverter;
 
@@ -57,10 +60,12 @@ module org.tquadrat.foundation.value
     exports org.tquadrat.foundation.value;
 
     provides org.tquadrat.foundation.lang.StringConverter with
+        AccelerationStringConverter,
         AreaStringConverter,
         DataSizeStringConverter,
         ElectricalCurrentStringConverter,
         ElectricChargeStringConverter,
+        EmailAddressStringConverter,
         EnergyStringConverter,
         ForceStringConverter,
         FrequencyStringConverter,
@@ -75,6 +80,7 @@ module org.tquadrat.foundation.value
         TaxIDGermanStringConverter,
         TemperatureStringConverter,
         TimeStringConverter,
+        VelocityStringConverter,
         VoltageStringConverter,
         VolumeStringConverter;
 }

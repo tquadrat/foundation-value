@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2026 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -18,12 +18,9 @@
 
 package org.tquadrat.foundation.value;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
 import static java.util.Arrays.asList;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.apiguardian.api.API.Status.STABLE;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.value.Pressure.Unit.PASCAL;
 
@@ -33,19 +30,21 @@ import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.util.stringconverter.DimensionedValueStringConverter;
 import org.tquadrat.foundation.value.Pressure.Unit;
 
 /**
- *  Tests for the classes
+ *  <p>{@summary Tests for the classes
  *  {@link Pressure.Unit}
  *  and
- *  {@link Pressure}.
+ *  {@link Pressure}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: TestPressure.java 1354 2026-12-20 16:10:30Z tquadrat $
@@ -54,6 +53,17 @@ import org.tquadrat.foundation.value.Pressure.Unit;
 @DisplayName( "org.tquadrat.foundation.value.TestPressure" )
 public class TestPressure extends DimensionedValueTestBase<Unit,Pressure>
 {
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public TestPressure() { super( Pressure.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -84,117 +94,20 @@ public class TestPressure extends DimensionedValueTestBase<Unit,Pressure>
     {
         skipThreadTest();
 
-        {
-            final Class<? extends Throwable> expectedException = NullArgumentException.class;
+        assertThrows( NullArgumentException.class, () -> new Pressure( null, BigDecimal.ONE ) );
+        assertThrows( NullArgumentException.class, () -> new Pressure( null, 1.0 ) );
+        assertThrows( NullArgumentException.class, () -> new Pressure( null, "1.0" ) );
+        assertThrows( NullArgumentException.class, () -> new Pressure( PASCAL, (BigDecimal) null ) );
+        assertThrows( NullArgumentException.class, () -> new Pressure( PASCAL, (String) null ) );
 
-            try
-            {
-                final var candidate = new Pressure( null, BigDecimal.ONE );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new Pressure( null, 1.0 );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new Pressure( null, "1.0" );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
+        assertThrows( EmptyArgumentException.class, () -> new Pressure( PASCAL, EMPTY_STRING ) );
 
-            try
-            {
-                final var candidate = new Pressure( PASCAL, (BigDecimal) null );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-            try
-            {
-                final var candidate = new Pressure( PASCAL, (String) null );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-        }
-
-        {
-            final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-
-            try
-            {
-                final var candidate = new Pressure( PASCAL, EMPTY_STRING );
-                assertNotNull( candidate );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                if( !isExpectedException )
-                {
-                    t.printStackTrace( out );
-                }
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
-        }
+        assertThrows( BlankArgumentException.class, () -> new Pressure( PASCAL, " " ) );
     }   //  testValueTypeConstructor()
 
     /**
-     *  Provides test values for
-     *  {@link DimensionedValueTestBase#testValueConversion(org.tquadrat.foundation.lang.value.DimensionedValue)}.
+     *  <p>{@summary Provides test values for
+     *  {@link DimensionedValueTestBase#testValueConversion(org.tquadrat.foundation.lang.value.DimensionedValue)}.}</p>
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.

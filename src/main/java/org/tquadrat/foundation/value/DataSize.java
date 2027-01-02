@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2026 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -19,11 +19,13 @@ package org.tquadrat.foundation.value;
 
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
+import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
 import java.io.Serial;
 import java.math.BigDecimal;
+import java.util.function.BiPredicate;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -190,6 +192,18 @@ public final class DataSize extends ValueBase<Unit,DataSize>
     }
     //  enum Unit
 
+        /*-----------*\
+    ====** Constants **========================================================
+        \*-----------*/
+    /**
+     *  <p>{@summary The validator for data sizes.}</p>
+     *  <p>A data size may not be less than 0.</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = INTERNAL, since = "0.25.18" )
+    private static final BiPredicate<Unit,BigDecimal> DATASIZE_VALIDATOR = ( _, value) -> !(value.signum() < 0);
+
         /*------------------------*\
     ====** Static Initialisations **===========================================
         \*------------------------*/
@@ -224,7 +238,7 @@ public final class DataSize extends ValueBase<Unit,DataSize>
      */
     public DataSize( final Unit dimension, final BigDecimal value )
     {
-        super( dimension, value, null );
+        super( dimension, value, DATASIZE_VALIDATOR );
     }   //  DataSize()
 
     /**
@@ -239,7 +253,7 @@ public final class DataSize extends ValueBase<Unit,DataSize>
      */
     public DataSize( final Unit dimension, final String value ) throws NumberFormatException
     {
-        super( dimension, value, null );
+        super( dimension, value, DATASIZE_VALIDATOR );
     }   //  DataSize()
 
     /**
@@ -251,7 +265,7 @@ public final class DataSize extends ValueBase<Unit,DataSize>
      */
     public <N extends Number> DataSize( final Unit dimension, final N value )
     {
-        super( dimension, value, null );
+        super( dimension, value, DATASIZE_VALIDATOR );
     }   //  DataSize()
 
         /*---------*\

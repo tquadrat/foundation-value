@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2026 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -20,14 +20,18 @@ package org.tquadrat.foundation.value;
 import static java.lang.Integer.max;
 import static java.lang.Integer.min;
 import static java.lang.String.format;
+import static org.apiguardian.api.API.Status.INTERNAL;
+import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static org.tquadrat.foundation.lang.Objects.isNull;
+import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 import static org.tquadrat.foundation.lang.value.DimensionedValue.ROUNDING_MODE;
 import static org.tquadrat.foundation.lang.value.DimensionedValue.VALUE_SCALE;
 import static org.tquadrat.foundation.value.Temperature.Unit.DELISLE;
@@ -42,6 +46,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.UnaryOperator;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -53,10 +58,10 @@ import org.tquadrat.foundation.lang.value.DimensionedValue;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  The abstract base class for tests of classes that are derived from
- *  {@link DimensionedValue}.
+ *  <p>{@summary The abstract base class for tests of classes that are derived from
+ *  {@link DimensionedValue}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: DimensionedValueTestBase.java 1361 2026-12-26 17:01:22Z tquadrat $
  *
  *  @param  <D> The type for the dimension.
@@ -65,11 +70,38 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
 @ClassVersion( sourceVersion = "$Id: DimensionedValueTestBase.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 public abstract class DimensionedValueTestBase<D extends Dimension, T extends DimensionedValue<D>> extends TestBaseClass
 {
+        /*------------*\
+    ====** Attributes **=======================================================
+        \*------------*/
+    /**
+     *  <p>{@summary The class under test.}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = INTERNAL, since = "0.25.18" )
+    private final Class<T> m_ClassUnderTest;
+
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  classUnderTest  The class under test.
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    protected DimensionedValueTestBase( final Class<T> classUnderTest )
+    {
+        m_ClassUnderTest = requireNonNullArgument( classUnderTest, "classUnderTest" );
+    }   //  DimensionedValueTestBase()
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Determines the class for the dimension.
+     *  <p>{@summary Determines the class for the dimension.}</p>
      *
      *  @return The enum class.
      */
@@ -92,24 +124,24 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
     }   //  determineEnumClass()
 
     /**
-     *  Returns the dimensions for the class under test.
+     *  <p>{@summary Returns the dimensions for the class under test.}</p>
      *
      *  @return The dimensions.
      */
     protected abstract Collection<D> getDimensions();
 
     /**
-     *  Returns the instance of
+     *  <p>{@summary Returns the instance of
      *  {@link org.tquadrat.foundation.lang.StringConverter}
-     *  for the class under test.
+     *  for the class under test.}</p>
      *
      *  @return The string converter.
      */
     protected abstract StringConverter<T> getStringConverter();
 
     /**
-     *  Tests the methods
-     *  {@link DimensionedValue#clone()}.
+     *  <p>{@summary Tests the methods
+     *  {@link DimensionedValue#clone()}.}</p>
      *
      *  @param  value   The value for the tests.
      *  @throws Exception   Something unexpected went wrong.
@@ -167,6 +199,7 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
                 final UnaryOperator<BigDecimal> toBase = candidate.toBase();
                 final UnaryOperator<BigDecimal> fromBase = candidate.fromBase();
 
+                @SuppressWarnings( "UnnecessaryLocalVariable" )
                 final var expected = value;
                 final var expectedScale = expected.scale();
 
@@ -184,8 +217,8 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
     }   //  testFromToBase()
 
     /**
-     *  Tests the method
-     *  {@link DimensionedValue#newInstance(Dimension, BigDecimal)}.
+     *  <p>{@summary Tests the method
+     *  {@link DimensionedValue#newInstance(Dimension, BigDecimal)}.}</p>
      *
      *  @param  value   The value for the tests.
      *  @throws Exception   Something unexpected went wrong.
@@ -231,9 +264,24 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
     }   //  testNewInstance()
 
     /**
-     *  Tests for the instance of
+     *  <p>{@summary Tests to retrieve the
+     *  {@link StringConverter}
+     *  instance for the class under test.}</p>
+     *
+     *  @throws Exception   Something unexpected went wrong.
+     */
+    @Test
+    final void testRetrieveStringConverter() throws Exception
+    {
+        skipThreadTest();
+
+        assertTrue( StringConverter.forClass( m_ClassUnderTest ).isPresent() );
+    }   //  testRetrieveStringConverter()
+
+    /**
+     *  <p>{@summary Tests for the instance of
      *  {@link org.tquadrat.foundation.lang.StringConverter}
-     *  for the class under test.
+     *  for the class under test.}</p>
      *
      *  @param  value   The value for the tests.
      *  @throws Exception   Something unexpected went wrong.
@@ -270,9 +318,9 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
     }   //  testStringConverter()
 
     /**
-     *  Tests for the instance of
+     *  <p>{@summary Tests for the instance of
      *  {@link org.tquadrat.foundation.lang.StringConverter}
-     *  for the class under test.
+     *  for the class under test.}</p>
      *
      *  @throws Exception   Something unexpected went wrong.
      */
@@ -290,7 +338,8 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
     }   //  testStringConverterWithNullArgument()
 
     /**
-     *  Tests whether the unit symbols for the dimensions are unique.
+     *  <p>{@summary Tests whether the unit symbols for the dimensions are
+     *  unique.}</p>
      */
     @Test
     final void testUniqueness()
@@ -308,9 +357,9 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
     }   //  testUniqueness()
 
     /**
-     *  Tests for the instance of
+     *  <p>{@summary Tests for the instance of
      *  {@link org.tquadrat.foundation.lang.StringConverter}
-     *  for the class under test.
+     *  for the class under test.}</p>
      *
      *  @param  value   The value for the tests.
      *  @throws Exception   Something unexpected went wrong.
@@ -332,7 +381,7 @@ public abstract class DimensionedValueTestBase<D extends Dimension, T extends Di
     }   //  testValueConversion()
 
     /**
-     *  Tests the constructors for the value type.
+     *  <p>{@summary Tests the constructors for the value type.}</p>
      *
      *  @throws Exception   Something unexpected went wrong.
      */

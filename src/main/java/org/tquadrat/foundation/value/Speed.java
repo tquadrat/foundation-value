@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2026 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -27,12 +27,14 @@ import static org.tquadrat.foundation.value.Length.Unit.KILOMETER;
 import static org.tquadrat.foundation.value.Length.Unit.MILE;
 import static org.tquadrat.foundation.value.Length.Unit.NAUTICAL_MILE;
 import static org.tquadrat.foundation.value.Length.Unit.ÅNGSTRÖM;
+import static org.tquadrat.foundation.value.Speed.Unit.METER_PER_SECOND;
 import static org.tquadrat.foundation.value.Time.Unit.HOUR;
 import static org.tquadrat.foundation.value.Time.Unit.SECOND;
 import static org.tquadrat.foundation.value.Time.Unit.WEEK;
 
 import java.io.Serial;
 import java.math.BigDecimal;
+import java.util.function.BiPredicate;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -66,6 +68,9 @@ public final class Speed extends ValueBase<Unit,Speed>
      *  {@link Length.Unit#factor()}
      *  and
      *  {@link Time.Unit#factor()}.</p>
+     *  <p>Speed is a scalar dimension, it does not allow negative values. If
+     *  you want to use the vectorial dimension, it would be
+     *  {@link Velocity}.</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
      *  @version $Id: Speed.java 1361 2026-12-26 17:01:22Z tquadrat $
@@ -203,6 +208,23 @@ public final class Speed extends ValueBase<Unit,Speed>
      */
     public static final Speed SPEED_OF_LIGHT = new Speed( Unit.KILOMETER_PER_SECOND, CommonConstants.SPEED_OF_LIGHT );
 
+    /**
+     *  <p>{@summary The validator for speeds.}</p>
+     *  <p>A speed may not be less than 0.</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    private static final BiPredicate<Speed.Unit, BigDecimal> SPEED_VALIDATOR = ( _, value) -> !(value.signum() < 0);
+
+    /**
+     *  <p>{@summary Zero speed.}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public static final Speed ZERO_SPEED = new Speed( METER_PER_SECOND, BigDecimal.ZERO );
+
         /*------------------------*\
     ====** Static Initialisations **===========================================
         \*------------------------*/
@@ -238,7 +260,7 @@ public final class Speed extends ValueBase<Unit,Speed>
      */
     public Speed( final Unit dimension, final BigDecimal value )
     {
-        super( dimension, value, null );
+        super( dimension, value, SPEED_VALIDATOR );
     }   //  SpeedValue()
 
     /**
@@ -253,7 +275,7 @@ public final class Speed extends ValueBase<Unit,Speed>
      */
     public Speed( final Unit dimension, final String value ) throws NumberFormatException
     {
-        super( dimension, value, null );
+        super( dimension, value, SPEED_VALIDATOR );
     }   //  SpeedValue()
 
     /**
@@ -265,7 +287,7 @@ public final class Speed extends ValueBase<Unit,Speed>
      */
     public <N extends Number> Speed( final Unit dimension, final N value )
     {
-        super( dimension, value, null );
+        super( dimension, value, SPEED_VALIDATOR );
     }   //  SpeedValue()
 
     /**
@@ -278,8 +300,23 @@ public final class Speed extends ValueBase<Unit,Speed>
     @SuppressWarnings( "UseOfConcreteClass" )
     public Speed( final Unit dimension, final Length distance, final Time time )
     {
-        super( dimension, requireNonNullArgument( distance, "distance" ).baseValue().divide( requireNonNullArgument( time, "time" ).baseValue(), CALCULATION_MATH_CONTEXT ), null );
+        super( dimension, requireNonNullArgument( distance, "distance" ).baseValue().divide( requireNonNullArgument( time, "time" ).baseValue(), CALCULATION_MATH_CONTEXT ), SPEED_VALIDATOR );
     }   //  SpeedValue()
+
+    /**
+     *  <p>{@summary Converts the given
+     *  {@linkplain Velocity velocity}
+     *  to a speed.}</p>
+     *
+     *  @param  velocity    The velocity.
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public Speed( final Velocity velocity )
+    {
+        this( requireNonNullArgument( velocity, "velocity" ).getUnit(), velocity.value().abs() );
+    }   //  Speed()
 
         /*---------*\
     ====** Methods **==========================================================

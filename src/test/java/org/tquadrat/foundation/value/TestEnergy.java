@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2023 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -19,6 +19,7 @@
 package org.tquadrat.foundation.value;
 
 import static java.util.Arrays.asList;
+import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
@@ -30,20 +31,22 @@ import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.lang.StringConverter;
 import org.tquadrat.foundation.value.Energy.Unit;
 
 /**
- *  Tests for the classes
+ *  <p>{@summary Tests for the classes
  *  {@link Energy.Unit},
  *  {@link Energy},
  *  and
- *  {@link EnergyStringConverter}.
+ *  {@link EnergyStringConverter}.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: TestEnergy.java 1354 2026-12-20 16:10:30Z tquadrat $
@@ -52,6 +55,17 @@ import org.tquadrat.foundation.value.Energy.Unit;
 @DisplayName( "org.tquadrat.foundation.value.TestEnergy" )
 public class TestEnergy extends DimensionedValueTestBase<Unit,Energy>
 {
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public TestEnergy() { super( Energy.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -94,11 +108,13 @@ public class TestEnergy extends DimensionedValueTestBase<Unit,Energy>
         assertThrows( NullArgumentException.class, () -> new Energy( JOULE, (String) null ) );
 
         assertThrows( EmptyArgumentException.class, () -> new Energy( JOULE, EMPTY_STRING ) );
+
+        assertThrows( BlankArgumentException.class, () -> new Energy( JOULE, " " ) );
     }   //  testValueTypeConstructor()
 
     /**
-     *  Provides test values for
-     *  {@link #testValueConversion(Energy)}.
+     *  <p>{@summary Provides test values for
+     *  {@link #testValueConversion(Energy)}.}</p>
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.

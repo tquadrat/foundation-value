@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2026 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -21,6 +21,7 @@ package org.tquadrat.foundation.value;
 import static java.lang.String.format;
 import static java.util.Arrays.asList;
 import static java.util.Locale.GERMANY;
+import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -35,6 +36,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -57,6 +59,17 @@ import org.tquadrat.foundation.lang.StringConverter;
 @DisplayName( "org.tquadrat.foundation.value.TestVoltage" )
 public class TestVoltage extends DimensionedValueTestBase<Voltage.Unit,Voltage>
 {
+        /*--------------*\
+    ====** Constructors **=====================================================
+        \*--------------*/
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @since 0.25.18
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public TestVoltage() { super( Voltage.class ); }
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/

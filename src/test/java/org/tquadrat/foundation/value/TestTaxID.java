@@ -22,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.value.TaxIDGerman.isValid;
@@ -38,6 +39,7 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
+import org.tquadrat.foundation.lang.StringConverter;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
@@ -235,6 +237,21 @@ public class TestTaxID extends TestBaseClass
 
         assertEquals( isValid, isValid( taxId ) );
     }   //  testIsValid()
+
+    /**
+     *  <p>{@summary Tests to retrieve the
+     *  {@link StringConverter}
+     *  instance for the class under test.}</p>
+     *
+     *  @throws Exception   Something unexpected went wrong.
+     */
+    @Test
+    final void testRetrieveStringConverter() throws Exception
+    {
+        skipThreadTest();
+
+        assertTrue( StringConverter.forClass( TaxIDGerman.class ).isPresent() );
+    }   //  testRetrieveStringConverter()
 }
 //  class TestTaxID
 

@@ -9,6 +9,8 @@
 <meta name="generator" content="javadoc/ClassWriter">
 <meta name="keywords" content="org.tquadrat.foundation.value.Speed class">
 <meta name="keywords" content="SPEED_OF_LIGHT">
+<meta name="keywords" content="SPEED_VALIDATOR">
+<meta name="keywords" content="ZERO_SPEED">
 <meta name="keywords" content="serialVersionUID">
 <meta name="keywords" content="clone()">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/jquery-ui.min.css">
@@ -23,7 +25,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.17 API</p></div>      <p>Build: 2027-01-01T18:42:33.460236604Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.17 API</p></div>      <p>Build: 2027-01-02T14:55:27.712511222Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -66,6 +68,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
 <li><a href="#SPEED_OF_LIGHT" tabindex="0">SPEED_OF_LIGHT</a></li>
+<li><a href="#SPEED_VALIDATOR" tabindex="0">SPEED_VALIDATOR</a></li>
+<li><a href="#ZERO_SPEED" tabindex="0">ZERO_SPEED</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -75,6 +79,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Speed.Unit,java.lang.String)" tabindex="0">Speed(Speed.Unit, String)</a></li>
 <li><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Speed.Unit,N)" tabindex="0">Speed(Speed.Unit, N)</a></li>
 <li><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Speed.Unit,org.tquadrat.foundation.value.Length,org.tquadrat.foundation.value.Time)" tabindex="0">Speed(Speed.Unit, Length, Time)</a></li>
+<li><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Velocity)" tabindex="0">Speed(Velocity)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -104,7 +109,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations"><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">@ClassVersion</a>(<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/annotation/ClassVersion.html#sourceVersion()" title="class or interface in org.tquadrat.foundation.annotation" class="external-link">sourceVersion</a>="$Id: Speed.java 1361 2026-12-26 17:01:22Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
-</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-53">Speed</a></span>
+</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-55">Speed</a></span>
 <span class="extends-implements">extends <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">ValueBase</a>&lt;<a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>, <a href="Speed.html" title="class in org.tquadrat.foundation.value">Speed</a>&gt;</span></div>
 <div class="block"><p>A value class for speeds.</p></div>
 <dl class="notes">
@@ -174,6 +179,16 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">The speed of light</div>
 </div>
+<div class="col-first odd-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a><wbr>&lt;<a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#SPEED_VALIDATOR" class="member-name-link">SPEED_VALIDATOR</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The validator for speeds.</div>
+</div>
+<div class="col-first even-row-color"><code>static final <a href="Speed.html" title="class in org.tquadrat.foundation.value">Speed</a></code></div>
+<div class="col-second even-row-color"><code><a href="#ZERO_SPEED" class="member-name-link">ZERO_SPEED</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Zero speed.</div>
+</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.tquadrat.foundation.lang.value.ValueBase">Fields inherited from class&nbsp;<a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#field-summary" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">ValueBase</a></h3>
@@ -223,6 +238,13 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Creates a new instance of <code>Speed</code>.</div>
 </div>
+<div class="col-first odd-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(org.tquadrat.foundation.value.Velocity)" class="member-name-link">Speed</a><wbr>(<a href="Velocity.html" title="class in org.tquadrat.foundation.value">Velocity</a>&nbsp;velocity)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Converts the given
+<a href="Velocity.html" title="class in org.tquadrat.foundation.value">velocity</a>
+to a speed.</div>
+</div>
 </div>
 </section>
 </li>
@@ -267,8 +289,39 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="SPEED_OF_LIGHT">
 <h3>SPEED_OF_LIGHT</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Speed.html" title="class in org.tquadrat.foundation.value">Speed</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-204">SPEED_OF_LIGHT</a></span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Speed.html" title="class in org.tquadrat.foundation.value">Speed</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-209">SPEED_OF_LIGHT</a></span></div>
 <div class="block"><p>The speed of light</p></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="SPEED_VALIDATOR">
+<h3>SPEED_VALIDATOR</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.18")
+</span><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;<a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-217">SPEED_VALIDATOR</a></span></div>
+<div class="block"><p>The validator for speeds.</p>
+<p>A speed may not be less than 0.</p></div>
+<dl class="notes">
+<dt>Since:</dt>
+<dd>0.25.18</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="ZERO_SPEED">
+<h3>ZERO_SPEED</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.18")
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Speed.html" title="class in org.tquadrat.foundation.value">Speed</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-225">ZERO_SPEED</a></span></div>
+<div class="block"><p>Zero speed.</p></div>
+<dl class="notes">
+<dt>Since:</dt>
+<dd>0.25.18</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -284,7 +337,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(org.tquadrat.foundation.value.Speed,org.tquadrat.foundation.value.Speed.Unit)">
 <h3>Speed</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-227">Speed</a></span><wbr><span class="parameters">(<a href="Speed.html" title="class in org.tquadrat.foundation.value">Speed</a>&nbsp;other,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-249">Speed</a></span><wbr><span class="parameters">(<a href="Speed.html" title="class in org.tquadrat.foundation.value">Speed</a>&nbsp;other,
  <a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension)</span></div>
 <div class="block"><p>Creates a new instance of <code>Speed</code>.</p></div>
 <dl class="notes">
@@ -299,7 +352,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(org.tquadrat.foundation.value.Speed.Unit,java.math.BigDecimal)">
 <h3>Speed</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-239">Speed</a></span><wbr><span class="parameters">(<a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-261">Speed</a></span><wbr><span class="parameters">(<a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</span></div>
 <div class="block"><p>Creates a new instance of <code>Speed</code>.</p></div>
 <dl class="notes">
@@ -314,7 +367,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(org.tquadrat.foundation.value.Speed.Unit,java.lang.String)">
 <h3>Speed</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-254">Speed</a></span><wbr><span class="parameters">(<a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-276">Speed</a></span><wbr><span class="parameters">(<a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span>
       throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NumberFormatException.html" title="class or interface in java.lang" class="external-link">NumberFormatException</a></span></div>
 <div class="block"><p>Creates a new instance of <code>Speed</code>.</p></div>
@@ -335,7 +388,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(org.tquadrat.foundation.value.Speed.Unit,N)">
 <h3 id="&lt;init&gt;(org.tquadrat.foundation.value.Speed.Unit,java.lang.Number)">Speed</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;N extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-266">Speed</a></span><wbr><span class="parameters">(<a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;N extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-288">Speed</a></span><wbr><span class="parameters">(<a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
  N&nbsp;value)</span></div>
 <div class="block"><p>Creates a new instance of <code>Speed</code>.</p></div>
 <dl class="notes">
@@ -352,7 +405,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(org.tquadrat.foundation.value.Speed.Unit,org.tquadrat.foundation.value.Length,org.tquadrat.foundation.value.Time)">
 <h3>Speed</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-278">Speed</a></span><wbr><span class="parameters">(<a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-300">Speed</a></span><wbr><span class="parameters">(<a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
  <a href="Length.html" title="class in org.tquadrat.foundation.value">Length</a>&nbsp;distance,
  <a href="Time.html" title="class in org.tquadrat.foundation.value">Time</a>&nbsp;time)</span></div>
 <div class="block"><p>Creates a new instance of <code>Speed</code>.</p></div>
@@ -361,6 +414,25 @@ loadScripts(document, 'script');</script>
 <dd><code>dimension</code> - The dimension.</dd>
 <dd><code>distance</code> - The travelled distance.</dd>
 <dd><code>time</code> - The time for travelling the given distance.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(org.tquadrat.foundation.value.Velocity)">
+<h3>Speed</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.18")
+</span><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-315">Speed</a></span><wbr><span class="parameters">(<a href="Velocity.html" title="class in org.tquadrat.foundation.value">Velocity</a>&nbsp;velocity)</span></div>
+<div class="block"><p>Converts the given
+<a href="Velocity.html" title="class in org.tquadrat.foundation.value">velocity</a>
+to a speed.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>velocity</code> - The velocity.</dd>
+<dt>Since:</dt>
+<dd>0.25.18</dd>
 </dl>
 </div>
 </section>
@@ -377,7 +449,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="clone()">
 <h3>clone</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Speed.html" title="class in org.tquadrat.foundation.value">Speed</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-290">clone</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Speed.html" title="class in org.tquadrat.foundation.value">Speed</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.value/org/tquadrat/foundation/value/Speed.html#line-327">clone</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#clone()" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">clone</a></code>&nbsp;in interface&nbsp;<code><a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionedValue</a>&lt;<a href="Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&gt;</code></dd>

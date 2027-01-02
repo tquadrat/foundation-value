@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.17 API</p></div>      <p>Build: 2027-01-01T18:42:33.460236604Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.value 0.25.17 API</p></div>      <p>Build: 2027-01-02T14:55:27.712511222Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -96,33 +96,58 @@ instances.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>final <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Time.</span><code><a href="../Time.html#clone()" class="member-name-link">clone</a>()</code></div>
-<div class="col-last even-row-color"></div>
-<div class="col-first odd-row-color"><code>protected final <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">TimeStringConverter.</span><code><a href="../TimeStringConverter.html#createValue(java.math.BigDecimal,org.tquadrat.foundation.value.Time.Unit)" class="member-name-link">createValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;number,
- <a href="../Time.Unit.html" title="enum class in org.tquadrat.foundation.value">Time.Unit</a>&nbsp;dimension)</code></div>
-<div class="col-last odd-row-color"></div>
-<div class="col-first even-row-color"><code>final <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Time.</span><code><a href="../Time.html#sum(java.time.Duration)" class="member-name-link">sum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;summand)</code></div>
+<div class="col-first even-row-color"><code>static final <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Acceleration.</span><code><a href="../Acceleration.html#calcAccelerationTime(org.tquadrat.foundation.value.Time.Unit,org.tquadrat.foundation.value.Speed,org.tquadrat.foundation.value.Speed,org.tquadrat.foundation.value.Acceleration)" class="member-name-link">calcAccelerationTime</a><wbr>(<a href="../Time.Unit.html" title="enum class in org.tquadrat.foundation.value">Time.Unit</a>&nbsp;dimension,
+ <a href="../Speed.html" title="class in org.tquadrat.foundation.value">Speed</a>&nbsp;startSpeed,
+ <a href="../Speed.html" title="class in org.tquadrat.foundation.value">Speed</a>&nbsp;terminalSpeed,
+ <a href="../Acceleration.html" title="class in org.tquadrat.foundation.value">Acceleration</a>&nbsp;acceleration)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Calculates the time that is needed to reach the terminal
+speed with a given acceleration.</div>
+</div>
+<div class="col-first odd-row-color"><code>final <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Time.</span><code><a href="../Time.html#clone()" class="member-name-link">clone</a>()</code></div>
+<div class="col-last odd-row-color"></div>
+<div class="col-first even-row-color"><code>protected final <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">TimeStringConverter.</span><code><a href="../TimeStringConverter.html#createValue(java.math.BigDecimal,org.tquadrat.foundation.value.Time.Unit)" class="member-name-link">createValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;number,
+ <a href="../Time.Unit.html" title="enum class in org.tquadrat.foundation.value">Time.Unit</a>&nbsp;dimension)</code></div>
+<div class="col-last even-row-color"></div>
+<div class="col-first odd-row-color"><code>final <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Time.</span><code><a href="../Time.html#sum(java.time.Duration)" class="member-name-link">sum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;summand)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Creates a new instance with the sum of this and the given
 value, and returns that. The unit for the new instance is that of this
 instance.</div>
 </div>
+<div class="col-first even-row-color"><code>final <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Time.</span><code><a href="../Time.html#sum(java.time.temporal.ChronoUnit,org.tquadrat.foundation.lang.value.DimensionedValue)" class="member-name-link">sum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;unit,
+ <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionedValue</a>&lt;<a href="../Time.Unit.html" title="enum class in org.tquadrat.foundation.value">Time.Unit</a>&gt;&nbsp;summand)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a new instance with the sum of this and the given
+value, and returns that.</div>
+</div>
 <div class="col-first odd-row-color"><code>final <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Time.</span><code><a href="../Time.html#sum(java.time.temporal.ChronoUnit,org.tquadrat.foundation.lang.value.DimensionedValue)" class="member-name-link">sum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/temporal/ChronoUnit.html" title="class or interface in java.time.temporal" class="external-link">ChronoUnit</a>&nbsp;unit,
+<div class="col-second odd-row-color"><span class="type-name-label">Time.</span><code><a href="../Time.html#sum(java.util.concurrent.TimeUnit,org.tquadrat.foundation.lang.value.DimensionedValue)" class="member-name-link">sum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;unit,
  <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionedValue</a>&lt;<a href="../Time.Unit.html" title="enum class in org.tquadrat.foundation.value">Time.Unit</a>&gt;&nbsp;summand)</code></div>
 <div class="col-last odd-row-color">
 <div class="block">Creates a new instance with the sum of this and the given
 value, and returns that.</div>
 </div>
-<div class="col-first even-row-color"><code>final <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Time.</span><code><a href="../Time.html#sum(java.util.concurrent.TimeUnit,org.tquadrat.foundation.lang.value.DimensionedValue)" class="member-name-link">sum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html" title="class or interface in java.util.concurrent" class="external-link">TimeUnit</a>&nbsp;unit,
- <a href="https://tquadrat.github.io/foundation-base/javadoc/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html" title="class or interface in org.tquadrat.foundation.lang.value" class="external-link">DimensionedValue</a>&lt;<a href="../Time.Unit.html" title="enum class in org.tquadrat.foundation.value">Time.Unit</a>&gt;&nbsp;summand)</code></div>
+</div>
+<div class="caption"><span>Methods in <a href="../package-summary.html">org.tquadrat.foundation.value</a> with parameters of type <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final <a href="../Acceleration.html" title="class in org.tquadrat.foundation.value">Acceleration</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Acceleration.</span><code><a href="../Acceleration.html#calcAcceleration(org.tquadrat.foundation.value.Acceleration.Unit,org.tquadrat.foundation.value.Speed,org.tquadrat.foundation.value.Speed,org.tquadrat.foundation.value.Time)" class="member-name-link">calcAcceleration</a><wbr>(<a href="../Acceleration.Unit.html" title="enum class in org.tquadrat.foundation.value">Acceleration.Unit</a>&nbsp;dimension,
+ <a href="../Speed.html" title="class in org.tquadrat.foundation.value">Speed</a>&nbsp;startSpeed,
+ <a href="../Speed.html" title="class in org.tquadrat.foundation.value">Speed</a>&nbsp;terminalSpeed,
+ <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a>&nbsp;requiredTime)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new instance with the sum of this and the given
-value, and returns that.</div>
+<div class="block">Calculates the acceleration based on a starting and a
+terminal speed and the time required to accelerate from the starting to
+the terminal speed.</div>
 </div>
 </div>
 <div class="caption"><span>Constructors in <a href="../package-summary.html">org.tquadrat.foundation.value</a> with parameters of type <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a></span></div>
@@ -142,6 +167,13 @@ value, and returns that.</div>
  <a href="../Time.Unit.html" title="enum class in org.tquadrat.foundation.value">Time.Unit</a>&nbsp;dimension)</code></div>
 <div class="col-last odd-row-color">
 <div class="block">Creates a new instance of <code>Time</code>.</div>
+</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../Velocity.html#%3Cinit%3E(org.tquadrat.foundation.value.Speed.Unit,org.tquadrat.foundation.value.Length,org.tquadrat.foundation.value.Time)" class="member-name-link">Velocity</a><wbr>(<a href="../Speed.Unit.html" title="enum class in org.tquadrat.foundation.value">Speed.Unit</a>&nbsp;dimension,
+ <a href="../Length.html" title="class in org.tquadrat.foundation.value">Length</a>&nbsp;distance,
+ <a href="../Time.html" title="class in org.tquadrat.foundation.value">Time</a>&nbsp;time)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a new instance of <code>Velocity</code>.</div>
 </div>
 </div>
 </section>
